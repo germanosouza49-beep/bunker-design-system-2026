@@ -1,5 +1,17 @@
 # Mudanças
 
+## 1.3.0 · 28/11/2026
+
+Fases 2 e 3 da interface. O estilo da Fase 1 foi aprovado em 28/11/2026.
+
+- **Blocos de site** (`css/site.css`): topo com menu de celular, hero com Camadas e cartão de vidro, faixa de logos, recursos, números, casos, depoimentos, planos, perguntas frequentes, formulário de diagnóstico, chamada final em fundo claro e rodapé de site. Modelo completo em `modelos/site/index.html`.
+- **Componentes de apoio** (`css/interface.css` e `js/interface.js`): etapas, envio de arquivo com lista, seletor de data e de período em calendário, e legenda de gráfico que liga e desliga cada série, com linha de referência (meta).
+- `data-alternar-alvo`: atributo genérico para abrir e fechar elementos, como o menu do topo do site.
+- **Correções encontradas pelos testes:**
+  - trocar de mês fechava o calendário;
+  - em 880 px, as Camadas do hero passavam atrás do texto.
+- **Testes:** 7 novos, num total de 35. Cobrem largura, texto mínimo, nome acessível, Camadas fora do texto, menu, perguntas, calendário (data e intervalo), envio de arquivo e legenda do gráfico.
+
 ## 1.2.0 · 28/11/2026
 
 Componentes de interface para painéis (Fase 1). São uma adaptação pendente de aprovação: o Figma tinha só peças de arte. A pesquisa de mercado cobriu Carbon, Polaris, Material 3, Tremor, o component.gallery e os kits Simple Design System e Material 3 da comunidade do Figma. A especificação está em `docs/interface.md`. No Figma, os mesmos componentes estão na página "11 · UI · Painéis e sites", que não foi publicada.

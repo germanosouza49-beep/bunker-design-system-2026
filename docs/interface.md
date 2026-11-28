@@ -74,10 +74,32 @@ A especificação vale igual para o código (`css/interface.css`) e para a pági
 | Modal | `<dialog class="modal">` | — | Largura de 560 px e respiro de 32. Título em Space Grotesk Light 28, texto Poppins 15. Ações à direita: Contorno e Primário (ou Perigo). Fundo da página a 72% de preto. |
 | Painel lateral | `<dialog class="gaveta">` | — | 440 px à direita. Cabeçalho com título e fechar, corpo com rolagem, rodapé com as ações. |
 
-## O que vem depois (fases 2 e 3)
+## Fase 2: blocos de site (`css/site.css`, modelo `modelos/site/index.html`)
 
-**Fase 2, sites:** topo com menu, hero, faixa de logos e prova, depoimentos, planos, perguntas frequentes, formulário de diagnóstico, chamada final e rodapé de site.
+| Bloco | Classe | Especificação |
+|---|---|---|
+| Topo do site | `.site-topo` | 72 px, fixo no alto, fundo preto a 82% com desfoque e fio embaixo. Logo à esquerda; links em Poppins 15 #D6D6D6 e botão Primário M à direita. No celular, o botão de menu (`data-alternar-alvo`) abre a lista. |
+| Hero | `.hero` | Seção, título de 44–96 px com tarja, apoio de 17–20 px, botões G (Primário e Contorno) e prova curta (número em Space Grotesk 28). As Camadas ficam presas à metade direita e nunca passam atrás do texto. Admite no máximo um cartão de vidro sobre as Camadas. No celular, as Camadas saem e o cartão vira bloco de fio. |
+| Faixa de logos | `.logos` | Rótulo de seção e logos em cinza, com 32 px de altura. |
+| Recursos | `.recursos`, `.recurso` | Colunas com fio em cima, ícone de 28 px em roxo claro, título em Space Grotesk Regular 22 e texto de 15 px. |
+| Números | `.numeros` + `.indicador` | Indicadores da marca com fonte do dado. |
+| Casos | `.casos`, `.caso` | Cartão com borda de 1 px, número em Space Grotesk Light 56 roxo, título e texto. Sempre anonimizado. |
+| Depoimentos | `.depoimentos`, `.depoimento` | Fio roxo de 2 px em cima, citação em Space Grotesk Light 22–28, avatar, nome e cargo. |
+| Planos | `.planos`, `.plano`, `.plano--destaque` | Borda de 1 px; o destaque tem borda roxa de 2 px e status "Mais escolhido". Preço em Space Grotesk Light 48, lista com check e botão no pé. |
+| Perguntas frequentes | `.perguntas`, `details.pergunta` | Fios entre as perguntas, pergunta em Poppins Medium 16–19 e "+" que gira para "×". |
+| Diagnóstico | `.diagnostico` | Texto e passos à esquerda; formulário com borda à direita, com etapas, campos, calendário e envio de arquivo. |
+| Chamada final | `.chamada-final` em `data-tema="claro"` | Fechamento claro (#DCDCDC): pergunta com tarja e botão G. |
+| Rodapé do site | `.site-rodape` | Colunas de links (rótulo em Archivo 12 caixa alta), logo e assinatura. |
 
-**Fase 3:** seletor de data em calendário, interações de gráfico (filtro de série, linha de referência), upload de arquivo e etapas de formulário.
+## Fase 3: componentes de apoio (`css/interface.css`, `js/interface.js`)
+
+| Componente | Classe | Especificação |
+|---|---|---|
+| Etapas | `ol.etapas` com `data-estado="feita"` e `aria-current="step"` | Círculo de 28 px com número em Archivo 12 e fio entre as etapas. Feita: fundo roxo com check, e o fio fica roxo. Atual: borda roxa com anel e rótulo branco. No celular, fica na vertical. |
+| Envio de arquivo | `label.upload` e `ul.arquivos` | Área com borda tracejada de 1,5 px e superfície. Ao arrastar ou no hover, borda roxa e fundo roxo a 6%. A lista de arquivos mostra nome, tamanho e progresso. |
+| Seletor de data | `.seletor-data` e `.calendario[data-calendario]` | Popover de 296 px com mês, setas e grade de 7 × 36 px. Hoje tem contorno; o escolhido é roxo; o intervalo fica em roxo a 16%. `data-intervalo` escolhe início e fim, no formato dd/mm/aaaa. Funciona pelo teclado e fecha com Esc. |
+| Gráfico interativo | `.grafico__legenda button[data-alterna-serie]` e `.linha-referencia` | Legenda em pílula que liga e desliga cada série; a série desligada fica com borda tracejada. A linha de referência (meta) é contínua de 1 px, com rótulo em Archivo 12. |
+
+## O que vem depois
 
 **Depois da Bunker roxa:** a Bunker Food herda a mesma estrutura e troca cor, fundo e logo.

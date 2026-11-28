@@ -14,6 +14,7 @@ Qualquer pessoa pode ler tudo o que entra aqui, inclusive o histórico. Nunca in
 2. Parta do modelo mais próximo e troque o conteúdo, mantendo a estrutura:
    - `modelos/painel/index.html`: painel de resultados para apresentar;
    - `modelos/app/index.html`: painel de uso diário, com menu, filtros, tabela e formulários;
+   - `modelos/site/index.html`: site ou landing, com `css/site.css`;
    - `modelos/relatorio/relatorio.html`: relatório A4.
 
    Botão, campo, abas, tabela com ordenação, status, alerta, modal e os demais componentes de interface estão em `interface.html` e `docs/interface.md`. Use esses componentes; não crie outros parecidos.

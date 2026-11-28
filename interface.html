@@ -22,7 +22,7 @@
 <main class="painel">
   <header class="painel__barra">
     <img class="logo" src="marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 26px">
-    <p class="tags"><a class="pilula pilula--neutra" href="index.html">Voltar ao guia</a><span>interface · fase 1 · v1.2.0</span></p>
+    <p class="tags"><a class="pilula pilula--neutra" href="index.html">Voltar ao guia</a><span>interface · fases 1 a 3 · v1.3.0</span></p>
   </header>
 
   <section class="painel__capa" style="min-height: 0">
@@ -30,7 +30,7 @@
       <p class="secao">Componentes de painel · adaptação pendente de aprovação</p>
       <h1 class="titulo titulo--capa">Interface <mark class="tarja">para painéis.</mark></h1>
       <p class="apoio">O Figma da Bunker foi feito para peças de arte. Estes componentes completam o que falta para painéis e aplicativos. A base é uma pesquisa em Carbon, Polaris, Material 3, Tremor e no Simple Design System da comunidade do Figma. A especificação está em docs/interface.md, e a página "11 · UI · Painéis e sites" do Figma traz os mesmos componentes.</p>
-      <div class="painel__filtros"><a class="pilula pilula--cheia" href="modelos/app/index.html">Ver o modelo de painel completo</a></div>
+      <div class="painel__filtros"><a class="pilula pilula--cheia" href="modelos/app/index.html">Modelo de painel</a><a class="pilula" href="modelos/site/index.html">Modelo de site</a></div>
     </div>
   </section>
 
@@ -161,12 +161,60 @@
   </section>
 
   <section class="painel__bloco">
-    <div class="painel__bloco-topo"><h2 class="secao">06 · Ícones</h2><p class="fonte-dado">35 ícones · Lucide (ISC) com traço 1,5</p></div>
+    <div class="painel__bloco-topo"><h2 class="secao">06 · Apoio (fase 3)</h2><p class="fonte-dado">Etapas, envio de arquivo, data e gráfico interativo</p></div>
+    <p class="guia-nome">Etapas</p>
+    <ol class="etapas" aria-label="Etapas do cadastro" style="max-width: 640px">
+      <li data-estado="feita"><span>Conta</span></li>
+      <li data-estado="feita"><span>Canais</span></li>
+      <li aria-current="step"><span>Verba</span></li>
+      <li><span>Revisão</span></li>
+    </ol>
+    <div class="guia-grade" style="margin-top: 32px">
+      <div>
+        <p class="guia-nome">Envio de arquivo</p>
+        <label class="upload"><input type="file" id="g-up" multiple><svg class="icone" aria-hidden="true"><use href="#i-upload"/></svg><span class="upload__titulo">Enviar criativos</span><span class="upload__texto">Arraste arquivos ou <u>escolha no computador</u>. PNG, JPG ou MP4.</span></label>
+        <ul class="arquivos" data-lista-de="#g-up">
+          <li class="arquivo"><svg class="icone" aria-hidden="true"><use href="#i-relatorio"/></svg><span class="arquivo__nome">criativo-dezembro-01.png</span><span class="arquivo__tamanho">840 KB</span><span></span><div class="progresso__trilho" role="progressbar" aria-label="Envio de criativo-dezembro-01.png" aria-valuenow="64" aria-valuemin="0" aria-valuemax="100"><span class="progresso__barra" style="--valor: 64"></span></div></li>
+        </ul>
+      </div>
+      <div>
+        <p class="guia-nome">Seletor de período</p>
+        <div class="campo seletor-data" style="max-width: 320px">
+          <label class="campo__rotulo" for="g-periodo">Período do relatório</label>
+          <input class="entrada" id="g-periodo" readonly placeholder="dd/mm/aaaa – dd/mm/aaaa" aria-haspopup="dialog">
+          <svg class="icone" aria-hidden="true"><use href="#i-calendario"/></svg>
+          <div class="calendario" data-calendario data-intervalo data-alvo="#g-periodo" data-hoje="2026-11-28" role="dialog" aria-label="Escolher período" hidden></div>
+        </div>
+      </div>
+    </div>
+    <figure class="grafico" style="margin-top: 32px; max-width: 760px">
+      <figcaption><p class="grafico__titulo">Leads por semana</p><p class="grafico__subtitulo">Clique na legenda para mostrar ou esconder uma série. A linha marca a meta semanal.</p></figcaption>
+      <div class="grafico__legenda" role="group" aria-label="Séries">
+        <button type="button" aria-pressed="true" data-alterna-serie="nov" style="--cor: var(--grafico-serie)">Novembro</button>
+        <button type="button" aria-pressed="true" data-alterna-serie="out" style="--cor: var(--grafico-contexto)">Outubro</button>
+      </div>
+      <div class="painel__rolagem">
+        <svg viewBox="0 0 640 256" role="group" aria-label="Leads por semana. Novembro: 78, 96, 112, 126. Outubro: 70, 82, 85, 112. Meta: 100 por semana.">
+          <line class="grade" x1="40" x2="630" y1="220" y2="220"/><text x="32" y="224" text-anchor="end">0</text>
+          <line class="grade" x1="40" x2="630" y1="153.33" y2="153.33"/><text x="32" y="157.33" text-anchor="end">50</text>
+          <line class="grade" x1="40" x2="630" y1="20" y2="20"/><text x="32" y="24" text-anchor="end">150</text>
+          <g data-serie="out"><path class="contexto" d="M88.75 220V130.67Q88.75 126.67 92.75 126.67H108.75Q112.75 126.67 112.75 130.67V220Z" tabindex="0" role="img" aria-label="Semana 1 · outubro: 70 leads" data-dica="Semana 1 · outubro: 70 leads"/><path class="contexto" d="M236.25 220V114.67Q236.25 110.67 240.25 110.67H256.25Q260.25 110.67 260.25 114.67V220Z" tabindex="0" role="img" aria-label="Semana 2 · outubro: 82 leads" data-dica="Semana 2 · outubro: 82 leads"/><path class="contexto" d="M383.75 220V110.67Q383.75 106.67 387.75 106.67H403.75Q407.75 106.67 407.75 110.67V220Z" tabindex="0" role="img" aria-label="Semana 3 · outubro: 85 leads" data-dica="Semana 3 · outubro: 85 leads"/><path class="contexto" d="M531.25 220V74.67Q531.25 70.67 535.25 70.67H551.25Q555.25 70.67 555.25 74.67V220Z" tabindex="0" role="img" aria-label="Semana 4 · outubro: 112 leads" data-dica="Semana 4 · outubro: 112 leads"/></g>
+          <g data-serie="nov"><path class="serie" d="M114.75 220V120Q114.75 116 118.75 116H134.75Q138.75 116 138.75 120V220Z" tabindex="0" role="img" aria-label="Semana 1 · novembro: 78 leads" data-dica="Semana 1 · novembro: 78 leads"/><path class="serie" d="M262.25 220V96Q262.25 92 266.25 92H282.25Q286.25 92 286.25 96V220Z" tabindex="0" role="img" aria-label="Semana 2 · novembro: 96 leads" data-dica="Semana 2 · novembro: 96 leads"/><path class="serie" d="M409.75 220V74.67Q409.75 70.67 413.75 70.67H429.75Q433.75 70.67 433.75 74.67V220Z" tabindex="0" role="img" aria-label="Semana 3 · novembro: 112 leads" data-dica="Semana 3 · novembro: 112 leads"/><path class="serie" d="M557.25 220V56Q557.25 52 561.25 52H577.25Q581.25 52 581.25 56V220Z" tabindex="0" role="img" aria-label="Semana 4 · novembro: 126 leads" data-dica="Semana 4 · novembro: 126 leads"/></g>
+          <line class="linha-referencia" x1="40" x2="630" y1="86.67" y2="86.67"/><text class="rotulo-referencia" x="630" y="80" text-anchor="end">Meta 100</text>
+          <text x="113.75" y="244" text-anchor="middle">Semana 1</text><text x="261.25" y="244" text-anchor="middle">Semana 2</text><text x="408.75" y="244" text-anchor="middle">Semana 3</text><text x="556.25" y="244" text-anchor="middle">Semana 4</text>
+        </svg>
+      </div>
+      <p class="fonte-dado" style="margin-top: 12px">Dado ilustrativo</p>
+    </figure>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">07 · Ícones</h2><p class="fonte-dado">35 ícones · Lucide (ISC) com traço 1,5</p></div>
     <div class="guia-icones" id="guia-icones"></div>
   </section>
 
   <section class="painel__bloco">
-    <div class="painel__bloco-topo"><h2 class="secao">07 · Tema claro</h2><p class="fonte-dado">Os mesmos componentes com data-tema="claro"</p></div>
+    <div class="painel__bloco-topo"><h2 class="secao">08 · Tema claro</h2><p class="fonte-dado">Os mesmos componentes com data-tema="claro"</p></div>
     <div class="guia-claro" data-tema="claro">
       <div class="guia-linha">
         <button class="botao botao--m" type="button">Primário</button>
@@ -181,7 +229,7 @@
 
   <footer class="painel__rodape rodape">
     <img class="logo" src="marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 22px">
-    <p class="rodape__site"><span>adsbunker.com</span><span>interface v1.2.0 · 28/11/2026</span></p>
+    <p class="rodape__site"><span>adsbunker.com</span><span>interface v1.3.0 · 28/11/2026</span></p>
   </footer>
 </main>
 
@@ -207,6 +255,7 @@
   const nomes = [...document.querySelectorAll('#bunker-icones symbol')].map((s) => s.id.slice(2));
   document.getElementById('guia-icones').innerHTML = nomes.map((n) => `<figure><svg class="icone"><use href="#i-${n}"/></svg>${n}</figure>`).join('');
 </script>
+<script src="js/dica.js" defer></script>
 <script src="js/interface.js" defer></script>
 </body>
 </html>
