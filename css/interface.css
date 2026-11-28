@@ -1,5 +1,5 @@
 /* Bunker Design System · interface (Fase 1: painéis)
-   ADAPTAÇÃO de 28/11/2026, pendente de aprovação. Especificação em docs/interface.md.
+   Adaptação de 28/11/2026, aprovada e publicada na biblioteca do Figma. Especificação em docs/interface.md.
    Segue o visual Bunker: cantos retos em botão, campo, alerta, modal e cartão; pílula só em busca,
    status, segmentado, chave e avatar; roxo no que é chave; sem gradiente.
    Usa só variáveis de tema, então funciona no escuro, no claro e no papel. */

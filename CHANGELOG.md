@@ -1,5 +1,17 @@
 # Mudanças
 
+## 1.4.1 · 28/11/2026
+
+A biblioteca do Figma com a página "11 · UI · Painéis e sites" foi aprovada e publicada.
+
+- `docs/figma-componentes.md` traz as chaves dos 57 componentes, dos 35 ícones e da coleção Bunker · Interface, para importar em outros arquivos da equipe.
+- **Antes de publicar, foram corrigidos no Figma:**
+  - nomes de propriedades que impediam a publicação: em Busca, Campo de texto, Seleção e Área de texto, "Valor" (texto) virou "Texto do valor"; no Cartão de KPI, "Variação" (texto) virou "Percentual";
+  - a classe da Chave nas descrições, que passou a ser `.alternador`;
+  - a classe da Cabeça de seção, que passou a ser `.secao`;
+  - caracteres codificados em duas vezes.
+- Os avisos de "pendente de aprovação" e "não publicado" saíram da documentação, do guia e do CSS.
+
 ## 1.4.0 · 28/11/2026
 
 Ponte entre os componentes criados no Figma (página "11 · UI · Painéis e sites") e o código.

@@ -8,7 +8,7 @@
 
 A estrutura de variantes segue o Simple Design System, em português e no visual Bunker.
 
-A especificação vale igual para o código (`css/interface.css`) e para a página **11 · UI · Painéis e sites** do Figma, que não está publicada até a aprovação. Os valores estão em px de tela. Os componentes usam as variáveis de tema, então funcionam no escuro (padrão), no claro e no papel.
+A especificação vale igual para o código (`css/interface.css`) e para a página **11 · UI · Painéis e sites** do Figma, aprovada e publicada na biblioteca da equipe em 28/11/2026 (chaves em [`figma-componentes.md`](figma-componentes.md#chaves-da-biblioteca-publicada)). Os valores estão em px de tela. Os componentes usam as variáveis de tema, então funcionam no escuro (padrão), no claro e no papel.
 
 ## Fundações de interface
 

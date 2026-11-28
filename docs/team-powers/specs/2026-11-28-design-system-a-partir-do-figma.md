@@ -21,7 +21,7 @@ Decidido em 28/11/2026.
 - **Componentes de fio** (seções 04 e 07): pílulas, seta, botões, faixa, conclusão, indicador, linha numerada, rodapé e grade de pontos.
 - **Vidro e Camadas** (seções 09 e 10): o vidro é aproximado com `backdrop-filter`. As Camadas reproduzem as 7 do slide base (origem, passo, gradiente, contorno e brilho) e podem ser reposicionadas por variáveis.
 
-## Adaptações (não estão no Figma, precisam de aprovação)
+## Adaptações (criadas no código; aprovadas em 28/11/2026)
 
 1. **Escala de tela** para painéis (`adaptacoes.tela` no JSON): número 56–96 px, título 30–48 px, corpo 16 px, mínimo 12 px.
 2. **Escala A4** para relatórios (`adaptacoes.a4`): título 36 px, corpo 13 px, mínimo 10 px.
