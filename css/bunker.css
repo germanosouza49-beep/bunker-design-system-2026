@@ -1,0 +1,8 @@
+/* Bunker Design System · ponto de entrada.
+   Importe este arquivo. Os modelos de painel e de relatório importam também painel.css ou documento.css. */
+@import url("fontes.css");
+@import url("tokens.css");
+@import url("tipografia.css");
+@import url("base.css");
+@import url("componentes.css");
+@import url("vidro.css");

@@ -1,0 +1,91 @@
+/* Bunker Design System · documento A4 (relatório e proposta em PDF)
+   Adaptação: o Figma define slide 1920 × 1080, não A4. Aqui a linguagem é a mesma (fundo preto,
+   título com tarja, fios, roxo no que é chave) na escala A4 de tokens.json > adaptacoes.a4.
+   Cada <section class="folha"> é uma página. O render falha se algum conteúdo vazar da folha:
+   ajuste a composição, nunca reduza números, ressalvas ou período para caber.
+   Fundo preto é o padrão. Para imprimir em papel, use data-tema="papel" no <html>. */
+
+@page { size: A4; margin: 0; }
+
+html, body { background: var(--fundo); }
+body.documento { counter-reset: folha; }
+
+@media screen {
+  body.documento { background: #1c1c1c; padding: 24px 0; }
+  .folha { margin: 0 auto 24px; box-shadow: 0 10px 40px rgb(0 0 0 / 0.5); }
+}
+@media print {
+  html, body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+.folha {
+  --a4-margem: 16mm;
+  --pilula-tamanho: 10px;
+  --botao-tamanho: 12px;
+  --indicador-tamanho: 64px;
+  --indicador-legenda: 13.5px;
+  --lista-tamanho: 13.5px;
+  --tabela-tamanho: 11.5px;
+  --grafico-tamanho: 10.5px;
+  --faixa-tamanho: 15.5px;
+  --conclusao-tamanho: 24px;
+  --tags-tamanho: 10px;
+  --rodape-tamanho: 10px;
+  --cartao-tamanho: 12px;
+  --logo-altura: 15px;
+  --texto-minimo: 10px;
+
+  counter-increment: folha;
+  position: relative;
+  width: 210mm;
+  height: 297mm;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  padding: 14mm var(--a4-margem) 24mm;
+  background: var(--fundo);
+  color: var(--texto);
+  font-size: 13px;
+  line-height: 1.55;
+  break-after: page;
+  page-break-after: always;
+}
+.folha:last-child { break-after: auto; page-break-after: auto; }
+
+/* Topo fixo: tags à esquerda, seção à direita. */
+.folha__topo { display: flex; justify-content: space-between; align-items: baseline; gap: 2em; margin-bottom: 18mm; position: relative; z-index: 1; }
+.folha__corpo { flex: 1; display: flex; flex-direction: column; gap: 9mm; position: relative; z-index: 1; min-height: 0; }
+
+/* Rodapé fixo: logo sozinho à esquerda; site e número da página no lado oposto. */
+.folha__rodape { position: absolute; left: var(--a4-margem); right: var(--a4-margem); bottom: 10mm; z-index: 1; }
+.folha__numero::after { content: counter(folha, decimal-leading-zero); }
+
+/* Tipografia A4 */
+.folha .faixa__rotulo { color: var(--destaque-texto); } /* fica abaixo de 24 px no A4: roxo de texto pequeno */
+.folha .secao { font-size: 10.5px; }
+.folha .titulo { font-size: 36px; line-height: 1.05; }
+.folha .titulo--capa { font-size: 60px; line-height: 1; }
+.folha .apoio { font-size: 14px; line-height: 1.5; }
+.folha .meta, .folha .fonte-dado { font-size: 10px; }
+.folha .indicador__variacao { font-size: 10.5px; }
+.folha .indicador__fio { margin: 3mm 0 3.5mm; }
+.folha p { max-width: 68ch; }
+
+.folha__colunas { display: grid; grid-template-columns: repeat(var(--colunas, 2), minmax(0, 1fr)); gap: 8mm 10mm; }
+.folha__fio { border: 0; border-top: var(--fio-espessura) solid var(--linha); margin: 0; }
+
+/* Capa: título no alto; a pilha de Camadas sobe do canto inferior direito, com os cantos
+   arredondados à mostra. Nunca atrás do título ou do texto, nunca no canto do logo (inferior esquerdo). */
+.folha--capa .folha__corpo { justify-content: flex-start; padding-top: 10mm; }
+.folha--capa .camadas {
+  --camadas-u: 0.6px;
+  --camadas-x: 940;
+  --camadas-y: 880;
+  --camadas-passo-x: 80;
+  --camadas-passo-y: 70;
+}
+.folha--capa .titulo--capa { max-width: 12ch; }
+
+/* Fechamento claro (#DCDCDC), como a última tela do carrossel. */
+.folha--fechamento .folha__corpo { justify-content: center; }

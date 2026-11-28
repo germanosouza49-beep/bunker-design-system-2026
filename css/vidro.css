@@ -1,0 +1,139 @@
+/* Bunker Design System · Liquid Glass e fundo Camadas (Figma, seções 09 e 10)
+   O vidro do Figma usa o efeito Glass nativo do kit Apple. Aqui ele é uma APROXIMAÇÃO em CSS
+   (backdrop-filter + contorno de luz). Regras que valem no código:
+   - Só na camada de controle: botão, pílula, barra, selo e dado sobre imagem ou sobre as Camadas.
+   - No máximo um ou dois elementos de vidro por tela; nunca vidro sobre vidro.
+   - Precisa de conteúdo atrás. Sobre preto chapado, use os componentes de fio (componentes.css).
+   - Texto sobre vidro em branco; roxo só no Proeminente. Se a leitura cair, tire o vidro. */
+
+.vidro {
+  --vidro-raio: var(--vidro-raio-grande);
+  position: relative;
+  isolation: isolate;
+  border-radius: var(--vidro-raio);
+  color: var(--social-texto);
+  background: rgb(0 0 0 / var(--vidro-escurecer)); /* "Vidro · escurecer 35% (Apple)" */
+  -webkit-backdrop-filter: blur(var(--vidro-frost-grande)) saturate(150%);
+  backdrop-filter: blur(var(--vidro-frost-grande)) saturate(150%);
+  box-shadow:
+    inset 0 0 24px rgb(255 255 255 / 0.04),
+    0 8px 15px rgb(0 0 0 / 0.04);
+}
+/* Contorno de luz: mais forte no topo e nas laterais, como o "Fill + Shadow" do kit. */
+.vidro::before {
+  content: "";
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1.25px;
+  background: linear-gradient(170deg,
+    rgb(255 255 255 / 0.55) 0%,
+    rgb(255 255 255 / 0.16) 22%,
+    rgb(255 255 255 / 0.06) 55%,
+    rgb(255 255 255 / 0.20) 100%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  pointer-events: none;
+  z-index: -1;
+}
+.vidro--pilula { --vidro-raio: var(--raio-pilula); background: rgb(0 0 0 / var(--vidro-escurecer-pilula)); -webkit-backdrop-filter: blur(var(--vidro-frost-pequeno)) saturate(150%); backdrop-filter: blur(var(--vidro-frost-pequeno)) saturate(150%); }
+.vidro--regular { background: rgb(40 40 44 / 0.62); }
+.vidro--sem-escurecer { background: rgb(255 255 255 / 0.04); }
+
+/* Proeminente: White Backing 94% + Tint roxo em Linear Burn ≈ roxo chapado com brilho. */
+.vidro--proeminente {
+  background: linear-gradient(180deg, rgb(var(--roxo-500-rgb) / 0.96), rgb(var(--roxo-500-rgb) / 0.92));
+  color: var(--marca-branco);
+}
+.vidro--proeminente::before {
+  background: linear-gradient(170deg,
+    rgb(255 255 255 / 0.75) 0%,
+    rgb(255 255 255 / 0.20) 30%,
+    rgb(255 255 255 / 0.10) 60%,
+    rgb(255 255 255 / 0.35) 100%);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vidro { background: rgb(18 18 20 / 0.86); }
+}
+
+/* ---------- Componentes de apresentação em vidro (Figma, seção 10) ---------- */
+
+/* Cartão: rótulo 20 → valor 52–72 → descrição 24 (px de slide); respiro 36–44. */
+.cartao {
+  display: flex; flex-direction: column;
+  font-size: var(--cartao-tamanho, 16px);
+  padding: 2.4em 2.2em;
+  min-width: 0;
+}
+.cartao__rotulo { font-family: var(--fonte-meta); font-size: 0.8em; letter-spacing: 0.04em; text-transform: uppercase; color: var(--apoio); }
+.cartao__valor { font-family: var(--fonte-titulo); font-weight: 300; font-size: 2.6em; line-height: 1; letter-spacing: -0.03em; color: var(--marca-branco); margin-top: 0.55em; font-variant-numeric: lining-nums; }
+.cartao__descricao { color: var(--apoio); font-size: 0.95em; line-height: 1.35; margin-top: auto; padding-top: 1.2em; }
+
+/* Painel lista: rótulo + itens 01–06, divisória branca a 12%, numeração roxo-claro. */
+.painel-lista { font-size: var(--painel-lista-tamanho, 16px); padding: 2.2em 2.4em; }
+.painel-lista__rotulo { font-family: var(--fonte-meta); font-size: max(0.72em, var(--texto-minimo)); letter-spacing: 0.04em; text-transform: uppercase; color: var(--apoio); }
+.painel-lista ol { counter-reset: item; margin-top: 1.6em; padding: 0; list-style: none; }
+.painel-lista li { counter-increment: item; display: grid; grid-template-columns: 2.8em 1fr; align-items: baseline; padding: 1em 0; border-bottom: 1px solid var(--vidro-divisoria); }
+.painel-lista li:last-child { border-bottom: 0; }
+.painel-lista li::before { content: counter(item, decimal-leading-zero); font-family: var(--fonte-meta); font-size: max(0.72em, var(--texto-minimo)); color: var(--roxo-claro); }
+
+/* Etapa: rótulo, número grande roxo-claro, nome, apoio. A etapa atual vai em vidro Proeminente. */
+.etapa { display: flex; flex-direction: column; font-size: var(--etapa-tamanho, 16px); padding: 1.8em 1.6em 1.6em; min-height: 15em; }
+.etapa__rotulo { font-family: var(--fonte-meta); font-size: max(0.68em, var(--texto-minimo)); letter-spacing: 0.04em; text-transform: uppercase; color: var(--apoio); }
+.etapa__numero { font-family: var(--fonte-titulo); font-weight: 300; font-size: 4em; line-height: 1; letter-spacing: -0.03em; color: var(--roxo-claro); margin-top: 0.3em; }
+.etapa__nome { font-weight: 500; line-height: 1.2; margin-top: auto; }
+.etapa__apoio { color: var(--apoio); font-size: 0.8em; margin-top: 0.3em; }
+.etapa.vidro--proeminente .etapa__numero,
+.etapa.vidro--proeminente .etapa__rotulo,
+.etapa.vidro--proeminente .etapa__apoio { color: var(--marca-branco); }
+
+/* Navegação do método: 6 pílulas, a atual em vidro roxo. */
+.navegacao-metodo { display: flex; flex-wrap: wrap; gap: 0.6em; font-size: var(--navegacao-tamanho, 13px); padding: 0; list-style: none; }
+.navegacao-metodo > li > * { display: inline-flex; padding: 0.95em 1.25em; font-weight: 500; line-height: 1; color: var(--apoio); text-decoration: none; }
+.navegacao-metodo [aria-current="step"] { color: var(--marca-branco); }
+
+.pilula-vidro { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.85em 1.25em; font-weight: 500; font-size: var(--pilula-tamanho, 14px); line-height: 1; color: var(--marca-branco); }
+.botao-vidro { display: inline-flex; align-items: center; gap: 0.6em; padding: 1em 2.4em; font-weight: 500; font-size: var(--botao-tamanho, 16px); line-height: 1; color: var(--marca-branco); text-decoration: none; border: 0; cursor: pointer; }
+.botao-vidro::after { content: "→"; }
+
+/* ---------- Fundo Camadas (wallpaper Apple em roxo) ----------
+   Marcação: <div class="camadas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+   dentro de um contêiner com position: relative e overflow: hidden.
+   --camadas-u é a unidade: 1px reproduz o slide 1920 × 1080 do Figma; 0.5px serve para meia escala.
+   Só nos cantos e laterais. Nunca atrás de título ou texto corrido, nunca no canto do logo.
+   Sem brilho roxo desfocado, sem vinheta (reprovados). */
+.camadas {
+  --camadas-u: 1px;
+  --camadas-x: 1300;  /* origem da 1ª camada no slide base */
+  --camadas-y: -260;
+  --camadas-passo-x: 120;
+  --camadas-passo-y: 100;
+  position: absolute; inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+.camadas > i {
+  position: absolute;
+  left: calc((var(--camadas-x) + var(--n) * var(--camadas-passo-x)) * var(--camadas-u));
+  top: calc((var(--camadas-y) + var(--n) * var(--camadas-passo-y)) * var(--camadas-u));
+  width: calc(1500 * var(--camadas-u));
+  height: calc(2200 * var(--camadas-u));
+  border-radius: calc(180 * var(--camadas-u));
+  border: calc(3 * var(--camadas-u)) solid var(--borda);
+  background: linear-gradient(180deg, var(--de), var(--para));
+  box-shadow:
+    inset 0 0 calc(36 * var(--camadas-u)) color-mix(in srgb, var(--borda) 55%, transparent),
+    0 0 calc(50 * var(--camadas-u)) color-mix(in srgb, var(--de) 60%, transparent);
+  transform-origin: 0 0;
+  transform: rotate(22deg);
+}
+.camadas > i:nth-child(1) { --n: 0; --de: var(--camada-1-de); --para: var(--camada-1-para); --borda: var(--camada-1-borda); }
+.camadas > i:nth-child(2) { --n: 1; --de: var(--camada-2-de); --para: var(--camada-2-para); --borda: var(--camada-2-borda); }
+.camadas > i:nth-child(3) { --n: 2; --de: var(--camada-3-de); --para: var(--camada-3-para); --borda: var(--camada-3-borda); }
+.camadas > i:nth-child(4) { --n: 3; --de: var(--camada-4-de); --para: var(--camada-4-para); --borda: var(--camada-4-borda); }
+.camadas > i:nth-child(5) { --n: 4; --de: var(--camada-5-de); --para: var(--camada-5-para); --borda: var(--camada-5-borda); }
+.camadas > i:nth-child(6) { --n: 5; --de: var(--camada-6-de); --para: var(--camada-6-para); --borda: var(--camada-6-borda); }
+.camadas > i:nth-child(7) { --n: 6; --de: var(--camada-7-de); --para: var(--camada-7-para); --borda: var(--camada-7-borda); }
+.camadas > i:nth-child(8) { --n: 7; --de: var(--camada-8-de); --para: var(--camada-8-para); --borda: var(--camada-8-borda); }

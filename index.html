@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bunker-formato" content="painel">
+  <title>Bunker Design System</title>
+  <link rel="stylesheet" href="css/bunker.css">
+  <link rel="stylesheet" href="css/painel.css">
+  <style>
+    .guia-amostras { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 20px; }
+    .guia-cor { display: flex; flex-direction: column; gap: 6px; font-size: 13px; }
+    .guia-cor i { display: block; height: 72px; border-radius: 10px; background: var(--c); border: 1px solid var(--linha); }
+    .guia-cor b { font-weight: 500; }
+    .guia-cor code, .guia-codigo { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; color: var(--texto-secundario); }
+    .guia-tipo { display: grid; grid-template-columns: minmax(180px, 260px) 1fr; gap: 8px 32px; align-items: baseline; padding: 18px 0; border-bottom: 1px solid var(--linha); }
+    .guia-tipo > :first-child { font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-secundario); line-height: 1.5; }
+    .guia-tipo > :last-child { overflow-wrap: anywhere; min-width: 0; }
+    .guia-linha { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: center; }
+    .guia-palco { position: relative; overflow: hidden; isolation: isolate; border-radius: 16px; min-height: 420px; background: #000; padding: 40px; }
+    .guia-palco .camadas { --camadas-u: 0.5px; --camadas-x: 900; --camadas-y: -200; left: 25%; }
+    .guia-palco__itens { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; justify-content: flex-end; }
+    .guia-regras { columns: 2 360px; column-gap: 48px; }
+    .guia-regras li { break-inside: avoid; padding: 10px 0 10px 18px; position: relative; color: var(--texto-apoio); }
+    .guia-regras li::before { content: ""; position: absolute; left: 0; top: 19px; width: 6px; height: 6px; border-radius: 50%; background: var(--destaque); }
+    details.guia-html { margin-top: 20px; }
+    details.guia-html summary { cursor: pointer; font-family: var(--fonte-meta); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-secundario); }
+    details.guia-html pre { margin-top: 12px; padding: 16px; border: 1px solid var(--linha); border-radius: 8px; overflow-x: auto; white-space: pre; }
+    @media (max-width: 640px) { .guia-tipo { grid-template-columns: 1fr; } .guia-palco { padding: 24px; } .guia-palco__itens { justify-content: flex-start; } }
+  </style>
+</head>
+<body>
+<main class="painel">
+  <header class="painel__barra">
+    <img class="logo" src="marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 26px">
+    <p class="tags"><span>design system</span><span>v1.0.0</span><span>fonte: Figma [BUNKER] - DESIGN SYSTEM</span></p>
+  </header>
+
+  <section class="painel__capa">
+    <div class="camadas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="painel__capa-texto">
+      <p class="secao">Bunker · design system em código</p>
+      <h1 class="titulo titulo--capa">Design <mark class="tarja">system_</mark></h1>
+      <p class="apoio">Tokens, fontes, logo, componentes e modelos para painéis e relatórios. Tudo aqui espelha o Figma: quando o Figma muda, este repositório muda junto.</p>
+      <div class="painel__filtros">
+        <a class="pilula pilula--cheia" href="modelos/painel/index.html">Modelo de painel</a>
+        <a class="pilula" href="modelos/relatorio/relatorio.html">Modelo de relatório A4</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">01 · Cores</h2><p class="fonte-dado">Coleção "Bunker · Cores" do Figma</p></div>
+    <p class="apoio" style="margin-bottom: 24px">Fundo preto, texto branco e roxo só no que é chave (tarja, número, botão, fio). A escala roxa é só para gráfico e interface; na peça, o roxo é o 500.</p>
+    <h3 class="meta" style="margin: 8px 0 14px">Marca</h3>
+    <div class="guia-amostras">
+      <div class="guia-cor"><i style="--c: var(--marca-roxo)"></i><b>Roxo</b><code>--marca-roxo · #9300FF</code></div>
+      <div class="guia-cor"><i style="--c: var(--marca-grafite)"></i><b>Grafite</b><code>--marca-grafite · #2E293B</code></div>
+      <div class="guia-cor"><i style="--c: var(--marca-cinza)"></i><b>Cinza</b><code>--marca-cinza · #A5A5A5</code></div>
+      <div class="guia-cor"><i style="--c: var(--marca-nevoa)"></i><b>Névoa</b><code>--marca-nevoa · #ECECEC</code></div>
+      <div class="guia-cor"><i style="--c: var(--marca-branco)"></i><b>Branco</b><code>--marca-branco · #FFFFFF</code></div>
+    </div>
+    <h3 class="meta" style="margin: 28px 0 14px">Telas (carrossel, story, slide, proposta, painel, relatório)</h3>
+    <div class="guia-amostras">
+      <div class="guia-cor"><i style="--c: var(--social-fundo)"></i><b>Fundo</b><code>--social-fundo · #000000</code></div>
+      <div class="guia-cor"><i style="--c: var(--social-fechamento)"></i><b>Fechamento</b><code>--social-fechamento · #DCDCDC</code></div>
+      <div class="guia-cor"><i style="--c: var(--social-texto)"></i><b>Texto</b><code>--social-texto · #FFFFFF</code></div>
+      <div class="guia-cor"><i style="--c: var(--social-tinta)"></i><b>Tinta</b><code>--social-tinta · #0D0D0D</code></div>
+      <div class="guia-cor"><i style="--c: var(--social-secundario)"></i><b>Secundário</b><code>--social-secundario · #909090</code></div>
+      <div class="guia-cor"><i style="--c: var(--social-meta)"></i><b>Meta</b><code>--social-meta · #DBDBDB</code></div>
+      <div class="guia-cor"><i style="--c: var(--social-linha)"></i><b>Linha</b><code>--social-linha · #2E2E2E</code></div>
+      <div class="guia-cor"><i style="--c: var(--social-vazio)"></i><b>Vazio</b><code>--social-vazio · #5C5C5C</code></div>
+    </div>
+    <h3 class="meta" style="margin: 28px 0 14px">Escala roxa (gráfico e interface) e cores de componente</h3>
+    <div class="guia-amostras">
+      <div class="guia-cor"><i style="--c: var(--roxo-100)"></i><b>100</b><code>--roxo-100 · #EEDDFF</code></div>
+      <div class="guia-cor"><i style="--c: var(--roxo-200)"></i><b>200</b><code>--roxo-200 · #D6B3FF</code></div>
+      <div class="guia-cor"><i style="--c: var(--roxo-300)"></i><b>300</b><code>--roxo-300 · #B56BFF</code></div>
+      <div class="guia-cor"><i style="--c: var(--roxo-500)"></i><b>500</b><code>--roxo-500 · #9300FF</code></div>
+      <div class="guia-cor"><i style="--c: var(--roxo-700)"></i><b>700</b><code>--roxo-700 · #6600B3</code></div>
+      <div class="guia-cor"><i style="--c: var(--roxo-900)"></i><b>900</b><code>--roxo-900 · #2A0049</code></div>
+      <div class="guia-cor"><i style="--c: var(--roxo-claro)"></i><b>Roxo claro</b><code>--roxo-claro · #C69BFF</code></div>
+      <div class="guia-cor"><i style="--c: var(--apoio)"></i><b>Apoio</b><code>--apoio · #D6D6D6</code></div>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">02 · Tipografia</h2><p class="fonte-dado">Space Grotesk · Poppins · Archivo</p></div>
+    <p class="apoio" style="margin-bottom: 16px">Títulos em Space Grotesk Light com tracking −3% e entrelinha 100%; corpo em Poppins; metadados em Archivo. Nunca reduzir números, ressalvas ou período para caber: ajuste a composição.</p>
+    <div class="guia-tipo"><div>Título de capa · .titulo--capa<br>Space Grotesk Light, 40–72 px</div><div class="titulo titulo--capa">Faturar mais <mark class="tarja">não é sorte.</mark></div></div>
+    <div class="guia-tipo"><div>Título · .titulo<br>Space Grotesk Light, 30–48 px</div><div class="titulo">Uma ideia principal por tela.</div></div>
+    <div class="guia-tipo"><div>Destaque · .destaque-texto<br>Space Grotesk Regular, 24 px</div><div class="destaque-texto">Expansão planejada não significa disponibilidade.</div></div>
+    <div class="guia-tipo"><div>Apoio · .apoio<br>Poppins Regular, 18 px, #D6D6D6</div><div class="apoio">Texto de apoio, no máximo três linhas.</div></div>
+    <div class="guia-tipo"><div>Corpo<br>Poppins Regular, 16 px</div><div>Antes de aumentar o investimento, a gente organiza o funil.</div></div>
+    <div class="guia-tipo"><div>Seção · .secao<br>Archivo Regular, 13 px, caixa alta, 6%</div><div class="secao">Proposta comercial · nov 2026</div></div>
+    <div class="guia-tipo"><div>Fonte do dado · .fonte-dado<br>Archivo Light, 12 px, caixa alta</div><div class="fonte-dado">Fonte: conta do cliente, 01–30/11/2026</div></div>
+    <p class="meta" style="margin-top: 16px">Os 23 estilos do Figma, nos px originais (carrossel, story, slide), estão em css/tipografia.css como .txt-social-*, .txt-story-*, .txt-apresentacao-* e .txt-marca-*. As escalas de tela (.txt-tela-*) e A4 (.txt-a4-*) são adaptações deste repositório.</p>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">03 · Logo</h2><p class="fonte-dado">Vetor do manual (01. ID/LOGOS BUNKER)</p></div>
+    <div class="painel__grade">
+      <div class="col-6" style="background: #000; border: 1px solid var(--linha); border-radius: 12px; padding: 48px; display: grid; place-items: center"><img src="marca/bnkr-sobre-escuro.svg" alt="Logo Bunker sobre escuro" style="height: 64px"></div>
+      <div class="col-6" style="background: #DCDCDC; border-radius: 12px; padding: 48px; display: grid; place-items: center"><img src="marca/bnkr-sobre-claro.svg" alt="Logo Bunker sobre claro" style="height: 64px"></div>
+    </div>
+    <p class="apoio" style="margin-top: 20px">Sobre preto: letras brancas e roxo. Sobre claro: grafite e roxo. Sempre pelo arquivo, nunca digitado. O site (adsbunker.com) nunca fica embaixo do logo: vai no canto oposto do rodapé.</p>
+    <details class="guia-html"><summary>Como usar</summary><pre class="guia-codigo">&lt;img class="logo" src="marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 24px"&gt;
+&lt;!-- em fundo claro: marca/bnkr-sobre-claro.svg; em linha, herdando a cor: marca/bnkr-currentcolor.svg --&gt;</pre></details>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">04 · Componentes de fio</h2><p class="fonte-dado">Figma, seções 04 e 07</p></div>
+    <p class="apoio" style="margin-bottom: 28px">São a base de painéis e relatórios: sem cartão preenchido, sem sombra, sem gradiente. Estrutura com fios e roxo só no que é chave.</p>
+    <div class="guia-linha">
+      <span class="pilula">Em teste</span>
+      <span class="pilula pilula--cheia">Plano registrado</span>
+      <span class="pilula pilula--tracejada">Oferta</span>
+      <span class="pilula pilula--neutra">Informação</span>
+      <span class="seta" aria-hidden="true"></span>
+      <a class="botao" href="#">Pedir diagnóstico</a>
+      <a class="botao botao--contorno" href="#">Ver proposta</a>
+    </div>
+    <details class="guia-html"><summary>HTML</summary><pre class="guia-codigo">&lt;span class="pilula"&gt;Em teste&lt;/span&gt;
+&lt;span class="pilula pilula--cheia"&gt;Plano registrado&lt;/span&gt;
+&lt;span class="pilula pilula--tracejada"&gt;Oferta&lt;/span&gt;
+&lt;span class="pilula pilula--neutra"&gt;Informação&lt;/span&gt;
+&lt;span class="seta" aria-hidden="true"&gt;&lt;/span&gt;
+&lt;a class="botao" href="…"&gt;Pedir diagnóstico&lt;/a&gt;
+&lt;a class="botao botao--contorno" href="…"&gt;Ver proposta&lt;/a&gt;</pre></details>
+
+    <div class="painel__grade" style="margin-top: 48px">
+      <div class="col-4">
+        <article class="indicador">
+          <span class="indicador__numero">412</span>
+          <hr class="indicador__fio">
+          <span class="indicador__legenda">leads em outubro</span>
+          <span class="fonte-dado">Fonte: conta do cliente</span>
+        </article>
+      </div>
+      <div class="col-8">
+        <ol class="lista-numerada">
+          <li><span class="lista-numerada__titulo">Diagnóstico</span><span class="lista-numerada__apoio">gargalos do negócio</span></li>
+          <li><span class="lista-numerada__titulo">Estrutura</span><span class="lista-numerada__apoio">estratégia de aquisição</span></li>
+          <li><span class="lista-numerada__titulo">Aquisição</span><span class="lista-numerada__apoio">tráfego pago</span></li>
+          <li><span class="lista-numerada__titulo">Leitura</span><span class="lista-numerada__apoio">marketing + vendas</span></li>
+        </ol>
+      </div>
+    </div>
+    <details class="guia-html"><summary>HTML</summary><pre class="guia-codigo">&lt;article class="indicador"&gt;
+  &lt;span class="indicador__numero"&gt;412&lt;/span&gt;
+  &lt;hr class="indicador__fio"&gt;
+  &lt;span class="indicador__legenda"&gt;leads em outubro&lt;/span&gt;
+  &lt;span class="indicador__variacao" data-sinal="positivo"&gt;18% contra setembro&lt;/span&gt;
+  &lt;span class="fonte-dado"&gt;Fonte: conta do cliente&lt;/span&gt;
+&lt;/article&gt;
+
+&lt;ol class="lista-numerada"&gt;
+  &lt;li&gt;&lt;span class="lista-numerada__titulo"&gt;Diagnóstico&lt;/span&gt;&lt;span class="lista-numerada__apoio"&gt;gargalos do negócio&lt;/span&gt;&lt;/li&gt;
+&lt;/ol&gt;</pre></details>
+
+    <div class="painel__grade" style="margin-top: 48px">
+      <div class="col-6"><div class="faixa"><span class="faixa__rotulo">IA:</span><span class="faixa__texto">dúvidas e informações recorrentes</span></div></div>
+      <div class="col-6"><p class="conclusao">Expansão planejada não significa disponibilidade para todos agora.</p></div>
+    </div>
+    <div style="margin-top: 48px">
+      <p class="meta" style="margin-bottom: 12px">Grade 39</p>
+      <div class="grade-pontos" role="img" aria-label="16 de 39 preenchidos" style="--ponto: 16px"><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i class="cheio"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">05 · Liquid Glass e Camadas</h2><p class="fonte-dado">Figma, seções 09 e 10 · aproximação em CSS</p></div>
+    <p class="apoio" style="margin-bottom: 28px">Vidro só na camada de controle e sobre conteúdo (as Camadas, uma foto, a ilustração 3D). No máximo um ou dois por tela; nunca vidro sobre vidro. Camadas só nos cantos e laterais, nunca atrás de título ou texto, nunca no canto do logo.</p>
+    <div class="guia-palco">
+      <div class="camadas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="guia-palco__itens">
+        <div class="cartao vidro" style="width: 280px"><span class="cartao__rotulo">Rótulo</span><span class="cartao__valor">R$ 18,4 mil</span><span class="cartao__descricao">Dado ilustrativo</span></div>
+        <div style="display: grid; gap: 16px">
+          <span class="pilula-vidro vidro vidro--pilula">Cliente há 1 ano</span>
+          <a class="botao-vidro vidro vidro--proeminente" href="#">Vamos começar</a>
+        </div>
+      </div>
+    </div>
+    <details class="guia-html"><summary>HTML</summary><pre class="guia-codigo">&lt;div class="contêiner com position: relative e overflow: hidden"&gt;
+  &lt;div class="camadas" aria-hidden="true"&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;i&gt;&lt;/i&gt;&lt;/div&gt;
+  &lt;div class="cartao vidro"&gt;
+    &lt;span class="cartao__rotulo"&gt;Rótulo&lt;/span&gt;
+    &lt;span class="cartao__valor"&gt;R$ 18,4 mil&lt;/span&gt;
+    &lt;span class="cartao__descricao"&gt;Descrição&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;a class="botao-vidro vidro vidro--proeminente" href="…"&gt;Vamos começar&lt;/a&gt;
+&lt;/div&gt;
+&lt;!-- Posição das camadas: --camadas-u (escala), --camadas-x/--camadas-y (origem), --camadas-passo-x/y --&gt;</pre></details>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">06 · Gráficos</h2><p class="fonte-dado">Adaptação deste repositório</p></div>
+    <div class="painel__grade">
+      <div class="col-6">
+        <ol class="lista-numerada" style="--lista-tamanho: 16px">
+          <li><span class="lista-numerada__titulo">Uma série: roxo 500</span><span class="lista-numerada__apoio">--grafico-serie</span></li>
+          <li><span class="lista-numerada__titulo">Comparação: roxo (atual) e cinza (contexto)</span><span class="lista-numerada__apoio">--grafico-contexto</span></li>
+          <li><span class="lista-numerada__titulo">Três categorias ou mais: gráficos pequenos lado a lado</span><span class="lista-numerada__apoio">sem paleta multicor</span></li>
+          <li><span class="lista-numerada__titulo">Intensidade: escala roxa 900 → 100</span><span class="lista-numerada__apoio">mapa de calor</span></li>
+        </ol>
+      </div>
+      <div class="col-6">
+        <figure class="grafico">
+          <figcaption><p class="grafico__titulo">Leads por campanha</p><p class="grafico__subtitulo">Ranking de uma série, em HTML puro</p></figcaption>
+          <div class="barras" style="margin-top: 20px">
+            <div class="barras__item" tabindex="0" data-dica="Remarketing: 148 leads"><span class="barras__nome">Remarketing</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 100"></span></span><span class="barras__valor">148</span></div>
+            <div class="barras__item" tabindex="0" data-dica="Público semelhante: 121 leads"><span class="barras__nome">Público semelhante</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 81.8"></span></span><span class="barras__valor">121</span></div>
+            <div class="barras__item" tabindex="0" data-dica="Pesquisa Google: 87 leads"><span class="barras__nome">Pesquisa Google</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 58.8"></span></span><span class="barras__valor">87</span></div>
+          </div>
+          <p class="fonte-dado" style="margin-top: 16px">Dado ilustrativo</p>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">07 · Regras</h2><p class="fonte-dado">Do Figma, aprovadas até 26/11/2026</p></div>
+    <ul class="guia-regras">
+      <li>Alinhado à esquerda; nada centralizado por padrão.</li>
+      <li>Uma ideia por peça; roxo no que é chave (tarja, número, botão, fio).</li>
+      <li>Destaque no título é tarja roxa com texto branco, uma por linha quando quebra. Nunca só pintar a palavra de roxo.</li>
+      <li>Sem cartões preenchidos, sombras ou gradientes: estrutura com fios (#2E2E2E) e pílulas vazadas.</li>
+      <li>Logo sempre pelo arquivo, nunca digitado. O site nunca fica colado embaixo dele.</li>
+      <li>Números, ressalvas e período nunca encolhem para caber: ajuste a composição.</li>
+      <li>Dado ilustrativo sempre marcado na fonte até virar dado real do cliente.</li>
+      <li>Diagramas e gráficos redesenhados como vetor, nunca print recolorido.</li>
+      <li>Casos de cliente anonimizados: sem nome, cidade, logo, painel, criativo ou pessoa.</li>
+      <li>Vidro só na camada de controle, no máximo um ou dois por tela, nunca vidro sobre vidro.</li>
+      <li>Camadas só nos cantos e laterais, nunca atrás de título ou texto, nunca no canto do logo. Sem brilho roxo desfocado e sem vinheta.</li>
+      <li>Fechamento em fundo claro #DCDCDC: pergunta ou conclusão e um CTA discreto, com fonte e período acima do rodapé.</li>
+    </ul>
+  </section>
+
+  <footer class="painel__rodape rodape">
+    <img class="logo" src="marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 22px">
+    <p class="rodape__site"><span>adsbunker.com</span><span>v1.0.0 · 28/11/2026</span></p>
+  </footer>
+</main>
+<script src="js/dica.js" defer></script>
+</body>
+</html>

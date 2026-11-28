@@ -2,6 +2,8 @@
 
 Aprovado por Germano em 2026-10-08.
 
+> **Substituída em 28/11/2026.** Esta especificação tomava o site institucional como fonte do estilo (Archivo largo, Geist, tema claro) e nunca chegou a ser implementada. A fonte passou a ser o [BUNKER] - DESIGN SYSTEM do Figma. Ver [`2026-11-28-design-system-a-partir-do-figma.md`](2026-11-28-design-system-a-partir-do-figma.md). O texto abaixo fica como histórico.
+
 ## 1. Objetivo
 
 Levar o estilo do site institucional novo da Bunker para outros sites, apresentações, posts e documentos, sem precisar redesenhar cada peça. O repositório reúne tokens, componentes, marca, fontes, movimento e modelos prontos que viram PDF ou PNG por um comando.

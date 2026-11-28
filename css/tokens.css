@@ -1,0 +1,84 @@
+/* Gerado por scripts/tokens.mjs a partir de tokens/tokens.json. Não edite à mão. */
+:root {
+  /* Cores · coleção "Bunker · Cores" */
+  --marca-roxo: #9300FF; /* Roxo da marca: o "n" e o traço do logo */
+  --marca-grafite: #2E293B; /* Letras do logo e textos sobre claro */
+  --marca-cinza: #A5A5A5; /* Assinatura ADVERTISING, apoio */
+  --marca-nevoa: #ECECEC; /* Fundo claro do manual */
+  --marca-branco: #FFFFFF; /* Fundo claro e texto sobre roxo */
+  --social-fundo: #000000; /* Fundo das telas */
+  --social-fechamento: #DCDCDC; /* Fundo da última tela */
+  --social-roxo: #9300FF; /* Títulos, números, palavra-chave, pílulas */
+  --social-texto: #FFFFFF; /* Corpo sobre preto */
+  --social-tinta: #0D0D0D; /* Texto sobre o fechamento claro */
+  --social-secundario: #909090; /* Subtítulos e rodapés */
+  --social-meta: #DBDBDB; /* Tags do topo, contador, pílulas do rodapé */
+  --social-linha: #2E2E2E; /* Fios e divisórias */
+  --social-vazio: #5C5C5C; /* Contornos neutros e itens inativos */
+  --roxo-100: #EEDDFF; /* Fundos de gráfico, estados */
+  --roxo-200: #D6B3FF; /* Gráfico */
+  --roxo-300: #B56BFF; /* Gráfico, hover */
+  --roxo-500: #9300FF; /* O roxo da marca (= marca/roxo) */
+  --roxo-700: #6600B3; /* Gráfico, pressionado */
+  --roxo-900: #2A0049; /* Gráfico sobre preto */
+  /* Cores dos componentes (fora da coleção) */
+  --roxo-claro: #C69BFF; /* Numeração e número de etapa em texto pequeno sobre escuro (Painel lista, Etapa) */
+  --apoio: #D6D6D6; /* Texto de apoio, rótulo e descrição sobre vidro e nos slides */
+  /* Canais RGB, para transparência: rgb(var(--roxo-500-rgb) / 0.2) */
+  --roxo-500-rgb: 147 0 255;
+
+  /* Medidas · coleção "Bunker · Medidas" (px do formato de origem) */
+  --margem-carrossel: 100px;
+  --margem-story: 100px;
+  --margem-slide: 120px;
+  --area-segura-story-topo: 220px;
+  --area-segura-story-base: 420px;
+  --espaco-8: 8px;
+  --espaco-16: 16px;
+  --espaco-24: 24px;
+  --espaco-40: 40px;
+  --espaco-64: 64px;
+  --espaco-100: 100px;
+  --fio: 2px;
+  --raio-pilula: 999px;
+
+  /* Vidro (receita do kit Apple) */
+  --vidro-raio-pilula: 1000px;
+  --vidro-raio-grande: 34px;
+  --vidro-raio-clear: 23px;
+  --vidro-escurecer: 0.35;
+  --vidro-escurecer-pilula: 0.55;
+  --vidro-frost-pequeno: 6px;
+  --vidro-frost-grande: 16px;
+  --vidro-divisoria: rgba(255, 255, 255, 0.12);
+
+  /* Fontes */
+  --fonte-titulo: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --fonte-corpo: 'Poppins', 'Helvetica Neue', Arial, sans-serif;
+  --fonte-meta: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Estados (adaptação, fora do Figma). Repetidos por tema para funcionar também em tema aninhado. */
+:root, [data-tema="escuro"] {
+  --estado-positivo: #4FD18B;
+  --estado-atencao: #F2B544;
+  --estado-negativo: #FF7A88;
+}
+
+[data-tema="claro"], [data-tema="papel"] {
+  --estado-positivo: #157A47;
+  --estado-atencao: #8A5600;
+  --estado-negativo: #C72E48;
+}
+
+/* Fundo Camadas: uma variável por camada */
+:root {
+  --camada-1-de: #140530; --camada-1-para: #0D031F; --camada-1-borda: #7E768D;
+  --camada-2-de: #350466; --camada-2-para: #220242; --camada-2-borda: #9075AB;
+  --camada-3-de: #56029C; --camada-3-para: #380265; --camada-3-borda: #A274C8;
+  --camada-4-de: #7701D1; --camada-4-para: #4D0188; --camada-4-borda: #B473E6;
+  --camada-5-de: #970AFF; --camada-5-para: #6207A6; --camada-5-borda: #C678FF;
+  --camada-6-de: #B14DFF; --camada-6-para: #7332A6; --camada-6-borda: #D49DFF;
+  --camada-7-de: #CA8FFF; --camada-7-para: #835DA6; --camada-7-borda: #E2C2FF;
+  --camada-8-de: #E4D2FF; --camada-8-para: #9488A6; --camada-8-borda: #F0E6FF;
+}

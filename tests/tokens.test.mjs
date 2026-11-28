@@ -1,0 +1,71 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { carregarTokens, gerarTokensCss, gerarTipografiaCss } from '../scripts/tokens.mjs';
+
+const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
+const ler = (p) => readFileSync(join(raiz, p), 'utf8');
+const t = carregarTokens();
+
+test('css/tokens.css e css/tipografia.css estão em dia com tokens.json', () => {
+  assert.equal(ler('css/tokens.css'), gerarTokensCss(t), 'rode npm run tokens');
+  assert.equal(ler('css/tipografia.css'), gerarTipografiaCss(t), 'rode npm run tokens');
+});
+
+test('todas as cores são hexadecimais de 6 dígitos', () => {
+  const cores = [];
+  for (const grupo of Object.values(t.cor)) {
+    for (const [k, c] of Object.entries(grupo)) if (!k.startsWith('$')) cores.push([k, c.valor]);
+  }
+  for (const c of t.camadas.itens) cores.push(['camada', c.de], ['camada', c.para], ['camada', c.borda]);
+  for (const [nome, v] of cores) assert.match(v, /^#[0-9A-F]{6}$/, `${nome}: ${v}`);
+});
+
+test('o roxo da marca é o mesmo nas três coleções', () => {
+  assert.equal(t.cor.marca.roxo.valor, '#9300FF');
+  assert.equal(t.cor.social.roxo.valor, t.cor.marca.roxo.valor);
+  assert.equal(t.cor.roxo['500'].valor, t.cor.marca.roxo.valor);
+});
+
+test('cada estilo de texto usa uma família e um peso que o repositório entrega', () => {
+  const fontes = ler('css/fontes.css');
+  const familias = { titulo: 'Space Grotesk', corpo: 'Poppins', meta: 'Archivo' };
+  const estilos = { ...t.texto };
+  for (const escala of ['tela', 'a4']) {
+    for (const [k, v] of Object.entries(t.adaptacoes[escala])) if (typeof v === 'object') estilos[`${escala}-${k}`] = v;
+  }
+  for (const [nome, s] of Object.entries(estilos)) {
+    if (nome.startsWith('$')) continue;
+    const familia = familias[s.fonte];
+    assert.ok(familia, `${nome}: fonte "${s.fonte}" desconhecida`);
+    const re = new RegExp(`font-family: '${familia}';\\s*font-style: normal;\\s*font-weight: ${s.peso};`);
+    assert.match(fontes, re, `${nome}: ${familia} ${s.peso} não está em css/fontes.css`);
+  }
+});
+
+test('o Figma tem 23 estilos de texto e todos estão aqui', () => {
+  const n = Object.keys(t.texto).filter((k) => !k.startsWith('$')).length;
+  assert.equal(n, t.$origem.estilos_de_texto);
+});
+
+test('todo arquivo de fonte citado em css/fontes.css existe', () => {
+  const fontes = ler('css/fontes.css');
+  const arquivos = [...fontes.matchAll(/url\('\.\.\/(fontes\/[^']+)'\)/g)].map((m) => m[1]);
+  assert.ok(arquivos.length >= 14);
+  for (const a of arquivos) assert.ok(existsSync(join(raiz, a)), `falta ${a}`);
+});
+
+test('logo: as três versões têm o mesmo desenho e as cores certas', () => {
+  const escuro = ler('marca/bnkr-sobre-escuro.svg');
+  const claro = ler('marca/bnkr-sobre-claro.svg');
+  const atual = ler('marca/bnkr-currentcolor.svg');
+  const tracos = (s) => [...s.matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
+  assert.equal(tracos(escuro).length, 6);
+  assert.deepEqual(tracos(claro), tracos(escuro));
+  assert.deepEqual(tracos(atual), tracos(escuro));
+  assert.equal((escuro.match(/fill="#9300FF"/g) || []).length, 2, 'o "n" e o traço são roxos');
+  assert.equal((claro.match(/fill="#2E293B"/g) || []).length, 4, 'letras em grafite sobre claro');
+  assert.equal((escuro.match(/fill="#FFFFFF"/g) || []).length, 4, 'letras brancas sobre escuro');
+});

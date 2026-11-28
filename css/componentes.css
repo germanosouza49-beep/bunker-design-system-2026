@@ -1,0 +1,279 @@
+/* Bunker Design System · componentes
+   Linguagem do carrossel e dos componentes de apresentação (Figma, seções 04 e 07):
+   sem cartão preenchido, sem sombra, sem gradiente; estrutura com fios; roxo só no que é chave.
+   Medidas em em: o tamanho de cada componente sai das variáveis --*-tamanho
+   (escala de tela por padrão; .folha, em documento.css, ajusta para A4). */
+
+/* ---------- Logo ---------- */
+/* <img class="logo"> com o arquivo do fundo: marca/bnkr-sobre-escuro.svg ou marca/bnkr-sobre-claro.svg.
+   Para o logo acompanhar o tema sozinho, cole em linha o SVG de marca/bnkr-currentcolor.svg dentro de
+   <span class="logo">: as letras herdam --logo-letras e o roxo é fixo.
+   Nunca digitar o logo. O site não fica embaixo dele. */
+.logo { display: block; height: var(--logo-altura, 24px); width: auto; color: var(--logo-letras); flex: none; }
+.logo svg { height: 100%; width: auto; }
+
+/* ---------- Pílulas (Figma: Pílula/Contorno, Cheia, Tracejada, Neutra) ---------- */
+.pilula {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-family: var(--fonte-meta);
+  font-weight: 400;
+  font-size: var(--pilula-tamanho, 14px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--texto);
+  padding: 0.54em 0.96em;
+  border: max(1px, 0.077em) solid var(--destaque);
+  border-radius: var(--raio-pilula);
+  background: transparent;
+  white-space: nowrap;
+}
+.pilula--cheia { background: var(--destaque); color: var(--sobre-destaque); }
+.pilula--tracejada { border-style: dashed; font-family: var(--fonte-corpo); font-weight: 500; }
+.pilula--neutra { border-color: var(--contorno-neutro); font-family: var(--fonte-corpo); font-weight: 500; }
+a.pilula, button.pilula { cursor: pointer; text-decoration: none; }
+button.pilula[aria-pressed="true"] { background: var(--destaque); color: var(--sobre-destaque); }
+
+/* ---------- Seta (Figma: Seta, 260 × 32, traço 3 px roxo) ---------- */
+.seta {
+  display: inline-block;
+  position: relative;
+  width: var(--seta-largura, 8em);
+  height: 1em;
+  color: var(--destaque);
+}
+.seta::before {
+  content: "";
+  position: absolute; left: 0; right: 0.1em; top: 50%;
+  border-top: max(1.5px, 0.094em) solid currentColor;
+  transform: translateY(-50%);
+}
+.seta::after {
+  content: "";
+  position: absolute; right: 0.1em; top: 50%;
+  width: 0.5em; height: 0.5em;
+  border-top: max(1.5px, 0.094em) solid currentColor;
+  border-right: max(1.5px, 0.094em) solid currentColor;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* ---------- Botões (Figma: Botão/Primário e Botão/Contorno; cantos retos) ---------- */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--fonte-corpo);
+  font-weight: 500;
+  font-size: var(--botao-tamanho, 16px);
+  line-height: 1;
+  padding: 0.79em 1.29em;
+  border: max(1px, 0.071em) solid var(--destaque);
+  border-radius: 0;
+  background: var(--destaque);
+  color: var(--sobre-destaque);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.botao::after { content: "→"; }
+.botao--contorno { background: transparent; color: var(--texto); }
+.botao--sem-seta::after { content: none; }
+.botao:hover { filter: brightness(1.08); }
+
+/* ---------- Faixa (Figma: Faixa; fios em cima e embaixo, rótulo roxo + texto) ---------- */
+.faixa {
+  font-size: var(--faixa-tamanho, 18.5px);
+  border-block: var(--fio-espessura) solid var(--linha);
+  padding: 0.82em 0 0.9em;
+}
+.faixa__rotulo {
+  display: block;
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 1.3em;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--destaque); /* texto grande (≥ 24 px): o roxo da marca passa no contraste */
+}
+.faixa__texto { display: block; margin-top: 0.45em; line-height: 1.25; }
+
+/* ---------- Conclusão (Figma: Conclusão; barra roxa 64 × 4 + frase em Space Grotesk roxo) ---------- */
+.conclusao {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: var(--conclusao-tamanho, 24px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--destaque);
+  max-width: 30ch;
+  text-wrap: balance;
+}
+.conclusao::before {
+  content: "";
+  display: block;
+  width: 1.19em;
+  height: max(2px, 0.074em);
+  background: var(--destaque);
+  margin-bottom: 0.67em;
+}
+
+/* ---------- Indicador (Figma: Indicador; número roxo, fio roxo, legenda, fonte) ---------- */
+/* Número-prova. Dado ilustrativo sempre marcado na fonte até virar dado real do cliente. */
+.indicador { display: flex; flex-direction: column; min-width: 0; }
+.indicador__numero {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: var(--indicador-tamanho, clamp(56px, 6vw, 96px));
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  color: var(--destaque);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+}
+.indicador__numero small { font-size: 0.45em; letter-spacing: 0; margin-left: 0.08em; }
+.indicador__fio { display: block; height: var(--fio-chave); background: var(--destaque); margin: 0.6rem 0 0.9rem; border: 0; }
+.indicador__legenda { font-size: var(--indicador-legenda, 17px); line-height: 1.3; color: var(--texto); }
+.indicador__variacao {
+  display: inline-flex; align-items: center; gap: 0.35em;
+  font-family: var(--fonte-meta); font-size: 13px; letter-spacing: 0.02em;
+  margin-top: 0.35rem; color: var(--texto-apoio);
+}
+.indicador__variacao[data-sinal="positivo"]::before { content: "▲"; color: var(--estado-positivo); font-size: 0.8em; }
+.indicador__variacao[data-sinal="negativo"]::before { content: "▼"; color: var(--estado-negativo); font-size: 0.8em; }
+.indicador .fonte-dado { margin-top: 0.5rem; }
+
+/* ---------- Lista numerada (Figma: Linha numerada; 01–06 com fios entre as linhas) ---------- */
+.lista-numerada { counter-reset: item; font-size: var(--lista-tamanho, 18px); }
+.lista-numerada > li {
+  counter-increment: item;
+  display: grid;
+  grid-template-columns: 3em 1fr auto;
+  align-items: baseline;
+  column-gap: 1em;
+  padding: 0.85em 0;
+  border-bottom: var(--fio-espessura) solid var(--linha);
+}
+.lista-numerada > li:last-child { border-bottom: 0; }
+.lista-numerada > li::before {
+  content: counter(item, decimal-leading-zero);
+  font-family: var(--fonte-meta);
+  font-size: max(0.73em, var(--texto-minimo));
+  color: var(--destaque-texto);
+}
+.lista-numerada__titulo { font-weight: 500; line-height: 1.25; }
+.lista-numerada__apoio {
+  font-family: var(--fonte-meta);
+  font-weight: 300;
+  font-size: max(0.73em, var(--texto-minimo));
+  color: var(--texto-secundario);
+  text-align: right;
+}
+@media (max-width: 600px) {
+  .lista-numerada > li { grid-template-columns: 2.4em 1fr; }
+  .lista-numerada__apoio { grid-column: 2; text-align: left; margin-top: 0.35em; }
+}
+.lista-numerada__titulo + .lista-numerada__descricao { grid-column: 2 / -1; color: var(--texto-apoio); font-size: 0.85em; margin-top: 0.3em; }
+
+/* ---------- Cabeçalho e rodapé fixos (Figma: tags do topo; Rodapé/Apresentação) ---------- */
+.tags {
+  display: flex; flex-wrap: wrap; gap: 0.4em 2.2em;
+  font-family: var(--fonte-meta); font-weight: 300;
+  font-size: var(--tags-tamanho, 12px); letter-spacing: 0.02em;
+  color: var(--meta);
+}
+.rodape {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1em 1.5em;
+  font-family: var(--fonte-meta); font-weight: 300;
+  font-size: var(--rodape-tamanho, 12px); letter-spacing: 0.04em;
+  color: var(--meta);
+}
+.rodape__site { display: flex; flex-wrap: wrap; }
+.rodape__site span { white-space: nowrap; }
+.rodape__site span + span::before { content: "·"; margin: 0 0.9em; }
+
+/* ---------- Grade de pontos (Figma: Grade 39) ---------- */
+.grade-pontos {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 13), var(--ponto, 18px));
+  gap: calc(var(--ponto, 18px) * 0.4);
+}
+.grade-pontos > i {
+  width: var(--ponto, 18px); aspect-ratio: 1; border-radius: 50%;
+  border: max(1px, calc(var(--ponto, 18px) * 0.06)) solid var(--contorno-neutro);
+}
+.grade-pontos > i.cheio { background: var(--destaque); border-color: var(--destaque); }
+
+/* ---------- Tabela (adaptação para painel e relatório: só fios, sem zebra nem cartão) ---------- */
+.tabela { width: 100%; font-size: var(--tabela-tamanho, 15px); font-variant-numeric: tabular-nums lining-nums; }
+.tabela caption { text-align: left; caption-side: top; padding-bottom: 0.8em; }
+.tabela th {
+  font-family: var(--fonte-meta); font-weight: 400; font-size: max(0.8em, var(--texto-minimo));
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-secundario);
+  text-align: left; padding: 0 0.9em 0.8em 0; border-bottom: var(--fio-espessura) solid var(--linha);
+  white-space: nowrap;
+}
+.tabela td { padding: 0.85em 0.9em 0.85em 0; border-bottom: var(--fio-espessura) solid var(--linha); vertical-align: baseline; }
+.tabela tr:last-child td { border-bottom: 0; }
+.tabela .num, .tabela th.num { text-align: right; }
+.tabela th:last-child, .tabela td:last-child { padding-right: 0; }
+.tabela .chave { color: var(--destaque-texto); font-weight: 500; }
+.tabela tfoot td { border-top: var(--fio-chave) solid var(--destaque); font-weight: 500; }
+
+/* ---------- Gráficos (adaptação; regras em docs/design-system.md#graficos) ---------- */
+/* Uma série = roxo 500. Comparação = roxo (atual) + cinza (contexto). Mais de duas categorias =
+   gráficos pequenos lado a lado. Texto nunca na cor da série. Barras até 24 px, ponta arredondada 4 px. */
+/* Declaradas em cada [data-tema] para que var(--linha) resolva no tema do próprio gráfico. */
+:root, [data-tema] {
+  --grafico-serie: var(--roxo-500);
+  --grafico-contexto: var(--social-vazio);
+  --grafico-grade: var(--linha);
+  --grafico-area: rgb(var(--roxo-500-rgb) / 0.10);
+}
+[data-tema="claro"], [data-tema="papel"] { --grafico-contexto: var(--marca-cinza); }
+
+.grafico { font-size: var(--grafico-tamanho, 13px); color: var(--texto-apoio); }
+.grafico__titulo { font-family: var(--fonte-corpo); font-weight: 500; font-size: 1.15em; color: var(--texto); }
+.grafico__subtitulo { color: var(--texto-secundario); margin-top: 0.2em; }
+.grafico__legenda { display: flex; flex-wrap: wrap; gap: 0.4em 1.4em; margin: 0.9em 0 0.4em; }
+.grafico__legenda span { display: inline-flex; align-items: center; gap: 0.5em; }
+.grafico__legenda span::before { content: ""; width: 0.75em; height: 0.75em; border-radius: 2px; background: var(--cor, var(--grafico-serie)); }
+.grafico svg text { fill: var(--texto-secundario); font-family: var(--fonte-meta); font-size: 12px; }
+.grafico svg .rotulo-valor { fill: var(--texto); font-family: var(--fonte-corpo); font-weight: 500; }
+.grafico svg .grade { stroke: var(--grafico-grade); stroke-width: 1; shape-rendering: crispEdges; }
+.grafico svg .serie { fill: var(--grafico-serie); }
+.grafico svg .contexto { fill: var(--grafico-contexto); }
+.grafico svg .linha-serie { fill: none; stroke: var(--grafico-serie); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico svg .linha-contexto { fill: none; stroke: var(--grafico-contexto); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico svg .area-serie { fill: var(--grafico-area); }
+.grafico svg .marcador { fill: var(--grafico-serie); stroke: var(--fundo); stroke-width: 2; }
+.grafico svg [data-dica] { cursor: default; }
+.grafico svg [data-dica]:hover { filter: brightness(1.25); }
+.grafico svg [data-dica]:focus-visible { outline: none; stroke: var(--texto); stroke-width: 2px; paint-order: stroke; }
+.barras__item[data-dica]:focus-visible { outline: 2px solid var(--texto); outline-offset: 4px; }
+
+/* Barras em HTML puro, sem JavaScript (ranking de uma série). */
+.barras { display: grid; gap: 0.7em; font-size: var(--grafico-tamanho, 13px); }
+.barras__item { display: grid; grid-template-columns: minmax(7em, 30%) 1fr auto; align-items: center; column-gap: 1em; }
+.barras__nome { color: var(--texto-apoio); overflow-wrap: anywhere; }
+.barras__trilho { height: 14px; display: flex; align-items: center; }
+.barras__barra { height: 100%; width: calc(var(--valor, 0) * 1%); min-width: 2px; background: var(--grafico-serie); border-radius: 0 4px 4px 0; }
+.barras__valor { font-weight: 500; color: var(--texto); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
+
+/* Tabela de apoio do gráfico (a leitura sem cor). */
+.ver-tabela { margin-top: 1em; font-size: 13px; }
+.ver-tabela summary { cursor: pointer; color: var(--texto-secundario); font-family: var(--fonte-meta); letter-spacing: 0.04em; text-transform: uppercase; font-size: 12px; width: max-content; }
+.ver-tabela summary:hover { color: var(--texto); }
+.ver-tabela .tabela { margin-top: 0.8em; --tabela-tamanho: 13px; }
+
+/* Dica (tooltip) usada por js/dica.js */
+.dica {
+  position: fixed; z-index: 50; pointer-events: none;
+  background: var(--social-fundo); color: var(--social-texto);
+  border: 1px solid var(--social-vazio); border-radius: 6px;
+  padding: 0.5em 0.75em; font-size: 13px; line-height: 1.35;
+  max-width: 260px; box-shadow: 0 6px 20px rgb(0 0 0 / 0.35);
+  opacity: 0; transform: translateY(4px); transition: opacity 0.12s, transform 0.12s;
+}
+.dica[data-visivel] { opacity: 1; transform: none; }
+.dica strong { font-weight: 500; }

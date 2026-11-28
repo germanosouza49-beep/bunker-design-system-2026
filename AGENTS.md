@@ -1,0 +1,37 @@
+# Instruções para agentes: Bunker Design System
+
+Este repositório é a versão em código do [BUNKER] - DESIGN SYSTEM do Figma (biblioteca interna da equipe Bunker). Use-o para qualquer painel, relatório, proposta em HTML/PDF ou página da Bunker.
+
+## Antes de começar
+
+1. Leia `docs/design-system.md` (regras) e abra `index.html` (guia vivo).
+2. Parta do modelo mais próximo: `modelos/painel/index.html` (tela) ou `modelos/relatorio/relatorio.html` (A4). Troque o conteúdo e mantenha a estrutura.
+3. Importe `css/bunker.css` e, conforme o caso, `css/painel.css` ou `css/documento.css`. Não copie valores de cor ou fonte para dentro do projeto: use as variáveis (`var(--marca-roxo)`, `var(--texto)`, `var(--fonte-titulo)`).
+
+## Regras que não podem quebrar
+
+- Fundo preto, texto branco, roxo #9300FF só no que é chave: tarja, número, botão, fio.
+- Destaque do título = `<mark class="tarja">`. Nunca pintar só a palavra de roxo.
+- Títulos em Space Grotesk Light, corpo em Poppins, metadados em Archivo. Nada de outra fonte.
+- Painel e relatório usam os componentes de fio (indicador, lista numerada, faixa, conclusão, tabela). Sem cartão preenchido, sem sombra, sem gradiente.
+- Vidro (`.vidro`) só sobre as Camadas, foto ou ilustração, no máximo dois por tela, nunca um sobre o outro.
+- Camadas (`.camadas`) só nos cantos e laterais. Nunca atrás de título, texto ou logo. O teste confere isso.
+- Logo sempre pelo arquivo de `marca/`. O site nunca fica embaixo do logo.
+- Números, ressalvas e período nunca encolhem para caber. Ajuste a composição.
+- Dado que não é real vai marcado na fonte: "Dado ilustrativo".
+- Texto pequeno em roxo usa `var(--destaque-texto)` (roxo claro no escuro, roxo 700 no claro).
+- Gráfico: uma série em roxo; comparação em roxo + cinza; três ou mais categorias viram gráficos pequenos. Sempre com tabela de apoio (`<details class="ver-tabela">`) e dica (`data-dica` + `js/dica.js`). No SVG: `role="group"` com `aria-label` no `<svg>`, e cada barra com `tabindex="0" role="img" aria-label="…"` (o mesmo texto da dica).
+
+## Antes de entregar
+
+- Gere o arquivo com `npm run render -- <arquivo.html>` e olhe o PNG ou PDF.
+- Rode `npm test` se tiver mexido no repositório.
+- No painel: confira em 390 px e em 1440 px sem rolagem lateral.
+
+## Se o Figma mudou
+
+Não edite `css/tokens.css` nem `css/tipografia.css`: eles são gerados. Siga `docs/figma.md`: atualizar `tokens/tokens.json`, rodar `npm run tokens` e `npm test`, registrar no `CHANGELOG.md` e subir a versão.
+
+## O que não está aqui
+
+Posts, stories, carrosséis e apresentações 1920 × 1080 continuam sendo feitos no Figma, com os componentes publicados da biblioteca. O guia de produção dessas peças é interno da Bunker.

@@ -1,0 +1,84 @@
+/* Bunker Design System · painel (tela)
+   Adaptação para painéis e dashboards. Usa a linguagem de fios do Figma (seção 07: "botão, indicador,
+   linha numerada e rodapé, usados em story, slide, proposta e relatório") na escala de tela.
+   O vidro aparece no máximo em um ou dois elementos, sobre as Camadas do topo. */
+
+.painel {
+  --painel-margem: clamp(16px, 4vw, 56px);
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--painel-margem) var(--painel-margem);
+}
+
+/* Topo: logo à esquerda, tags e site no lado oposto. */
+.painel__barra {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 24px 0;
+  border-bottom: var(--fio-espessura) solid var(--linha);
+}
+.painel__barra .tags { justify-content: flex-end; }
+
+/* Capa do painel: título com tarja à esquerda, Camadas só no canto direito. */
+.painel__capa {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  margin: 0 calc(var(--painel-margem) * -1);
+  padding: clamp(40px, 6vw, 88px) var(--painel-margem) clamp(32px, 4vw, 56px);
+  min-height: 360px;
+}
+/* As camadas ficam presas à metade direita: nunca passam por trás do título ou do texto. */
+.painel__capa .camadas {
+  left: 54%;
+  --camadas-u: 0.6px;
+  --camadas-x: 560;
+  --camadas-y: -260;
+}
+.painel__capa-texto { position: relative; z-index: 1; max-width: min(760px, 62%); }
+.painel__capa-texto .secao { margin-bottom: 20px; }
+.painel__capa-texto .apoio { margin-top: 24px; }
+.painel__capa-dado { position: absolute; z-index: 1; right: var(--painel-margem); bottom: clamp(32px, 4vw, 56px); width: min(320px, 32%); }
+
+.painel__filtros { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; position: relative; z-index: 1; }
+
+/* Tela estreita: o texto ocupa a largura toda, então as camadas saem (nunca atrás de texto)
+   e o dado da capa deixa de ser vidro (vidro sobre preto chapado vira um cinza sem graça). */
+@media (max-width: 860px) {
+  .painel__capa { min-height: 0; padding-bottom: 32px; }
+  .painel__capa .camadas { display: none; }
+  .painel__capa-texto { max-width: none; }
+  .painel__capa-dado { position: relative; right: auto; bottom: auto; width: auto; margin-top: 32px; }
+  .painel__capa-dado.vidro { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; border-radius: 0; padding: 20px 0 0; border-top: var(--fio-espessura) solid var(--linha); }
+  .painel__capa-dado.vidro::before { content: none; }
+  .painel__barra .tags { display: none; }
+}
+
+/* Blocos: rótulo de seção + conteúdo, separados por fio. */
+.painel__bloco { padding: 40px 0; border-top: var(--fio-espessura) solid var(--linha); }
+.painel__bloco-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
+.painel__bloco-topo .titulo { font-size: clamp(24px, 2.4vw, 34px); }
+
+.painel__indicadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 40px 48px;
+}
+
+.painel__grade > * { min-width: 0; }
+.painel__grade { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 48px; }
+.painel__grade > .col-4 { grid-column: span 4; }
+.painel__grade > .col-5 { grid-column: span 5; }
+.painel__grade > .col-6 { grid-column: span 6; }
+.painel__grade > .col-7 { grid-column: span 7; }
+.painel__grade > .col-8 { grid-column: span 8; }
+.painel__grade > .col-12 { grid-column: 1 / -1; }
+@media (max-width: 960px) {
+  .painel__grade { grid-template-columns: minmax(0, 1fr); }
+  .painel__grade > [class*="col-"] { grid-column: 1 / -1; }
+}
+
+.painel__rolagem { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.painel__rolagem > svg { min-width: 640px; } /* = largura do viewBox: o texto do gráfico não encolhe abaixo de 12 px */
+.painel__rolagem > .tabela { min-width: 600px; }
+
+.painel__rodape { padding-top: 28px; border-top: var(--fio-espessura) solid var(--linha); }

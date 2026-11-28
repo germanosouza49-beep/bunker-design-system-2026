@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bunker-formato" content="painel">
+  <title>Painel de resultados · Bunker</title>
+  <link rel="stylesheet" href="../../css/bunker.css">
+  <link rel="stylesheet" href="../../css/painel.css">
+</head>
+<body>
+  <!-- Modelo de painel. Todos os números são ILUSTRATIVOS e estão marcados assim na fonte.
+       Troque os dados, mantenha a estrutura: capa com tarja, indicadores, gráficos, tabela, próximos passos. -->
+  <main class="painel">
+
+    <header class="painel__barra">
+      <img class="logo" src="../../marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 26px">
+      <p class="tags"><span>painel de resultados</span><span>tráfego pago</span><span>adsbunker.com</span></p>
+    </header>
+
+    <section class="painel__capa" aria-labelledby="titulo-painel">
+      <div class="camadas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="painel__capa-texto">
+        <p class="secao">Nome do cliente · novembro 2026</p>
+        <h1 class="titulo titulo--capa" id="titulo-painel">Leads de novembro <mark class="tarja">acima da meta.</mark></h1>
+        <p class="apoio">412 leads no mês, 18% a mais que em outubro, com o custo por lead 9% menor. A semana 4 foi a melhor do ano.</p>
+        <div class="painel__filtros" role="group" aria-label="Período">
+          <button class="pilula" type="button" aria-pressed="true">Últimos 30 dias</button>
+          <button class="pilula" type="button" aria-pressed="false">Trimestre</button>
+          <button class="pilula" type="button" aria-pressed="false">Ano</button>
+        </div>
+      </div>
+      <aside class="painel__capa-dado cartao vidro" aria-label="Investimento do mês">
+        <span class="cartao__rotulo">Investimento</span>
+        <span class="cartao__valor">R$ 18,4 mil</span>
+        <span class="cartao__descricao">Meta Ads e Google Ads, 01 a 30/11</span>
+      </aside>
+    </section>
+
+    <section class="painel__bloco" aria-labelledby="titulo-indicadores">
+      <div class="painel__bloco-topo">
+        <h2 class="secao" id="titulo-indicadores">01 · Indicadores do mês</h2>
+        <p class="fonte-dado">Dado ilustrativo · Meta Ads e Google Ads, 01–30/11/2026</p>
+      </div>
+      <div class="painel__indicadores">
+        <article class="indicador">
+          <span class="indicador__numero">412</span>
+          <hr class="indicador__fio">
+          <span class="indicador__legenda">leads em novembro</span>
+          <span class="indicador__variacao" data-sinal="positivo">18% contra outubro</span>
+        </article>
+        <article class="indicador">
+          <span class="indicador__numero"><small>R$</small>44,66</span>
+          <hr class="indicador__fio">
+          <span class="indicador__legenda">custo por lead</span>
+          <span class="indicador__variacao" data-sinal="positivo">9% menor que em outubro</span>
+        </article>
+        <article class="indicador">
+          <span class="indicador__numero">31</span>
+          <hr class="indicador__fio">
+          <span class="indicador__legenda">vendas fechadas</span>
+          <span class="indicador__variacao" data-sinal="negativo">3 a menos que em outubro</span>
+        </article>
+        <article class="indicador">
+          <span class="indicador__numero">7,5<small>%</small></span>
+          <hr class="indicador__fio">
+          <span class="indicador__legenda">dos leads viraram venda</span>
+          <span class="indicador__variacao">igual a outubro</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="painel__bloco" aria-labelledby="titulo-evolucao">
+      <div class="painel__grade">
+        <figure class="grafico col-7" aria-labelledby="titulo-evolucao">
+          <figcaption>
+            <h2 class="secao" id="titulo-evolucao">02 · Leads por semana</h2>
+            <p class="grafico__titulo" style="margin-top: 16px">Novembro cresceu em todas as semanas</p>
+            <p class="grafico__subtitulo">Leads por semana, novembro contra outubro</p>
+          </figcaption>
+          <div class="grafico__legenda">
+            <span style="--cor: var(--grafico-serie)">Novembro</span>
+            <span style="--cor: var(--grafico-contexto)">Outubro</span>
+          </div>
+          <div class="painel__rolagem">
+            <svg viewBox="0 0 640 256" role="group" aria-label="Leads por semana. Novembro: 78, 96, 112 e 126. Outubro: 70, 82, 85 e 112.">
+              <line class="grade" x1="40" x2="630" y1="220" y2="220"/><text x="32" y="224" text-anchor="end">0</text>
+              <line class="grade" x1="40" x2="630" y1="153.33" y2="153.33"/><text x="32" y="157.33" text-anchor="end">50</text>
+              <line class="grade" x1="40" x2="630" y1="86.67" y2="86.67"/><text x="32" y="90.67" text-anchor="end">100</text>
+              <line class="grade" x1="40" x2="630" y1="20" y2="20"/><text x="32" y="24" text-anchor="end">150</text>
+              <path class="contexto" d="M88.75 220V130.67Q88.75 126.67 92.75 126.67H108.75Q112.75 126.67 112.75 130.67V220Z" tabindex="0" role="img" aria-label="Semana 1 · outubro: 70 leads" data-dica="Semana 1 · outubro: 70 leads"/>
+              <path class="serie" d="M114.75 220V120Q114.75 116 118.75 116H134.75Q138.75 116 138.75 120V220Z" tabindex="0" role="img" aria-label="Semana 1 · novembro: 78 leads" data-dica="Semana 1 · novembro: 78 leads"/>
+              <text x="113.75" y="244" text-anchor="middle">Semana 1</text>
+              <path class="contexto" d="M236.25 220V114.67Q236.25 110.67 240.25 110.67H256.25Q260.25 110.67 260.25 114.67V220Z" tabindex="0" role="img" aria-label="Semana 2 · outubro: 82 leads" data-dica="Semana 2 · outubro: 82 leads"/>
+              <path class="serie" d="M262.25 220V96Q262.25 92 266.25 92H282.25Q286.25 92 286.25 96V220Z" tabindex="0" role="img" aria-label="Semana 2 · novembro: 96 leads" data-dica="Semana 2 · novembro: 96 leads"/>
+              <text x="261.25" y="244" text-anchor="middle">Semana 2</text>
+              <path class="contexto" d="M383.75 220V110.67Q383.75 106.67 387.75 106.67H403.75Q407.75 106.67 407.75 110.67V220Z" tabindex="0" role="img" aria-label="Semana 3 · outubro: 85 leads" data-dica="Semana 3 · outubro: 85 leads"/>
+              <path class="serie" d="M409.75 220V74.67Q409.75 70.67 413.75 70.67H429.75Q433.75 70.67 433.75 74.67V220Z" tabindex="0" role="img" aria-label="Semana 3 · novembro: 112 leads" data-dica="Semana 3 · novembro: 112 leads"/>
+              <text x="408.75" y="244" text-anchor="middle">Semana 3</text>
+              <path class="contexto" d="M531.25 220V74.67Q531.25 70.67 535.25 70.67H551.25Q555.25 70.67 555.25 74.67V220Z" tabindex="0" role="img" aria-label="Semana 4 · outubro: 112 leads" data-dica="Semana 4 · outubro: 112 leads"/>
+              <path class="serie" d="M557.25 220V56Q557.25 52 561.25 52H577.25Q581.25 52 581.25 56V220Z" tabindex="0" role="img" aria-label="Semana 4 · novembro: 126 leads" data-dica="Semana 4 · novembro: 126 leads"/>
+              <text x="556.25" y="244" text-anchor="middle">Semana 4</text>
+              <text class="rotulo-valor" x="569.25" y="42" text-anchor="middle">126</text>
+            </svg>
+          </div>
+          <details class="ver-tabela">
+            <summary>Ver os números em tabela</summary>
+            <table class="tabela">
+              <thead><tr><th scope="col">Semana</th><th scope="col" class="num">Outubro</th><th scope="col" class="num">Novembro</th></tr></thead>
+              <tbody>
+                <tr><td>Semana 1</td><td class="num">70</td><td class="num">78</td></tr>
+                <tr><td>Semana 2</td><td class="num">82</td><td class="num">96</td></tr>
+                <tr><td>Semana 3</td><td class="num">85</td><td class="num">112</td></tr>
+                <tr><td>Semana 4</td><td class="num">112</td><td class="num">126</td></tr>
+              </tbody>
+              <tfoot><tr><td>Total</td><td class="num">349</td><td class="num">412</td></tr></tfoot>
+            </table>
+          </details>
+        </figure>
+
+        <figure class="grafico col-5" aria-labelledby="titulo-canais">
+          <figcaption>
+            <h2 class="secao" id="titulo-canais">03 · Leads por campanha</h2>
+            <p class="grafico__titulo" style="margin-top: 16px">Remarketing puxou o mês</p>
+            <p class="grafico__subtitulo">Leads em novembro, por campanha</p>
+          </figcaption>
+          <div class="barras" style="margin-top: 28px">
+            <div class="barras__item" tabindex="0" data-dica="Remarketing: 148 leads"><span class="barras__nome">Remarketing</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 100"></span></span><span class="barras__valor">148</span></div>
+            <div class="barras__item" tabindex="0" data-dica="Público semelhante: 121 leads"><span class="barras__nome">Público semelhante</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 81.8"></span></span><span class="barras__valor">121</span></div>
+            <div class="barras__item" tabindex="0" data-dica="Pesquisa Google: 87 leads"><span class="barras__nome">Pesquisa Google</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 58.8"></span></span><span class="barras__valor">87</span></div>
+            <div class="barras__item" tabindex="0" data-dica="Interesses amplos: 56 leads"><span class="barras__nome">Interesses amplos</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 37.8"></span></span><span class="barras__valor">56</span></div>
+          </div>
+          <p class="fonte-dado" style="margin-top: 24px">Dado ilustrativo · Meta Ads e Google Ads, 01–30/11/2026</p>
+        </figure>
+      </div>
+    </section>
+
+    <section class="painel__bloco" aria-labelledby="titulo-campanhas">
+      <div class="painel__bloco-topo">
+        <h2 class="secao" id="titulo-campanhas">04 · Campanhas</h2>
+        <p class="fonte-dado">Dado ilustrativo · 01–30/11/2026</p>
+      </div>
+      <div class="painel__rolagem">
+        <table class="tabela">
+          <thead>
+            <tr><th scope="col">Campanha</th><th scope="col">Situação</th><th scope="col" class="num">Investimento</th><th scope="col" class="num">Leads</th><th scope="col" class="num">Custo por lead</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Remarketing</td><td><span class="pilula pilula--cheia" style="--pilula-tamanho: 12px">Em escala</span></td><td class="num">R$ 4.810</td><td class="num">148</td><td class="num chave">R$ 32,50</td></tr>
+            <tr><td>Público semelhante</td><td><span class="pilula" style="--pilula-tamanho: 12px">Em teste</span></td><td class="num">R$ 5.920</td><td class="num">121</td><td class="num">R$ 48,93</td></tr>
+            <tr><td>Pesquisa Google</td><td><span class="pilula" style="--pilula-tamanho: 12px">Em teste</span></td><td class="num">R$ 4.350</td><td class="num">87</td><td class="num">R$ 50,00</td></tr>
+            <tr><td>Interesses amplos</td><td><span class="pilula pilula--neutra" style="--pilula-tamanho: 12px">Pausada</span></td><td class="num">R$ 3.320</td><td class="num">56</td><td class="num">R$ 59,29</td></tr>
+          </tbody>
+          <tfoot>
+            <tr><td colspan="2">Total</td><td class="num">R$ 18.400</td><td class="num">412</td><td class="num">R$ 44,66</td></tr>
+          </tfoot>
+        </table>
+      </div>
+    </section>
+
+    <section class="painel__bloco" aria-labelledby="titulo-proximos">
+      <div class="painel__grade">
+        <div class="col-7">
+          <h2 class="secao" id="titulo-proximos" style="margin-bottom: 12px">05 · Próximos passos</h2>
+          <ol class="lista-numerada">
+            <li><span class="lista-numerada__titulo">Levar verba de interesses amplos para remarketing</span><span class="lista-numerada__apoio">até 05/12</span></li>
+            <li><span class="lista-numerada__titulo">Testar dois criativos novos no público semelhante</span><span class="lista-numerada__apoio">até 10/12</span></li>
+            <li><span class="lista-numerada__titulo">Revisar o roteiro de atendimento com o comercial</span><span class="lista-numerada__apoio">marketing + vendas</span></li>
+          </ol>
+        </div>
+        <div class="col-5" style="align-self: center">
+          <p class="conclusao">Mais leads e mais baratos. Agora o gargalo está no fechamento, não no anúncio.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="painel__rodape rodape">
+      <img class="logo" src="../../marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 22px">
+      <p class="rodape__site"><span>adsbunker.com</span><span>atualizado em 30/11/2026</span></p>
+    </footer>
+  </main>
+  <script src="../../js/dica.js" defer></script>
+</body>
+</html>

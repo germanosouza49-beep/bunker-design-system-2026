@@ -1,0 +1,290 @@
+/* Gerado por scripts/tokens.mjs a partir de tokens/tokens.json. Não edite à mão. */
+
+/* Estilos de texto do Figma, nos px do formato de origem (carrossel e story 1080, slide 1920). */
+.txt-social-numero-gigante {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 440px;
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+}
+.txt-social-titulo-capa {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 108px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-social-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 100px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-social-titulo-m {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 72px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-social-destaque {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 54px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.txt-social-rotulo-de-area {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-social-subtitulo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+.txt-social-corpo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+.txt-social-corpo-forte {
+  font-family: var(--fonte-corpo);
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+.txt-social-rodape {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.txt-social-pilula {
+  font-family: var(--fonte-meta);
+  font-weight: 400;
+  font-size: 26px;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.txt-social-meta {
+  font-family: var(--fonte-meta);
+  font-weight: 300;
+  font-size: 19px;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+.txt-story-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 120px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-story-corpo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 40px;
+  line-height: 1.3;
+  letter-spacing: normal;
+}
+.txt-apresentacao-numero {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 220px;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.txt-apresentacao-titulo-capa {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 140px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-apresentacao-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 92px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-apresentacao-subtitulo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 34px;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.txt-apresentacao-corpo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 28px;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.txt-apresentacao-dado {
+  font-family: var(--fonte-corpo);
+  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+.txt-apresentacao-meta {
+  font-family: var(--fonte-meta);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.txt-marca-titulo {
+  font-family: var(--fonte-corpo);
+  font-weight: 600;
+  font-size: 64px;
+  line-height: 1.15;
+  letter-spacing: normal;
+}
+.txt-marca-corpo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 32px;
+  line-height: 1.45;
+  letter-spacing: normal;
+}
+
+/* Adaptações (fora do Figma): escala de tela para painéis. */
+.txt-tela-numero {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: clamp(56px, 6vw, 96px);
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.txt-tela-titulo-capa {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-tela-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: clamp(30px, 3.2vw, 48px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-tela-destaque {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 24px;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+}
+.txt-tela-subtitulo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 18px;
+  line-height: 1.4;
+  letter-spacing: normal;
+}
+.txt-tela-corpo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+.txt-tela-dado {
+  font-family: var(--fonte-corpo);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.2;
+  letter-spacing: normal;
+}
+.txt-tela-secao {
+  font-family: var(--fonte-meta);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.txt-tela-meta {
+  font-family: var(--fonte-meta);
+  font-weight: 300;
+  font-size: 12px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
+
+/* Adaptações (fora do Figma): escala A4 para relatórios. */
+.txt-a4-numero {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 64px;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+}
+.txt-a4-titulo-capa {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 60px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+.txt-a4-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: 36px;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+.txt-a4-destaque {
+  font-family: var(--fonte-titulo);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+.txt-a4-corpo {
+  font-family: var(--fonte-corpo);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+.txt-a4-dado {
+  font-family: var(--fonte-corpo);
+  font-weight: 500;
+  font-size: 12.5px;
+  line-height: 1.25;
+  letter-spacing: normal;
+}
+.txt-a4-secao {
+  font-family: var(--fonte-meta);
+  font-weight: 400;
+  font-size: 10.5px;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.txt-a4-meta {
+  font-family: var(--fonte-meta);
+  font-weight: 300;
+  font-size: 10px;
+  line-height: 1.3;
+  letter-spacing: 0.04em;
+}
