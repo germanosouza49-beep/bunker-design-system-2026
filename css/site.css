@@ -13,7 +13,7 @@
 .site__cabeca .apoio { font-size: clamp(16px, 1.4vw, 19px); }
 
 /* ---------- Topo do site ---------- */
-.site-topo { position: sticky; top: 0; z-index: 50; background: rgb(0 0 0 / 0.82); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid var(--linha); }
+.site-topo { position: sticky; top: 0; z-index: 50; background: var(--topo-site); -webkit-backdrop-filter: blur(16px) saturate(150%); backdrop-filter: blur(16px) saturate(150%); border-bottom: 1px solid var(--linha); }
 [data-tema="claro"] .site-topo, .site-topo[data-tema="claro"] { background: rgb(220 220 220 / 0.86); }
 .site-topo__dentro { display: flex; align-items: center; gap: 32px; min-height: 72px; padding: 0 var(--site-margem); max-width: calc(var(--site-largura) + 2 * var(--site-margem)); margin: 0 auto; }
 .site-topo__nav { display: flex; align-items: center; gap: 28px; margin-left: auto; }

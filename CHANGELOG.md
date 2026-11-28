@@ -1,5 +1,19 @@
 # Mudanças
 
+## 1.4.0 · 28/11/2026
+
+Ponte entre os componentes criados no Figma (página "11 · UI · Painéis e sites") e o código.
+
+- **Espelho da coleção do Figma:** `tokens.json > interface` espelha as 26 variáveis da coleção "Bunker · Interface", os 28 estilos de texto `Interface/*` e `Site/*` e os 2 estilos de efeito.
+- **Variáveis novas no CSS**, com os mesmos nomes de CSS que o Figma usa: `--ui-hover-linha`, `--roxo-6`, `--roxo-10`, `--roxo-12`, `--roxo-16`, `--neutro-12`, `--positivo-12`, `--atencao-12`, `--negativo-12`, `--info-8`, `--positivo-8`, `--atencao-8`, `--negativo-8`, `--veu`, `--topo-site` e `--vidro-escurecer-cor`. Os componentes passaram a usar essas variáveis no lugar de valores escritos à mão.
+- **Mapa Figma ↔ código:** `docs/figma-componentes.md` liga cada componente do Figma à classe ou ao elemento HTML, com as diferenças conhecidas.
+- **Capturas:** 8 capturas da página 11 em `docs/referencias-figma/11-*.png`.
+- **Ajustes no Figma, para casar com o código:**
+  - `Interface/Sobretítulo` usava Archivo Medium, peso que o repositório não entrega, e passou para Archivo Regular;
+  - `Interface/KPI`, `Título modal` e `Título` ganharam tracking −3% e a mesma entrelinha do CSS;
+  - o nome de CSS de `Translúcido/Preto 35%` virou `--vidro-escurecer-cor`.
+- **Testes:** 4 novos, num total de 40. Conferem que cada variável do Figma existe no CSS, que os valores batem, que os estilos usam só fontes entregues e que o mapa cita todas as seções.
+
 ## 1.3.1 · 28/11/2026
 
 - **Ícones corrigidos:** os 35 SVGs carregavam o `<svg>` interno do Lucide, não eram XML válido e saíam com traço 2. Agora cada um tem um único `<svg>`, com traço de 1,5 px, e um teste confere isso.

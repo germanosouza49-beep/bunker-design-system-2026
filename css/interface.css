@@ -12,8 +12,26 @@
   --ui-anel: 0 0 0 3px rgb(var(--roxo-500-rgb) / 0.35);
   --ui-sombra: 0 12px 32px rgb(0 0 0 / 0.45);
   --ui-tempo: 0.15s;
+  /* Translúcidos: mesmos nomes do "code syntax" das variáveis Translúcido/* da coleção
+     "Bunker · Interface" no Figma (ver tokens.json > interface). */
+  --ui-hover-linha: rgb(255 255 255 / 0.03);
+  --roxo-6: rgb(var(--roxo-500-rgb) / 0.06);
+  --roxo-10: rgb(var(--roxo-500-rgb) / 0.10);
+  --roxo-12: rgb(var(--roxo-500-rgb) / 0.12);
+  --roxo-16: rgb(var(--roxo-500-rgb) / 0.16);
+  --neutro-12: color-mix(in srgb, var(--social-secundario) 12%, transparent);
+  --positivo-12: color-mix(in srgb, var(--estado-positivo) 12%, transparent);
+  --atencao-12: color-mix(in srgb, var(--estado-atencao) 12%, transparent);
+  --negativo-12: color-mix(in srgb, var(--estado-negativo) 12%, transparent);
+  --info-8: color-mix(in srgb, var(--roxo-claro) 8%, transparent);
+  --positivo-8: color-mix(in srgb, var(--estado-positivo) 8%, transparent);
+  --atencao-8: color-mix(in srgb, var(--estado-atencao) 8%, transparent);
+  --negativo-8: color-mix(in srgb, var(--estado-negativo) 8%, transparent);
+  --veu: rgb(0 0 0 / 0.72);
+  --topo-site: rgb(0 0 0 / 0.82);
+  --vidro-escurecer-cor: rgb(0 0 0 / var(--vidro-escurecer));
 }
-[data-tema="claro"], [data-tema="papel"] { --ui-hover: rgb(13 13 13 / 0.06); --ui-sombra: 0 12px 32px rgb(13 13 13 / 0.18); }
+[data-tema="claro"], [data-tema="papel"] { --ui-hover: rgb(13 13 13 / 0.06); --ui-hover-linha: rgb(13 13 13 / 0.03); --ui-sombra: 0 12px 32px rgb(13 13 13 / 0.18); }
 
 /* ---------- Ícones (marca/icones/sprite.svg) ---------- */
 .icone { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: middle; }
@@ -209,7 +227,7 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
   font-size: 14px; color: var(--texto-apoio); text-decoration: none; transition: background-color var(--ui-tempo), color var(--ui-tempo);
 }
 .lateral__item:hover { background: var(--ui-hover); color: var(--texto); }
-.lateral__item[aria-current="page"] { color: var(--texto); background: rgb(var(--roxo-500-rgb) / 0.12); }
+.lateral__item[aria-current="page"] { color: var(--texto); background: var(--roxo-12); }
 .lateral__item[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--destaque); }
 .lateral__item .contador { margin-left: auto; font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-secundario); }
 .lateral__rodape { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-top: 1px solid var(--linha); font-size: 13px; }
@@ -273,7 +291,7 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 .tabela--app td { height: 48px; padding-top: 0; padding-bottom: 0; vertical-align: middle; }
 .tabela--app tbody tr { transition: background-color var(--ui-tempo); }
 .tabela--app tbody tr:hover { background: color-mix(in srgb, var(--texto) 3%, transparent); }
-.tabela--app tbody tr[aria-selected="true"] { background: rgb(var(--roxo-500-rgb) / 0.10); }
+.tabela--app tbody tr[aria-selected="true"] { background: var(--roxo-10); }
 .tabela--app tr:last-child td { border-bottom: 0; }
 .tabela--app .col-marca { width: 48px; }
 .tabela--compacta td { height: 36px; }
@@ -295,7 +313,7 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
   color: var(--texto-apoio); border: 1px solid var(--contorno-neutro);
 }
 .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cor); flex: none; }
-.status--marca { --cor: var(--destaque); color: var(--destaque-texto); border-color: transparent; background: rgb(var(--roxo-500-rgb) / 0.16); }
+.status--marca { --cor: var(--destaque); color: var(--destaque-texto); border-color: transparent; background: var(--roxo-16); }
 .status--positivo, .status--atencao, .status--negativo { color: var(--cor); border-color: transparent; background: color-mix(in srgb, var(--cor) 12%, transparent); }
 .status--positivo { --cor: var(--estado-positivo); }
 .status--atencao { --cor: var(--estado-atencao); }
@@ -362,7 +380,7 @@ dialog.modal, dialog.gaveta {
   padding: 0; border: 1px solid var(--linha); border-radius: 0; color: var(--texto);
   background: var(--superficie); box-shadow: var(--ui-sombra);
 }
-dialog.modal::backdrop, dialog.gaveta::backdrop { background: rgb(0 0 0 / 0.72); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+dialog.modal::backdrop, dialog.gaveta::backdrop { background: var(--veu); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 dialog.modal { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 32px); }
 .modal__corpo { display: grid; gap: 16px; padding: 32px; }
 .modal__titulo { font: 300 28px/1.1 var(--fonte-titulo); letter-spacing: -0.03em; }

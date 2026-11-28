@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { carregarTokens, gerarTokensCss, gerarTipografiaCss } from '../scripts/tokens.mjs';
@@ -85,4 +85,47 @@ test('ícones: 35 SVGs válidos, sem <svg> aninhado e com traço 1,5', async () 
   const sprite = readFileSync(join(pasta, 'sprite.svg'), 'utf8');
   assert.equal((sprite.match(/<symbol\b/g) || []).length, 35);
   assert.equal((sprite.match(/<svg\b/g) || []).length, 1, 'sprite sem <svg> dentro dos símbolos');
+});
+
+test('interface: toda variável da coleção "Bunker · Interface" do Figma existe no CSS com o mesmo nome', () => {
+  const css = ['base', 'tokens', 'interface', 'site'].map((n) => ler(`css/${n}.css`)).join('\n');
+  const vars = t.interface.variaveis;
+  assert.equal(vars.length, 26);
+  for (const v of vars) assert.match(css, new RegExp(`${v.css}:\\s`), `${v.figma} → ${v.css} não está definida no CSS`);
+});
+
+test('interface: valores espelhados batem com os tokens e o CSS', () => {
+  const por = Object.fromEntries(t.interface.variaveis.map((v) => [v.css, v]));
+  const est = t.adaptacoes.estado;
+  assert.equal(por['--estado-positivo'].valor, est.positivo.escuro);
+  assert.equal(por['--estado-atencao'].valor, est.atencao.escuro);
+  assert.equal(por['--estado-negativo'].valor, est.negativo.escuro);
+  assert.equal(por['--roxo-claro'].valor, t.cor.componentes['roxo-claro'].valor);
+  assert.equal(por['--texto-apoio'].valor, t.cor.componentes.apoio.valor);
+  assert.equal(por['--superficie'].valor, t.cor.social.tinta.valor);
+  const ui = ler('css/interface.css');
+  for (const [nome, px] of [['--ui-g', 48], ['--ui-m', 40], ['--ui-p', 32]]) {
+    assert.equal(por[nome].valor, px);
+    assert.match(ui, new RegExp(`${nome}: ${px}px;`));
+  }
+  for (const [nome, alfa] of [['--veu', 0.72], ['--topo-site', 0.82], ['--ui-hover', 0.06], ['--ui-hover-linha', 0.03]]) {
+    assert.equal(por[nome].alfa, alfa);
+    assert.match(ui, new RegExp(`${nome}: rgb\\(\\d+ \\d+ \\d+ / ${alfa.toFixed(2)}\\)`));
+  }
+});
+
+test('interface: estilos de texto do Figma só usam fontes e pesos que o repositório entrega', () => {
+  const fontes = ler('css/fontes.css');
+  const familias = { titulo: 'Space Grotesk', corpo: 'Poppins', meta: 'Archivo' };
+  for (const [nome, [fonte, peso]] of Object.entries(t.interface.estilos_de_texto)) {
+    const re = new RegExp(`font-family: '${familias[fonte]}';\\s*font-style: normal;\\s*font-weight: ${peso};`);
+    assert.match(fontes, re, `${nome}: ${familias[fonte]} ${peso} não está em css/fontes.css`);
+  }
+});
+
+test('docs: o mapa Figma ↔ código cita todas as seções da página 11', () => {
+  const mapa = ler('docs/figma-componentes.md');
+  for (const id of ['46:84', '46:88', '46:92', '46:96', '46:100', '46:104', '66:1043', '66:1047', '66:1051']) assert.ok(mapa.includes(id), id);
+  const capturas = readdirSync(join(raiz, 'docs/referencias-figma'));
+  for (const i of [2, 3, 4, 5, 7, 8]) assert.ok(capturas.some((f) => f.startsWith(`11-${i}-`)), `captura da seção ${i}`);
 });

@@ -17,7 +17,7 @@ Qualquer pessoa pode ler tudo o que entra aqui, inclusive o histórico. Nunca in
    - `modelos/site/index.html`: site ou landing, com `css/site.css`;
    - `modelos/relatorio/relatorio.html`: relatório A4.
 
-   Botão, campo, abas, tabela com ordenação, status, alerta, modal e os demais componentes de interface estão em `interface.html` e `docs/interface.md`. Use esses componentes; não crie outros parecidos.
+   Botão, campo, abas, tabela com ordenação, status, alerta, modal e os demais componentes de interface estão em `interface.html` e `docs/interface.md`. Use esses componentes; não crie outros parecidos. Para passar uma tela do Figma para o código, use o mapa em `docs/figma-componentes.md`.
 3. Importe `css/bunker.css` (já inclui a interface) e, conforme o caso, `css/painel.css` ou `css/documento.css`. Para interação, inclua `js/icones.js` e `js/interface.js`. Não copie valores de cor ou fonte para dentro do projeto: use as variáveis (`var(--marca-roxo)`, `var(--texto)`, `var(--fonte-titulo)`).
 
 ## Regras que não podem quebrar

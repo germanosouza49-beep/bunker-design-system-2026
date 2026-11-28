@@ -6,8 +6,8 @@ Para restaurantes, use o design system da Bunker Food. A vertical tem paleta, lo
 
 **Fonte da verdade: o Figma.** O arquivo [BUNKER] - DESIGN SYSTEM, biblioteca interna da equipe Bunker, é onde a marca é decidida. Este repositório traduz o Figma em código e não cria regra própria. O que foi adaptado para tela e A4 está marcado como adaptação.
 
-- Versão: **1.3.1** (28/11/2026), com os componentes de interface para painéis, os blocos de site e os componentes de apoio.
-- Guia vivo: abra [`index.html`](index.html) no navegador. Os componentes de interface estão em [`interface.html`](interface.html), e a especificação em [`docs/interface.md`](docs/interface.md).
+- Versão: **1.4.0** (28/11/2026), com os componentes de interface para painéis, os blocos de site e os componentes de apoio.
+- Guia vivo: abra [`index.html`](index.html) no navegador. Os componentes de interface estão em [`interface.html`](interface.html), e a especificação em [`docs/interface.md`](docs/interface.md). O mapa entre os componentes do Figma e as classes do código está em [`docs/figma-componentes.md`](docs/figma-componentes.md).
 - Referência completa: [`docs/design-system.md`](docs/design-system.md).
 - Como atualizar a partir do Figma: [`docs/figma.md`](docs/figma.md).
 - Instruções para agentes: [`AGENTS.md`](AGENTS.md).
