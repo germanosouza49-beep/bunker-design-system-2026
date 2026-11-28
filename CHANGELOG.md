@@ -1,5 +1,18 @@
 # Mudanças
 
+## 1.2.0 · 28/11/2026
+
+Componentes de interface para painéis (Fase 1). São uma adaptação pendente de aprovação: o Figma tinha só peças de arte. A pesquisa de mercado cobriu Carbon, Polaris, Material 3, Tremor, o component.gallery e os kits Simple Design System e Material 3 da comunidade do Figma. A especificação está em `docs/interface.md`. No Figma, os mesmos componentes estão na página "11 · UI · Painéis e sites", que não foi publicada.
+
+- **Formulários:** botões com variantes Primário, Contorno, Texto e Perigo, tamanhos G, M e P, ícone, desabilitado e carregando. Botão de ícone. Campo, área de texto, seleção, busca, caixa de marcação, opção única e chave (`.alternador`), com ajuda e erro.
+- **Navegação:** abas acessíveis por teclado, seletor segmentado, trilha, paginação, menu suspenso, barra lateral e barra do topo, com menu de celular.
+- **Dados:** cartão de KPI com mini gráfico, tabela de aplicativo com cabeçalho fixo, ordenação, seleção e ações em massa. Status, progresso com meta, avatar, estado vazio e esqueleto.
+- **Retorno ao usuário:** alerta, aviso rápido (`window.bunkerAviso`), modal e painel lateral com `<dialog>`.
+- **Ícones:** 35 ícones de interface derivados do Lucide (ISC) com traço 1,5, em `marca/icones/`, mais `js/icones.js`.
+- **Novos arquivos:** `css/interface.css` (já importado por `bunker.css`), `js/interface.js`, a variável `--superficie` por tema, o modelo `modelos/app/index.html` e o guia `interface.html`.
+- **Cores de estado no tema claro** escurecidas para passar 4,5:1 sobre #DCDCDC: #0E6A3C, #7D4E00 e #A8213A.
+- **Testes:** 12 novos, num total de 28. Cobrem largura sem rolagem, texto mínimo, nome acessível de campos e botões, abas pelo teclado, ordenação, seleção, modal, painel lateral, aviso, menu do celular e contraste.
+
 ## 1.1.0 · 28/11/2026
 
 - Inclui dois exemplos de ilustração da seção 06 no guia e no pacote.

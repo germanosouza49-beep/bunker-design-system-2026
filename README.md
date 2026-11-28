@@ -6,8 +6,8 @@ Para restaurantes, use o design system da Bunker Food. A vertical tem paleta, lo
 
 **Fonte da verdade: o Figma.** O arquivo [BUNKER] - DESIGN SYSTEM, biblioteca interna da equipe Bunker, é onde a marca é decidida. Este repositório traduz o Figma em código e não cria regra própria. O que foi adaptado para tela e A4 está marcado como adaptação.
 
-- Versão: **1.1.0** (28/11/2026).
-- Guia vivo: abra [`index.html`](index.html) no navegador.
+- Versão: **1.2.0** (28/11/2026), com os componentes de interface para painéis.
+- Guia vivo: abra [`index.html`](index.html) no navegador. Os componentes de interface estão em [`interface.html`](interface.html), e a especificação em [`docs/interface.md`](docs/interface.md).
 - Referência completa: [`docs/design-system.md`](docs/design-system.md).
 - Como atualizar a partir do Figma: [`docs/figma.md`](docs/figma.md).
 - Instruções para agentes: [`AGENTS.md`](AGENTS.md).
@@ -19,10 +19,10 @@ Para restaurantes, use o design system da Bunker Food. A vertical tem paleta, lo
 | `tokens/tokens.json` | Cores, medidas, os 23 estilos de texto, receita do vidro e das Camadas, espelhando o Figma. Também guarda as adaptações para tela e A4. |
 | `css/` | `bunker.css` (ponto de entrada), `tokens.css` e `tipografia.css` (gerados), `fontes.css`, `base.css`, `componentes.css`, `vidro.css`, e os opcionais `painel.css` e `documento.css`. |
 | `fontes/` | Space Grotesk (300, 400), Poppins (400, 500, 600) e Archivo (300, 400) em woff2, com as licenças OFL. |
-| `marca/` | Logo bnkr sobre escuro, sobre claro e com `currentColor`, em vetor. |
+| `marca/` | Logo bnkr sobre escuro, sobre claro e com `currentColor`, em vetor. Em `marca/icones/`, 35 ícones de interface (Lucide, ISC) com traço 1,5. |
 | `ilustracoes/` | Dois exemplos aprovados em cromo iridescente da seção 06 do Figma, em WebP. |
-| `js/dica.js` | Dica (tooltip) para gráficos e números, sem dependências. |
-| `modelos/` | Painel (`modelos/painel/index.html`) e relatório A4 (`modelos/relatorio/relatorio.html`). |
+| `js/` | `dica.js` (tooltip de gráficos), `interface.js` (abas, ordenação e seleção de tabela, modal, painel lateral, avisos, menu do celular) e `icones.js` (injeta os ícones na página). Sem dependências. |
+| `modelos/` | Painel de resultados (`modelos/painel/index.html`), painel em formato de aplicativo (`modelos/app/index.html`) e relatório A4 (`modelos/relatorio/relatorio.html`). |
 | `scripts/` | `tokens.mjs` gera o CSS a partir do JSON; `render.mjs` gera PNG e PDF. |
 | `docs/referencias-figma/` | Capturas das seções do Figma usadas como referência. |
 

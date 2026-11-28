@@ -13,6 +13,7 @@
   --meta: var(--social-meta);               /* #DBDBDB: tags do topo, site e página */
   --linha: var(--social-linha);             /* #2E2E2E: fios e divisórias */
   --contorno-neutro: var(--social-vazio);   /* #5C5C5C: pílula neutra, itens inativos */
+  --superficie: var(--social-tinta);        /* #0D0D0D: campo, menu, modal, aviso (interface) */
   --destaque: var(--marca-roxo);            /* tarja, número, botão, fio-chave */
   --destaque-texto: var(--roxo-claro);      /* roxo em texto pequeno sobre escuro */
   --sobre-destaque: var(--marca-branco);
@@ -29,6 +30,7 @@
   --meta: var(--marca-grafite);
   --linha: rgb(13 13 13 / 0.16);
   --contorno-neutro: var(--social-secundario);
+  --superficie: var(--marca-nevoa);
   --destaque: var(--marca-roxo);
   --destaque-texto: var(--roxo-700);
   --sobre-destaque: var(--marca-branco);
@@ -45,6 +47,7 @@
   --meta: var(--marca-grafite);
   --linha: var(--social-fechamento);
   --contorno-neutro: var(--marca-cinza);
+  --superficie: var(--marca-branco);
   --destaque: var(--marca-roxo);
   --destaque-texto: var(--roxo-700);
   --sobre-destaque: var(--marca-branco);

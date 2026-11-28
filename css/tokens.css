@@ -66,9 +66,9 @@
 }
 
 [data-tema="claro"], [data-tema="papel"] {
-  --estado-positivo: #157A47;
-  --estado-atencao: #8A5600;
-  --estado-negativo: #C72E48;
+  --estado-positivo: #0E6A3C;
+  --estado-atencao: #7D4E00;
+  --estado-negativo: #A8213A;
 }
 
 /* Fundo Camadas: uma variável por camada */

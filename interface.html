@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="bunker-formato" content="painel">
+  <title>Interface · Bunker Design System</title>
+  <link rel="stylesheet" href="css/bunker.css">
+  <link rel="stylesheet" href="css/painel.css">
+  <style>
+    .guia-grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 32px 40px; }
+    .guia-linha { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; }
+    .guia-nome { font-family: var(--fonte-meta); font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--texto-secundario); margin: 28px 0 12px; }
+    .guia-nome:first-child { margin-top: 0; }
+    .guia-icones { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; }
+    .guia-icones figure { display: grid; justify-items: start; gap: 8px; padding: 12px; border: 1px solid var(--linha); font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-secundario); overflow-wrap: anywhere; }
+    .guia-icones .icone { color: var(--texto); }
+    .guia-claro { padding: 24px; margin-top: 24px; }
+  </style>
+</head>
+<body>
+<main class="painel">
+  <header class="painel__barra">
+    <img class="logo" src="marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 26px">
+    <p class="tags"><a class="pilula pilula--neutra" href="index.html">Voltar ao guia</a><span>interface · fase 1 · v1.2.0</span></p>
+  </header>
+
+  <section class="painel__capa" style="min-height: 0">
+    <div class="painel__capa-texto" style="max-width: 820px">
+      <p class="secao">Componentes de painel · adaptação pendente de aprovação</p>
+      <h1 class="titulo titulo--capa">Interface <mark class="tarja">para painéis.</mark></h1>
+      <p class="apoio">O Figma da Bunker foi feito para peças de arte. Estes componentes completam o que falta para painéis e aplicativos. A base é uma pesquisa em Carbon, Polaris, Material 3, Tremor e no Simple Design System da comunidade do Figma. A especificação está em docs/interface.md, e a página "11 · UI · Painéis e sites" do Figma traz os mesmos componentes.</p>
+      <div class="painel__filtros"><a class="pilula pilula--cheia" href="modelos/app/index.html">Ver o modelo de painel completo</a></div>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">01 · Botões</h2><p class="fonte-dado">Cantos retos, como no Figma</p></div>
+    <p class="guia-nome">Variantes</p>
+    <div class="guia-linha">
+      <button class="botao botao--m" type="button">Primário</button>
+      <button class="botao botao--m botao--contorno" type="button">Contorno</button>
+      <button class="botao botao--m botao--texto" type="button">Texto</button>
+      <button class="botao botao--m botao--perigo" type="button">Perigo</button>
+      <button class="botao botao--m" type="button" disabled>Desabilitado</button>
+      <button class="botao botao--m" type="button" aria-busy="true">Salvando</button>
+    </div>
+    <p class="guia-nome">Tamanhos e ícones</p>
+    <div class="guia-linha">
+      <button class="botao botao--g" type="button"><svg class="icone"><use href="#i-mais"/></svg>Grande 48</button>
+      <button class="botao botao--m" type="button"><svg class="icone"><use href="#i-mais"/></svg>Médio 40</button>
+      <button class="botao botao--p botao--contorno" type="button"><svg class="icone"><use href="#i-download"/></svg>Pequeno 32</button>
+      <button class="botao-icone botao-icone--primario" type="button" aria-label="Adicionar"><svg class="icone"><use href="#i-mais"/></svg></button>
+      <button class="botao-icone botao-icone--contorno" type="button" aria-label="Editar"><svg class="icone"><use href="#i-editar"/></svg></button>
+      <button class="botao-icone" type="button" aria-label="Mais opções"><svg class="icone"><use href="#i-mais-opcoes"/></svg></button>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">02 · Formulários</h2><p class="fonte-dado">Rótulo sempre visível; erro com ícone e texto</p></div>
+    <div class="guia-grade">
+      <div class="formulario">
+        <div class="campo"><label class="campo__rotulo" for="g-1">Campo de texto</label><input class="entrada" id="g-1" placeholder="Placeholder" aria-describedby="g-1a"><p class="campo__ajuda" id="g-1a">Texto de ajuda.</p></div>
+        <div class="campo"><label class="campo__rotulo" for="g-2">Com erro</label><input class="entrada" id="g-2" value="R$ 0" aria-invalid="true" aria-describedby="g-2e"><p class="campo__erro" id="g-2e">Informe uma verba de pelo menos R$ 20.</p></div>
+        <div class="campo"><label class="campo__rotulo" for="g-3">Desabilitado</label><input class="entrada" id="g-3" value="Não editável" disabled></div>
+      </div>
+      <div class="formulario">
+        <div class="campo"><label class="campo__rotulo" for="g-4">Seleção</label><select class="entrada" id="g-4"><option>Meta Ads</option><option>Google Ads</option></select></div>
+        <div class="campo"><label class="campo__rotulo" for="g-5">Área de texto <span class="opcional">(opcional)</span></label><textarea class="entrada" id="g-5" placeholder="Contexto para a equipe"></textarea></div>
+        <label class="busca"><span class="visualmente-oculto">Buscar</span><svg class="icone"><use href="#i-busca"/></svg><input class="entrada" type="search" placeholder="Buscar"></label>
+      </div>
+      <div class="formulario">
+        <fieldset class="formulario__grupo"><legend>Caixa de marcação</legend>
+          <label class="marcacao"><input type="checkbox" checked><span>Marcada</span></label>
+          <label class="marcacao"><input type="checkbox" id="g-ind"><span>Indeterminada</span></label>
+          <label class="marcacao"><input type="checkbox"><span>Com descrição</span><span class="marcacao__descricao">Texto de apoio em Archivo Light.</span></label>
+          <label class="marcacao"><input type="checkbox" disabled><span>Desabilitada</span></label>
+        </fieldset>
+        <fieldset class="formulario__grupo"><legend>Opção única</legend>
+          <label class="marcacao"><input type="radio" name="g-r" checked><span>Gerar leads</span></label>
+          <label class="marcacao"><input type="radio" name="g-r"><span>Vendas no site</span></label>
+        </fieldset>
+        <fieldset class="formulario__grupo"><legend>Chave</legend>
+          <label class="alternador"><input type="checkbox" role="switch" checked>Ligada</label>
+          <label class="alternador"><input type="checkbox" role="switch">Desligada</label>
+        </fieldset>
+      </div>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">03 · Navegação</h2><p class="fonte-dado">Barra lateral e topo no modelo de painel</p></div>
+    <div class="guia-grade">
+      <div>
+        <p class="guia-nome">Abas</p>
+        <div class="abas" role="tablist" aria-label="Exemplo de abas">
+          <button role="tab" id="g-a1" aria-controls="g-p1" aria-selected="true">Campanhas</button>
+          <button role="tab" id="g-a2" aria-controls="g-p2" aria-selected="false">Criativos</button>
+          <button role="tab" id="g-a3" aria-controls="g-p3" aria-selected="false">Públicos</button>
+        </div>
+        <p role="tabpanel" id="g-p1" aria-labelledby="g-a1" class="meta" style="padding-top: 12px">Painel de campanhas. Use as setas do teclado para trocar de aba.</p>
+        <p role="tabpanel" id="g-p2" aria-labelledby="g-a2" class="meta" style="padding-top: 12px" hidden>Painel de criativos.</p>
+        <p role="tabpanel" id="g-p3" aria-labelledby="g-a3" class="meta" style="padding-top: 12px" hidden>Painel de públicos.</p>
+        <p class="guia-nome">Seletor segmentado</p>
+        <div class="segmentado" role="group" aria-label="Período"><button type="button" aria-pressed="false">7 dias</button><button type="button" aria-pressed="true">30 dias</button><button type="button" aria-pressed="false">Trimestre</button></div>
+      </div>
+      <div>
+        <p class="guia-nome">Trilha</p>
+        <nav class="trilha" aria-label="Você está em"><ol><li><a href="#">Visão geral</a></li><li><a href="#">Campanhas</a></li><li><span aria-current="page">Remarketing</span></li></ol></nav>
+        <p class="guia-nome">Paginação</p>
+        <nav class="paginacao" aria-label="Páginas">
+          <a href="#" aria-label="Página anterior"><svg class="icone icone--p"><use href="#i-seta-esquerda"/></svg></a>
+          <a href="#">1</a><a href="#" aria-current="page">2</a><a href="#">3</a><span>…</span><a href="#">12</a>
+          <a href="#" aria-label="Próxima página"><svg class="icone icone--p"><use href="#i-seta-direita"/></svg></a>
+        </nav>
+        <p class="guia-nome">Menu suspenso</p>
+        <details class="menu menu--esquerda">
+          <summary class="botao botao--contorno botao--m botao--sem-seta">Ações<svg class="icone icone--p"><use href="#i-seta-baixo"/></svg></summary>
+          <div class="menu__lista" role="menu">
+            <button class="menu__item" role="menuitem" type="button"><svg class="icone"><use href="#i-editar"/></svg>Editar</button>
+            <button class="menu__item" role="menuitem" type="button"><svg class="icone"><use href="#i-copiar"/></svg>Duplicar</button>
+            <hr class="menu__separador">
+            <button class="menu__item menu__item--perigo" role="menuitem" type="button"><svg class="icone"><use href="#i-lixeira"/></svg>Excluir</button>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">04 · Dados</h2><p class="fonte-dado">Dados ilustrativos</p></div>
+    <div class="kpis">
+      <article class="kpi kpi--destaque"><span class="kpi__rotulo">KPI de destaque</span><div class="kpi__linha"><span class="kpi__valor">412</span><svg class="kpi__mini" viewBox="0 0 96 32" preserveAspectRatio="none" role="img" aria-label="Tendência de alta"><path class="area" d="M0 26 L32 20 L64 12 L96 4 L96 32 L0 32Z"/><path class="linha" d="M0 26 L32 20 L64 12 L96 4"/></svg></div><span class="kpi__variacao" data-sinal="positivo">18% contra o mês anterior</span><span class="fonte-dado">Dado ilustrativo</span></article>
+      <article class="kpi"><span class="kpi__rotulo">KPI</span><div class="kpi__linha"><span class="kpi__valor"><small>R$</small>44,66</span></div><span class="kpi__variacao" data-sinal="negativo">9% maior</span><span class="fonte-dado">Dado ilustrativo</span></article>
+      <article class="kpi"><span class="kpi__rotulo">Progresso com meta</span><div class="progresso"><div class="progresso__topo"><span>Verba usada</span><b>72%</b></div><div class="progresso__trilho" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="Verba usada"><span class="progresso__barra" style="--valor: 72"></span><span class="progresso__meta" style="--meta: 85"></span></div><p class="campo__ajuda">Meta: 85% até o dia 25</p></div></article>
+    </div>
+    <p class="guia-nome">Status</p>
+    <div class="guia-linha"><span class="status">Neutro</span><span class="status status--marca">Marca</span><span class="status status--positivo">Positivo</span><span class="status status--atencao">Atenção</span><span class="status status--negativo">Negativo</span></div>
+    <p class="guia-nome">Avatar</p>
+    <div class="guia-linha"><span class="avatar avatar--p">AB</span><span class="avatar">AB</span><span class="avatar avatar--g">AB</span></div>
+    <div class="guia-grade" style="margin-top: 28px">
+      <div><p class="guia-nome">Estado vazio</p><div class="vazio" style="border: 1px solid var(--linha)"><svg class="icone" aria-hidden="true"><use href="#i-relatorio"/></svg><p class="vazio__titulo">Nenhum relatório ainda</p><p class="vazio__texto">O primeiro relatório sai no fechamento do mês.</p><button class="botao botao--contorno botao--m" type="button">Gerar agora</button></div></div>
+      <div><p class="guia-nome">Esqueleto (carregando)</p><div style="display: grid; gap: 12px" aria-busy="true" aria-label="Carregando"><span class="esqueleto esqueleto--titulo"></span><span class="esqueleto"></span><span class="esqueleto" style="width: 70%"></span><span class="esqueleto esqueleto--bloco"></span></div></div>
+    </div>
+    <p class="meta" style="margin-top: 20px">A tabela completa, com ordenação, seleção, barra de ações e paginação, está no <a href="modelos/app/index.html" style="color: var(--destaque-texto)">modelo de painel</a>.</p>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">05 · Retorno ao usuário</h2><p class="fonte-dado">Sempre com ícone e texto, nunca só a cor</p></div>
+    <div style="display: grid; gap: 12px">
+      <div class="alerta" role="status"><svg class="icone" aria-hidden="true"><use href="#i-info"/></svg><p class="alerta__titulo">Informação</p><p class="alerta__texto">O relatório de novembro fica pronto no dia 02/12.</p></div>
+      <div class="alerta alerta--positivo" role="status"><svg class="icone" aria-hidden="true"><use href="#i-sucesso"/></svg><p class="alerta__titulo">Tudo certo</p><p class="alerta__texto">A conta de anúncios está ativa e com pagamento em dia.</p></div>
+      <div class="alerta alerta--atencao" role="status"><svg class="icone" aria-hidden="true"><use href="#i-alerta"/></svg><p class="alerta__titulo">Atenção</p><p class="alerta__texto">O custo por lead subiu 20% nos últimos 3 dias.</p></div>
+      <div class="alerta alerta--negativo" role="alert"><svg class="icone" aria-hidden="true"><use href="#i-erro"/></svg><p class="alerta__titulo">Erro</p><p class="alerta__texto">Não foi possível ler os dados do Google Ads. Tente de novo em alguns minutos.</p></div>
+    </div>
+    <div class="guia-linha" style="margin-top: 24px">
+      <button class="botao botao--m botao--contorno" type="button" data-aviso="Alterações salvas." data-aviso-tipo="positivo">Mostrar aviso</button>
+      <button class="botao botao--m botao--contorno" type="button" data-abrir="#g-modal">Abrir modal</button>
+      <button class="botao botao--m botao--contorno" type="button" data-abrir="#g-gaveta">Abrir painel lateral</button>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">06 · Ícones</h2><p class="fonte-dado">35 ícones · Lucide (ISC) com traço 1,5</p></div>
+    <div class="guia-icones" id="guia-icones"></div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">07 · Tema claro</h2><p class="fonte-dado">Os mesmos componentes com data-tema="claro"</p></div>
+    <div class="guia-claro" data-tema="claro">
+      <div class="guia-linha">
+        <button class="botao botao--m" type="button">Primário</button>
+        <button class="botao botao--m botao--contorno" type="button">Contorno</button>
+        <span class="status status--positivo">Positivo</span>
+        <span class="status status--negativo">Negativo</span>
+        <label class="alternador"><input type="checkbox" role="switch" checked>Chave</label>
+      </div>
+      <div class="campo" style="max-width: 360px; margin-top: 20px"><label class="campo__rotulo" for="g-c">Campo</label><input class="entrada" id="g-c" placeholder="Placeholder"></div>
+    </div>
+  </section>
+
+  <footer class="painel__rodape rodape">
+    <img class="logo" src="marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 22px">
+    <p class="rodape__site"><span>adsbunker.com</span><span>interface v1.2.0 · 28/11/2026</span></p>
+  </footer>
+</main>
+
+<dialog class="modal" id="g-modal" aria-labelledby="g-modal-t">
+  <div class="modal__corpo">
+    <h2 class="modal__titulo" id="g-modal-t">Excluir o relatório?</h2>
+    <p class="modal__texto">O arquivo sai do painel de todos da conta. Esta ação não pode ser desfeita.</p>
+    <div class="modal__acoes"><button class="botao botao--m botao--contorno" type="button" data-fechar>Cancelar</button><button class="botao botao--m botao--perigo" type="button" data-fechar>Excluir</button></div>
+  </div>
+</dialog>
+<dialog class="gaveta" id="g-gaveta" aria-labelledby="g-gaveta-t">
+  <div class="gaveta__topo"><h2 id="g-gaveta-t">Filtros</h2><button class="botao-icone" type="button" aria-label="Fechar" data-fechar><svg class="icone"><use href="#i-fechar"/></svg></button></div>
+  <div class="gaveta__corpo formulario">
+    <div class="campo"><label class="campo__rotulo" for="g-g1">Canal</label><select class="entrada" id="g-g1"><option>Todos</option><option>Meta Ads</option><option>Google Ads</option></select></div>
+    <label class="marcacao"><input type="checkbox" checked><span>Só campanhas ativas</span></label>
+  </div>
+  <div class="gaveta__rodape"><button class="botao botao--m botao--texto" type="button" data-fechar>Limpar</button><button class="botao botao--m" type="button" data-fechar>Aplicar</button></div>
+</dialog>
+
+<script src="js/icones.js"></script>
+<script>
+  document.getElementById('g-ind').indeterminate = true;
+  const nomes = [...document.querySelectorAll('#bunker-icones symbol')].map((s) => s.id.slice(2));
+  document.getElementById('guia-icones').innerHTML = nomes.map((n) => `<figure><svg class="icone"><use href="#i-${n}"/></svg>${n}</figure>`).join('');
+</script>
+<script src="js/interface.js" defer></script>
+</body>
+</html>
