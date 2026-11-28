@@ -129,6 +129,8 @@ test('guia vivo abre sem erros', async () => {
   const pagina = await abrirSemErros(GUIA, { largura: 1440 });
   const { sw, cw } = await pagina.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   assert.ok(sw <= cw);
+  const vidros = await pagina.locator('.guia-palco .vidro').count();
+  assert.ok(vidros > 0 && vidros <= 2, 'o palco deve demonstrar até dois controles de vidro');
   await pagina.close();
 });
 

@@ -173,3 +173,9 @@ Abaixo de 860 px as Camadas saem (o texto ocupa a largura toda) e o cartão de v
 ## 11. Voz
 
 Texto direto e maduro, sem promessa de número ("dobra seu faturamento") e sem fórmulas de texto gerado por IA. Antes de publicar, passe o texto pela revisão humanizerBR.
+
+## Ilustração e formatos no Figma
+
+A seção 06 orienta a juntar duas ideias em um objeto 3D de cromo iridescente, com bordas arredondadas, reflexos roxos, azuis e magenta e pequenos acentos laranja. O objeto flutua sobre preto puro. Na capa, a imagem pode sangrar pela borda, com mesclagem Clarear e a área do texto sobre preto.
+
+A seção 08 especifica o story de 1080 × 1920 px, com margem lateral de 100 px e áreas seguras de 220 px no topo e 420 px na base. Para o carrossel de 1080 × 1350 px, a seção 05 reserva o conteúdo entre y = 170 e 1200 px. Os slides de 1920 × 1080 px usam o modelo da seção 10. Para editar uma peça, parta do arquivo indicado no [mapa do Figma](figma.md#cobertura-do-acervo).

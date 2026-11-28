@@ -1,15 +1,16 @@
 {
   "name": "bunker-design-system",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "Design system da Bunker em código (tokens, CSS, fontes, logo e modelos de painel e relatório), espelhando o [BUNKER] - DESIGN SYSTEM do Figma.",
   "type": "module",
   "license": "UNLICENSED",
-  "files": ["css", "fontes", "marca", "js", "tokens", "modelos"],
+  "files": ["css", "fontes", "marca", "ilustracoes", "js", "tokens", "modelos"],
   "exports": {
     "./css/*": "./css/*",
     "./js/*": "./js/*",
     "./marca/*": "./marca/*",
+    "./ilustracoes/*": "./ilustracoes/*",
     "./fontes/*": "./fontes/*",
     "./tokens.json": "./tokens/tokens.json"
   },

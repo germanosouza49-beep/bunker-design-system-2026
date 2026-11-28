@@ -2,9 +2,11 @@
 
 Versão em código do design system da Bunker. Painéis, relatórios e qualquer página da Bunker importam daqui as cores, as fontes, o logo e os componentes.
 
+Para restaurantes, use o design system da Bunker Food. A vertical tem paleta, logos, ilustrações e modelos próprios.
+
 **Fonte da verdade: o Figma.** O arquivo [BUNKER] - DESIGN SYSTEM, biblioteca interna da equipe Bunker, é onde a marca é decidida. Este repositório traduz o Figma em código e não cria regra própria. O que foi adaptado para tela e A4 está marcado como adaptação.
 
-- Versão: **1.0.0** (28/11/2026), extraída do Figma no mesmo dia.
+- Versão: **1.1.0** (28/11/2026).
 - Guia vivo: abra [`index.html`](index.html) no navegador.
 - Referência completa: [`docs/design-system.md`](docs/design-system.md).
 - Como atualizar a partir do Figma: [`docs/figma.md`](docs/figma.md).
@@ -18,6 +20,7 @@ Versão em código do design system da Bunker. Painéis, relatórios e qualquer 
 | `css/` | `bunker.css` (ponto de entrada), `tokens.css` e `tipografia.css` (gerados), `fontes.css`, `base.css`, `componentes.css`, `vidro.css`, e os opcionais `painel.css` e `documento.css`. |
 | `fontes/` | Space Grotesk (300, 400), Poppins (400, 500, 600) e Archivo (300, 400) em woff2, com as licenças OFL. |
 | `marca/` | Logo bnkr sobre escuro, sobre claro e com `currentColor`, em vetor. |
+| `ilustracoes/` | Dois exemplos aprovados em cromo iridescente da seção 06 do Figma, em WebP. |
 | `js/dica.js` | Dica (tooltip) para gráficos e números, sem dependências. |
 | `modelos/` | Painel (`modelos/painel/index.html`) e relatório A4 (`modelos/relatorio/relatorio.html`). |
 | `scripts/` | `tokens.mjs` gera o CSS a partir do JSON; `render.mjs` gera PNG e PDF. |
@@ -37,12 +40,12 @@ Versão em código do design system da Bunker. Painéis, relatórios e qualquer 
 **Opção 2. Instalar do GitHub, numa versão fixa:**
 
 ```bash
-npm i github:germanosouza49-beep/bunker-design-system-2026#v1.0.0   # depois que a tag for publicada
+npm i github:germanosouza49-beep/bunker-design-system-2026#v1.1.0
 ```
 
 Com bundler (Vite, Astro, Next): `@import "bunker-design-system/css/bunker.css";`. Sem bundler, aponte o `<link>` para `node_modules/bunker-design-system/css/bunker.css` ou copie as pastas (opção 1).
 
-Fixe sempre uma versão (`#v1.0.0`). Atualizar o design system é uma decisão do projeto, não algo que acontece sozinho.
+Fixe sempre uma versão (`#v1.1.0`). Atualizar o design system é uma decisão do projeto, não algo que acontece sozinho.
 
 **Temas:** `data-tema="escuro"` (padrão, fundo preto), `data-tema="claro"` (fechamento #DCDCDC) e `data-tema="papel"` (fundo branco, para imprimir).
 

@@ -48,6 +48,7 @@ test('cada estilo de texto usa uma família e um peso que o repositório entrega
 test('o Figma tem 23 estilos de texto e todos estão aqui', () => {
   const n = Object.keys(t.texto).filter((k) => !k.startsWith('$')).length;
   assert.equal(n, t.$origem.estilos_de_texto);
+  assert.equal(t.texto['apresentacao-meta'].caixa, undefined, 'o estilo nativo preserva a caixa digitada');
 });
 
 test('todo arquivo de fonte citado em css/fontes.css existe', () => {

@@ -2,6 +2,8 @@
 
 Este repositório é a versão em código do [BUNKER] - DESIGN SYSTEM do Figma (biblioteca interna da equipe Bunker). Use-o para qualquer painel, relatório, proposta em HTML/PDF ou página da Bunker.
 
+Para restaurantes, use o design system da Bunker Food. A vertical tem paleta, logos, ilustrações e modelos próprios.
+
 ## Este repositório é público
 
 Qualquer pessoa pode ler tudo o que entra aqui, inclusive o histórico. Nunca inclua nome ou dado de cliente, valor de proposta, chave ou token, link ou chave de arquivo interno do Figma, caminho da máquina, nem captura de tela com informação comercial. Números dos modelos são sempre ilustrativos e marcados assim. Antes de cada push, rode `gitleaks git --log-opts=--all .`.

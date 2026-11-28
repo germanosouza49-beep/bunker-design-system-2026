@@ -10,14 +10,33 @@ O Figma decide; o repositório acompanha. Faça este caminho sempre que uma cor,
 
 | Seção do Figma | Nó | Vai para |
 |---|---|---|
+| 00 · Capa | `19:83` | Identificação da biblioteca v3 e origem histórica |
 | 01 · Cores | `19:116` | `tokens.json > cor` |
 | 02 · Tipografia | `19:203` | `tokens.json > texto` |
 | 03 · Logo | `19:276` (componentes `4:2365` e `4:2396`) | `marca/*.svg` |
 | 04 · Componentes | `19:340` | `css/componentes.css` |
 | 05 · Grid e regras | `19:533` | `docs/design-system.md` |
+| 06 · Ilustração | `19:591` | Direção de arte para a marca roxa em [Design system](design-system.md#ilustração-e-formatos-no-figma) |
 | 07 · Componentes de apresentação | `19:611` | `css/componentes.css` |
+| 08 · Formatos | `19:675` | Story, margens e uso dos modelos sociais |
 | 09 · Liquid Glass | `19:762` | `tokens.json > vidro`, `css/vidro.css` |
 | 10 · Apresentação | `19:858` (slide base `9:1678`) | `tokens.json > camadas`, `css/vidro.css` |
+
+## Cobertura do acervo
+
+O quadro acima cobre as 11 seções da página DESIGN SYSTEM. O arquivo também contém LIQUID GLASS · BASE APPLE (origem dos componentes de vidro) e COMO FAZER AS ARTES (regras de produção das duas marcas). O vidro no navegador é uma aproximação em CSS.
+
+| Pasta da equipe | Referência para produção |
+|---|---|
+| DESIGN SYSTEM | Biblioteca da Bunker roxa. Cores, medidas, tipografia, logo e componentes alimentam este pacote. |
+| SOCIAL | SOCIAL · MODELOS fornece carrosséis, posts e stories. A DATA-BASE da Bunker contém a capa de YouTube. |
+| INSTITUCIONAL | A apresentação da Bunker usa o arquivo institucional DS v3. A Food tem apresentação própria. |
+| ORÇAMENTOS | A equipe duplica o modelo correspondente ao serviço no Figma. O relatório A4 deste pacote é uma adaptação para dados. |
+| ARQUIVO | Pasta vazia na conferência de 28/11/2026. |
+| [ARQUIVOS - ANTIGOS] | 19 cópias históricas na mesma data. Os modelos atuais estão nas pastas de produção. |
+| SUBMARCAS | A identidade de restaurantes usa o design system Bunker Food e o manual da Food para os vetores do logo. |
+
+Os modelos de produção ficam nos arquivos editáveis do Figma. O repositório público distribui o que pode ser reutilizado em interfaces e documentos da Bunker roxa.
 
 ## Passo a passo (com o Claude e o conector do Figma)
 

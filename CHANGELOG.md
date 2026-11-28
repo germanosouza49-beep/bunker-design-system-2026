@@ -1,5 +1,12 @@
 # Mudanças
 
+## 1.1.0 · 28/11/2026
+
+- Inclui dois exemplos de ilustração da seção 06 no guia e no pacote.
+- Completa o mapa das 11 seções e das sete pastas do acervo. Identifica a biblioteca própria da Food.
+- Ajusta o exemplo de vidro do guia ao limite de dois elementos por composição.
+- Corrige Apresentação/Meta, que preserva a caixa digitada no Figma. O rótulo de seção de tela e A4 continua em caixa alta como adaptação. Conferidos 20 tokens de cor, 13 de medida e 23 estilos.
+
 ## 1.0.0 · 28/11/2026
 
 Primeira versão em código, extraída do Figma [BUNKER] - DESIGN SYSTEM em 28/11/2026. Substitui a especificação de 08/10/2026, que tomava o site institucional como fonte e não chegou a ser implementada.
