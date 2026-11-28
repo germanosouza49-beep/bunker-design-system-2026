@@ -70,3 +70,19 @@ test('logo: as três versões têm o mesmo desenho e as cores certas', () => {
   assert.equal((claro.match(/fill="#2E293B"/g) || []).length, 4, 'letras em grafite sobre claro');
   assert.equal((escuro.match(/fill="#FFFFFF"/g) || []).length, 4, 'letras brancas sobre escuro');
 });
+
+test('ícones: 35 SVGs válidos, sem <svg> aninhado e com traço 1,5', async () => {
+  const { readdirSync } = await import('node:fs');
+  const pasta = join(raiz, 'marca/icones');
+  const arquivos = readdirSync(pasta).filter((f) => f.endsWith('.svg') && f !== 'sprite.svg');
+  assert.equal(arquivos.length, 35);
+  for (const f of arquivos) {
+    const s = readFileSync(join(pasta, f), 'utf8');
+    assert.equal((s.match(/<svg\b/g) || []).length, 1, `${f}: um único <svg>`);
+    assert.equal((s.match(/<\/svg>/g) || []).length, 1, `${f}: <svg> fechado`);
+    assert.doesNotMatch(s, /stroke-width="(?!1\.5")/, `${f}: traço 1,5`);
+  }
+  const sprite = readFileSync(join(pasta, 'sprite.svg'), 'utf8');
+  assert.equal((sprite.match(/<symbol\b/g) || []).length, 35);
+  assert.equal((sprite.match(/<svg\b/g) || []).length, 1, 'sprite sem <svg> dentro dos símbolos');
+});

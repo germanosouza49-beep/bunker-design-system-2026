@@ -1,5 +1,11 @@
 # Mudanças
 
+## 1.3.1 · 28/11/2026
+
+- **Ícones corrigidos:** os 35 SVGs carregavam o `<svg>` interno do Lucide, não eram XML válido e saíam com traço 2. Agora cada um tem um único `<svg>`, com traço de 1,5 px, e um teste confere isso.
+- **Calendário:** o mês aparece como "Dezembro de 2026", e não mais "Dezembro De 2026".
+- Os dois problemas foram apontados na adaptação para a Bunker Food.
+
 ## 1.3.0 · 28/11/2026
 
 Fases 2 e 3 da interface. O estilo da Fase 1 foi aprovado em 28/11/2026.

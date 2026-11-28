@@ -435,7 +435,8 @@ dialog.gaveta[open] { display: flex; flex-direction: column; }
 .seletor-data .calendario[hidden] { display: none; }
 .calendario { width: 296px; padding: 16px; background: var(--superficie); border: 1px solid var(--linha); box-shadow: var(--ui-sombra); }
 .calendario__topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.calendario__mes { font: 500 14px/1 var(--fonte-corpo); text-transform: capitalize; }
+.calendario__mes { font: 500 14px/1 var(--fonte-corpo); }
+.calendario__mes::first-letter { text-transform: uppercase; } /* "Dezembro de 2026", não "Dezembro De 2026" */
 .calendario__grade { display: grid; grid-template-columns: repeat(7, 36px); gap: 2px 2px; }
 .calendario__semana { display: grid; place-items: center; height: 28px; font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-secundario); }
 .calendario__dia {
