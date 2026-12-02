@@ -1,5 +1,18 @@
 # Mudanças
 
+## 2.0.1 · 02/12/2026
+
+A UI v2 também foi levada às variáveis e às descrições do Figma, e o repositório espelha isso.
+
+- **Figma, coleção Bunker · Interface:** 12 variáveis novas, com o mesmo nome de CSS do código: `Roxo texto` (`--roxo-texto`, apelido de Roxo/300), `Primário hover` (`--primario-hover`), `Translúcido/Branco 8%` (`--ui-hover-vidro`) e `Raio/Cápsula`, `Marcação`, `Item`, `Campo`, `Alerta`, `Aviso`, `Cartão`, `Plano` e `Modal` (`--raio-*`). A coleção passou de 26 para 38 variáveis.
+- **Figma, componentes da página 11:**
+  - os 31 textos roxos e os cantos de 34 componentes e dos quadros dos exemplos 10 e 11 foram ligados a essas variáveis, sem mudança visual;
+  - o fundo branco a 8% dos 13 estados de hover foi ligado a `Translúcido/Branco 8%`;
+  - as descrições dos 71 componentes agora descrevem a v2.
+- **Figma, Cabeça de seção:** as camadas e propriedades chamadas "Tarja" e "Antes da tarja" viraram "Linha 2 · fim" e "Linha 2 · começo", e "Mostrar antes da tarja" virou "Mostrar começo da linha 2". O componente já estava sem tarja; só o nome sobrou da v1.
+- **Correção da 2.0.0:** a nota de que a Cabeça de seção e o Bloco de diagnóstico "ainda têm tarja no Figma" estava errada. As camadas tinham o nome Tarja, mas sem o fundo roxo. Saíram das diferenças conhecidas essa nota e a das descrições antigas.
+- `tokens.json > interface.variaveis` espelha as 38 variáveis, e o teste confere os cantos e as cores da v2.
+
 ## 2.0.0 · 02/12/2026
 
 UI v2: o código segue a revisão de 02/12/2026 da página "11 · UI · Painéis e sites" do Figma, já publicada na biblioteca. Vale para painel, dashboard dos clientes, site e relatório; o social segue a página DESIGN SYSTEM.
@@ -22,7 +35,7 @@ UI v2: o código segue a revisão de 02/12/2026 da página "11 · UI · Painéis
 - `docs/interface.md` (seção UI v2) e `docs/figma-componentes.md` (seções 10 a 12 e chaves dos 14 componentes novos). Capturas da página 11 atualizadas e 3 novas.
 - **Testes:** `tests/v2.test.mjs` confere contraste do Roxo/300, ausência de texto em #9300FF, cápsula em tudo que se clica, tarja só no Hero e na Chamada final, cantos, vidro, status e objetos 3D longe do texto. Os testes de Camadas do painel e da capa do relatório viraram testes de objeto 3D e de Cartão com Camadas. Total: 64.
 
-**Diferenças com o Figma, registradas em `docs/figma-componentes.md`:** a Cabeça de seção e o Bloco de diagnóstico ainda têm tarja no Figma (o código segue a regra 6, sem tarja); a Pergunta continua sem canto no Figma (o código segue o Figma); algumas descrições de componente no Figma ainda falam em "cantos retos".
+**Diferenças com o Figma, registradas em `docs/figma-componentes.md`:** a Pergunta continua sem canto no Figma (o código segue o Figma). Esta versão também apontava tarja na Cabeça de seção e no Bloco de diagnóstico e descrições antigas no Figma; a primeira nota estava errada e a segunda foi resolvida (ver 2.0.1).
 
 ## 1.4.1 · 28/11/2026
 

@@ -28,7 +28,7 @@ A especificação vale igual para o código (`css/interface.css`, `css/elementos
 
 ### Tokens e medidas
 
-Estão em `tokens.json > interface.v2` e, no CSS, em `css/interface.css` e `css/base.css`.
+Estão em `tokens.json > interface.v2` e, no CSS, em `css/interface.css` e `css/base.css`. Desde 02/12/2026, também são variáveis da coleção **Bunker · Interface** no Figma (`Roxo texto`, `Primário hover`, `Translúcido/Branco 8%` e `Raio/*`), com o mesmo nome de CSS. Os textos roxos e os cantos dos componentes da página 11 estão ligados a elas.
 
 | Token | Valor | Variável CSS | Onde usar |
 |---|---|---|---|
@@ -98,9 +98,8 @@ No tema claro, o clear vira branco a 45% com contorno escuro suave.
 
 ### Diferenças entre o resumo da revisão e o Figma
 
-O Figma é a fonte da verdade. Quando o resumo e o Figma divergem, o código segue o Figma, exceto nas regras escritas:
+O Figma é a fonte da verdade. Quando o resumo e o Figma divergem, o código segue o Figma.
 
-- **Cabeça de seção e Bloco de diagnóstico:** no Figma, os componentes (e o exemplo de site) ainda têm tarja. A regra 6 diz que títulos de seção ficam sem tarja. O código segue a regra; falta ajustar os dois componentes no Figma.
 - **Pergunta:** o resumo cita canto 16, mas o componente no Figma continua sem canto, com fio embaixo. O código segue o Figma.
 
 ## Fundações de interface

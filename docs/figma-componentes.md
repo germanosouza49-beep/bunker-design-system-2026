@@ -71,7 +71,7 @@ Corresponde a [`modelos/app/index.html`](../modelos/app/index.html).
 
 | Figma | Código (`css/site.css`) |
 |---|---|
-| Cabeça de seção | `.site__cabeca` > `.secao` + `.titulo` com `mark.tarja` + `.apoio` |
+| Cabeça de seção (sem tarja na v2; propriedades de texto Linha 1, Linha 2 · começo e Linha 2 · fim) | `.site__cabeca` > `.secao` + `.titulo` + `.apoio` |
 | Topo do site (3): Desktop, Celular fechado e Celular aberto | `.site-topo` (`[data-aberto]` por `[data-alternar-alvo]`) |
 | Logos/Item / Faixa de logos | `.logos` > `.logos__lista` |
 | Hero | `.hero` > `.camadas` + `.hero__texto` + `.hero__dado.vidro` |
@@ -125,9 +125,7 @@ Corresponde a [`modelos/relatorio/relatorio.html`](../modelos/relatorio/relatori
 - **Calendário:** no Figma, aparece empilhado abaixo do campo. No código, é um popover.
 - **Títulos de site:** o Figma usa tamanhos fixos de desktop (estilos `Site/*`). O código usa `clamp()` e reduz no celular.
 - **Vidro:** no Figma, é o efeito nativo do kit da Apple (instância de Liquid Glass - Regular - Small). No código, é uma aproximação com `backdrop-filter` (ver [`interface.md`](interface.md#vidro-no-código)).
-- **Tarja na Cabeça de seção e no Bloco de diagnóstico:** os dois componentes (e o exemplo de site) ainda têm tarja no Figma. A regra 6 da v2 tira a tarja dos títulos de seção, e o código segue a regra.
 - **Pergunta:** o resumo da revisão cita canto 16, mas o componente do Figma continua sem canto. O código segue o Figma.
-- **Descrições dos componentes no Figma:** algumas ainda descrevem a v1 (por exemplo, "cantos retos" no Cartão de KPI e no Hero). O visual dos componentes já é o da v2.
 - **Objetos 3D no tema claro:** no Figma, só aparecem sobre preto. No código, `.objeto-3d` some sozinho nos temas claro e papel.
 - **Faixa com Camadas no celular:** o Figma só tem a versão de 1280. No código, abaixo de 900 px, a faixa empilha e as Camadas ficam só atrás do painel de vidro.
 - **Propriedades de texto renomeadas na publicação:** em Busca, Campo de texto, Seleção e Área de texto, a propriedade de texto "Valor" virou "Texto do valor", porque tinha o mesmo nome da variante Valor. No Cartão de KPI, a propriedade de texto "Variação" virou "Percentual".
@@ -136,7 +134,7 @@ Corresponde a [`modelos/relatorio/relatorio.html`](../modelos/relatorio/relatori
 
 A biblioteca [BUNKER] - DESIGN SYSTEM foi publicada em 28/11/2026 com a página 11 e de novo em 02/12/2026 com a UI v2 (os 14 componentes marcados com v2 entraram nessa publicação; as chaves dos demais não mudaram). As chaves abaixo importam cada componente em outro arquivo da equipe. No `use_figma`, use `figma.importComponentSetByKeyAsync(chave)` para conjuntos (set) e `figma.importComponentByKeyAsync(chave)` para componentes avulsos. As chaves só funcionam para quem tem acesso à biblioteca da equipe Bunker.
 
-- Coleção de variáveis **Bunker · Interface**: `b3424b403381d71ead97344bcb0ce3e1b1acbf54`
+- Coleção de variáveis **Bunker · Interface**: `b3424b403381d71ead97344bcb0ce3e1b1acbf54` (38 variáveis desde 02/12/2026, espelhadas em `tokens.json > interface.variaveis`)
 
 | Componente | Tipo | Chave |
 |---|---|---|

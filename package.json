@@ -1,6 +1,6 @@
 {
   "name": "bunker-design-system",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Design system da Bunker em código (tokens, CSS, fontes, logo e modelos de painel e relatório), espelhando o [BUNKER] - DESIGN SYSTEM do Figma.",
   "type": "module",

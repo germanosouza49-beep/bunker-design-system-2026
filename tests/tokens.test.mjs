@@ -90,7 +90,7 @@ test('ícones: 35 SVGs válidos, sem <svg> aninhado e com traço 1,5', async () 
 test('interface: toda variável da coleção "Bunker · Interface" do Figma existe no CSS com o mesmo nome', () => {
   const css = ['base', 'tokens', 'interface', 'site'].map((n) => ler(`css/${n}.css`)).join('\n');
   const vars = t.interface.variaveis;
-  assert.equal(vars.length, 26);
+  assert.equal(vars.length, 38);
   for (const v of vars) assert.match(css, new RegExp(`${v.css}:\\s`), `${v.figma} → ${v.css} não está definida no CSS`);
 });
 
@@ -108,6 +108,11 @@ test('interface: valores espelhados batem com os tokens e o CSS', () => {
     assert.equal(por[nome].valor, px);
     assert.match(ui, new RegExp(`${nome}: ${px}px;`));
   }
+  // UI v2: os cantos e as cores da coleção batem com tokens.json > interface.v2
+  for (const r of Object.values(t.interface.v2.raios)) assert.equal(por[r.css].valor, r.valor, r.css);
+  for (const c of t.interface.v2.cores.filter((x) => por[x.css] && x.css !== '--ui-hover-vidro')) assert.equal(por[c.css].valor, c.valor, c.css);
+  assert.equal(por['--ui-hover-vidro'].alfa, 0.08);
+  assert.equal(por['--roxo-texto'].valor, t.cor.roxo['300'].valor);
   for (const [nome, alfa] of [['--veu', 0.72], ['--topo-site', 0.82], ['--ui-hover', 0.06], ['--ui-hover-linha', 0.03]]) {
     assert.equal(por[nome].alfa, alfa);
     assert.match(ui, new RegExp(`${nome}: rgb\\(\\d+ \\d+ \\d+ / ${alfa.toFixed(2)}\\)`));
