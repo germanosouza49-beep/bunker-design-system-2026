@@ -1,7 +1,7 @@
-/* Bunker Design System · blocos de site (Fase 2)
-   Adaptação de 28/11/2026, aprovada no estilo da Fase 1. Especificação em docs/interface.md.
-   Use junto com bunker.css. Mesma linguagem: fundo preto, títulos com tarja, fios, roxo no que
-   é chave, Camadas só nos cantos, vidro no máximo em um ou dois elementos e fechamento claro. */
+/* Bunker Design System · blocos de site (Fase 2, atualizado para a UI v2 de 02/12/2026)
+   Especificação em docs/interface.md. Use junto com bunker.css. Fundo preto, fios, roxo no que é
+   chave, vidro só nos controles e fechamento claro. v2: tarja só no Hero e na Chamada final
+   (a cabeça de seção fica sem tarja); Camadas inteiras só no Hero. */
 
 .site { --site-margem: clamp(16px, 5vw, 64px); --site-largura: 1280px; }
 .site__faixa { padding: clamp(64px, 9vw, 120px) var(--site-margem); }
@@ -60,6 +60,7 @@
 .recursos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 40px 48px; }
 .recurso { display: grid; align-content: start; gap: 12px; padding-top: 24px; border-top: 1px solid var(--linha); }
 .recurso > .icone { width: 28px; height: 28px; color: var(--destaque-texto); }
+.recurso > .icone-vidro { margin-bottom: 4px; } /* v2: o Recurso usa o Ícone em vidro Roxo M */
 .recurso__titulo { font: 400 22px/1.15 var(--fonte-titulo); letter-spacing: -0.03em; }
 .recurso__texto { font-size: 15px; line-height: 1.55; color: var(--texto-apoio); }
 
@@ -68,9 +69,9 @@
 
 /* ---------- Casos ---------- */
 .casos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 24px; }
-.caso { display: grid; gap: 16px; align-content: start; padding: 28px; border: 1px solid var(--linha); text-decoration: none; color: inherit; transition: border-color var(--ui-tempo); }
+.caso { display: grid; gap: 16px; align-content: start; padding: 28px; border: 1px solid var(--linha); border-radius: var(--raio-cartao); text-decoration: none; color: inherit; transition: border-color var(--ui-tempo); }
 a.caso:hover { border-color: var(--destaque); }
-.caso__numero { font: 300 56px/0.9 var(--fonte-titulo); letter-spacing: -0.05em; color: var(--destaque); }
+.caso__numero { font: 300 56px/0.9 var(--fonte-titulo); letter-spacing: -0.05em; color: var(--roxo-texto); }
 .caso__titulo { font: 500 17px/1.35 var(--fonte-corpo); }
 .caso__texto { font-size: 14px; color: var(--texto-apoio); }
 
@@ -83,7 +84,7 @@ a.caso:hover { border-color: var(--destaque); }
 
 /* ---------- Planos ---------- */
 .planos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 24px; align-items: stretch; }
-.plano { display: flex; flex-direction: column; gap: 20px; padding: 32px; border: 1px solid var(--linha); }
+.plano { display: flex; flex-direction: column; gap: 20px; padding: 32px; border: 1px solid var(--linha); border-radius: var(--raio-plano); }
 .plano--destaque { border: 2px solid var(--destaque); }
 .plano__topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .plano__nome { font: 400 24px/1.1 var(--fonte-titulo); letter-spacing: -0.03em; }
@@ -108,7 +109,7 @@ a.caso:hover { border-color: var(--destaque); }
 
 /* ---------- Diagnóstico (formulário de lead) ---------- */
 .diagnostico { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
-.diagnostico__formulario { padding: clamp(24px, 3vw, 40px); border: 1px solid var(--linha); }
+.diagnostico__formulario { padding: clamp(24px, 3vw, 40px); border: 1px solid var(--linha); border-radius: var(--raio-plano); }
 .diagnostico__passos { display: grid; gap: 16px; margin-top: 32px; }
 @media (max-width: 860px) { .diagnostico { grid-template-columns: minmax(0, 1fr); } }
 

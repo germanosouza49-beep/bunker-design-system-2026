@@ -94,7 +94,7 @@ button.pilula[aria-pressed="true"] { background: var(--destaque); color: var(--s
   font-size: 1.3em;
   line-height: 1;
   letter-spacing: -0.03em;
-  color: var(--destaque); /* texto grande (≥ 24 px): o roxo da marca passa no contraste */
+  color: var(--roxo-texto); /* v2: texto roxo é o Roxo/300; o #9300FF fica no preenchimento */
 }
 .faixa__texto { display: block; margin-top: 0.45em; line-height: 1.25; }
 
@@ -105,7 +105,7 @@ button.pilula[aria-pressed="true"] { background: var(--destaque); color: var(--s
   font-size: var(--conclusao-tamanho, 24px);
   line-height: 1.08;
   letter-spacing: -0.03em;
-  color: var(--destaque);
+  color: var(--roxo-texto);
   max-width: 30ch;
   text-wrap: balance;
 }
@@ -127,7 +127,7 @@ button.pilula[aria-pressed="true"] { background: var(--destaque); color: var(--s
   font-size: var(--indicador-tamanho, clamp(56px, 6vw, 96px));
   line-height: 0.9;
   letter-spacing: -0.03em;
-  color: var(--destaque);
+  color: var(--roxo-texto);
   font-variant-numeric: lining-nums;
   white-space: nowrap;
 }
@@ -159,7 +159,7 @@ button.pilula[aria-pressed="true"] { background: var(--destaque); color: var(--s
   content: counter(item, decimal-leading-zero);
   font-family: var(--fonte-meta);
   font-size: max(0.73em, var(--texto-minimo));
-  color: var(--destaque-texto);
+  color: var(--roxo-texto);
 }
 .lista-numerada__titulo { font-weight: 500; line-height: 1.25; }
 .lista-numerada__apoio {
@@ -217,18 +217,20 @@ button.pilula[aria-pressed="true"] { background: var(--destaque); color: var(--s
 .tabela tr:last-child td { border-bottom: 0; }
 .tabela .num, .tabela th.num { text-align: right; }
 .tabela th:last-child, .tabela td:last-child { padding-right: 0; }
-.tabela .chave { color: var(--destaque-texto); font-weight: 500; }
+.tabela .chave { color: var(--roxo-texto); font-weight: 500; }
 .tabela tfoot td { border-top: var(--fio-chave) solid var(--destaque); font-weight: 500; }
 
 /* ---------- Gráficos (adaptação; regras em docs/design-system.md#graficos) ---------- */
 /* Uma série = roxo 500. Comparação = roxo (atual) + cinza (contexto). Mais de duas categorias =
-   gráficos pequenos lado a lado. Texto nunca na cor da série. Barras até 24 px, ponta arredondada 4 px. */
+   gráficos pequenos lado a lado. Texto nunca na cor da série. v2: barra horizontal de 10 px em cápsula
+   sobre trilho Roxo/900; coluna com topo arredondado de 6 px; linha em Roxo/300 sobre área em degradê. */
 /* Declaradas em cada [data-tema] para que var(--linha) resolva no tema do próprio gráfico. */
 :root, [data-tema] {
   --grafico-serie: var(--roxo-500);
   --grafico-contexto: var(--social-vazio);
   --grafico-grade: var(--linha);
   --grafico-area: rgb(var(--roxo-500-rgb) / 0.10);
+  --grafico-linha: var(--roxo-texto);
 }
 [data-tema="claro"], [data-tema="papel"] { --grafico-contexto: var(--marca-cinza); }
 
@@ -243,10 +245,10 @@ button.pilula[aria-pressed="true"] { background: var(--destaque); color: var(--s
 .grafico svg .grade { stroke: var(--grafico-grade); stroke-width: 1; shape-rendering: crispEdges; }
 .grafico svg .serie { fill: var(--grafico-serie); }
 .grafico svg .contexto { fill: var(--grafico-contexto); }
-.grafico svg .linha-serie { fill: none; stroke: var(--grafico-serie); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.grafico svg .linha-serie { fill: none; stroke: var(--grafico-linha); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .grafico svg .linha-contexto { fill: none; stroke: var(--grafico-contexto); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
 .grafico svg .area-serie { fill: var(--grafico-area); }
-.grafico svg .marcador { fill: var(--grafico-serie); stroke: var(--fundo); stroke-width: 2; }
+.grafico svg .marcador { fill: var(--grafico-linha); stroke: var(--fundo); stroke-width: 2; }
 .grafico svg [data-dica] { cursor: default; }
 .grafico svg [data-dica]:hover { filter: brightness(1.25); }
 .grafico svg [data-dica]:focus-visible { outline: none; stroke: var(--texto); stroke-width: 2px; paint-order: stroke; }
@@ -256,8 +258,8 @@ button.pilula[aria-pressed="true"] { background: var(--destaque); color: var(--s
 .barras { display: grid; gap: 0.7em; font-size: var(--grafico-tamanho, 13px); }
 .barras__item { display: grid; grid-template-columns: minmax(7em, 30%) 1fr auto; align-items: center; column-gap: 1em; }
 .barras__nome { color: var(--texto-apoio); overflow-wrap: anywhere; }
-.barras__trilho { height: 14px; display: flex; align-items: center; }
-.barras__barra { height: 100%; width: calc(var(--valor, 0) * 1%); min-width: 2px; background: var(--grafico-serie); border-radius: 0 4px 4px 0; }
+.barras__trilho { height: 10px; display: flex; align-items: center; border-radius: var(--raio-pilula); background: var(--grafico-trilho); }
+.barras__barra { height: 100%; width: calc(var(--valor, 0) * 1%); min-width: 10px; background: var(--grafico-serie); border-radius: var(--raio-pilula); }
 .barras__valor { font-weight: 500; color: var(--texto); font-variant-numeric: tabular-nums; min-width: 4ch; text-align: right; }
 
 /* Tabela de apoio do gráfico (a leitura sem cor). */

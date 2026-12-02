@@ -4,6 +4,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 import { abrir, folhasQueVazam } from '../scripts/render.mjs';
+import { objetosSobreTexto } from './apoio.mjs';
 
 const raiz = join(dirname(fileURLToPath(import.meta.url)), '..');
 const PAINEL = join(raiz, 'modelos/painel/index.html');
@@ -79,11 +80,27 @@ test('painel: nenhum texto abaixo de 12 px', async () => {
   await pagina.close();
 });
 
-test('painel: camadas aparecem e nunca ficam atrás do título, do texto ou do logo', async () => {
-  for (const largura of [880, 960, 1024, 1280, 1440, 1920]) {
+test('painel (v2): objeto 3D aparece ao lado do título e nunca fica atrás de texto', async () => {
+  for (const largura of [880, 1024, 1280, 1440, 1920]) {
     const pagina = await abrirSemErros(PAINEL, { largura });
-    const { problemas, visiveis } = await textosSobreCamadas(pagina, '.painel__capa-texto h1, .painel__capa-texto p, .painel__capa-texto .pilula, .logo', '.painel__capa');
-    assert.ok(visiveis, `largura ${largura}: as camadas deveriam aparecer na capa`);
+    const { problemas, visiveis } = await objetosSobreTexto(pagina);
+    assert.ok(visiveis >= 1, `largura ${largura}: o objeto 3D deveria aparecer`);
+    assert.deepEqual(problemas, [], `largura ${largura}`);
+    await pagina.close();
+  }
+});
+
+test('painel (v2): Camadas só dentro de um Cartão com Camadas, sem passar pelo texto de fora do vidro', async () => {
+  for (const largura of [390, 1024, 1440]) {
+    const pagina = await abrirSemErros(PAINEL, { largura });
+    const r = await pagina.evaluate(() => ({
+      cartoes: document.querySelectorAll('.cartao-camadas').length,
+      soltas: [...document.querySelectorAll('.camadas')].filter((c) => !c.closest('.cartao-camadas')).length,
+    }));
+    assert.equal(r.cartoes, 1, `largura ${largura}`);
+    assert.equal(r.soltas, 0, `largura ${largura}: Camadas inteiras só no Hero do site`);
+    const { problemas, visiveis } = await textosSobreCamadas(pagina, '.painel__abertura *, .kpi *, .secao, .fonte-dado', '.cartao-camadas');
+    assert.ok(visiveis, `largura ${largura}: as camadas do cartão deveriam aparecer`);
     assert.deepEqual(problemas, [], `largura ${largura}`);
     await pagina.close();
   }
@@ -117,11 +134,13 @@ test('relatório: nenhum texto abaixo de 10 px', async () => {
   await pagina.close();
 });
 
-test('relatório: na capa, camadas nunca atrás do título, do texto ou do logo', async () => {
-  const pagina = await abrirSemErros(RELATORIO, { largura: 900, altura: 1200 });
-  const { problemas, visiveis } = await textosSobreCamadas(pagina, '.folha--capa .folha__corpo > *, .folha--capa .tags, .folha--capa .logo', '.folha--capa');
-  assert.ok(visiveis, 'as camadas deveriam aparecer na capa');
+test('relatório (v2): objetos 3D aparecem, nunca atrás de texto, e só nas folhas pretas', async () => {
+  const pagina = await abrirSemErros(RELATORIO, { largura: 900, altura: 6000 });
+  const { problemas, visiveis } = await objetosSobreTexto(pagina);
+  assert.equal(visiveis, 3, 'foguete na capa, alvo no resumo e avião nas decisões');
   assert.deepEqual(problemas, []);
+  const claros = await pagina.evaluate(() => document.querySelectorAll('[data-tema="claro"] .objeto-3d, [data-tema="papel"] .objeto-3d').length);
+  assert.equal(claros, 0);
   await pagina.close();
 });
 

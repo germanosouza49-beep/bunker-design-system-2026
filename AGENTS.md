@@ -22,16 +22,17 @@ Qualquer pessoa pode ler tudo o que entra aqui, inclusive o histórico. Nunca in
 
 ## Regras que não podem quebrar
 
-- Fundo preto, texto branco, roxo #9300FF só no que é chave: tarja, número, botão, fio.
-- Destaque do título = `<mark class="tarja">`. Nunca pintar só a palavra de roxo.
+- UI v2 (02/12/2026) para painel, dashboard dos clientes, site e relatório: as 9 regras estão em `docs/interface.md#ui-v2` e no guia `interface.html` (seção 00). Os testes em `tests/v2.test.mjs` conferem as principais.
+- Fundo preto, texto branco. O roxo #9300FF (`--destaque`) só preenche: tarja, botão, barra, gráfico, fio. Texto roxo usa `var(--roxo-texto)` (Roxo/300 #B56BFF no escuro); texto pequeno de controle (botão Texto, status de marca) usa `var(--destaque-texto)`.
+- Destaque do título = `<mark class="tarja">`, e no produto só no Hero e na Chamada final do site. Títulos de painel, relatório e seções de site ficam sem tarja. Nunca pintar só a palavra de roxo.
 - Títulos em Space Grotesk Light, corpo em Poppins, metadados em Archivo. Nada de outra fonte.
-- Painel e relatório usam os componentes de fio (indicador, lista numerada, faixa, conclusão, tabela). Sem cartão preenchido, sem sombra, sem gradiente.
-- Vidro (`.vidro`) só sobre as Camadas, foto ou ilustração, no máximo dois por tela, nunca um sobre o outro.
-- Camadas (`.camadas`) só nos cantos e laterais. Nunca atrás de título, texto ou logo. O teste confere isso.
+- Tudo que se clica é cápsula, com vidro: primário roxo, contorno, perigo, busca e segmentado em vidro clear. Vidro só nos controles; cartões, tabelas e textos ficam sem vidro. Período é sempre o seletor segmentado; status é sempre a pílula `.status`.
+- Contêineres com canto: use as variáveis `--raio-*` (campo 12, alerta 14, aviso 16, cartão 20, plano 24, modal 28). Cartões de painel em `.quadro` ou `.kpi`, sem fundo e sem sombra.
+- Camadas (`.camadas`) inteiras só no Hero do site; em pedaços, só dentro de `.cartao-camadas`, no máximo um por tela. Nunca atrás de título, texto ou logo. O teste confere isso.
+- Elementos da seção 12 (`css/elementos.css`): um ou dois por tela, sempre com função. Objeto 3D (`img.objeto-3d`) só sobre preto e nunca atrás de texto.
 - Logo sempre pelo arquivo de `marca/`. O site nunca fica embaixo do logo.
 - Números, ressalvas e período nunca encolhem para caber. Ajuste a composição.
 - Dado que não é real vai marcado na fonte: "Dado ilustrativo".
-- Texto pequeno em roxo usa `var(--destaque-texto)` (roxo claro no escuro, roxo 700 no claro).
 - Gráfico: uma série em roxo; comparação em roxo + cinza; três ou mais categorias viram gráficos pequenos. Sempre com tabela de apoio (`<details class="ver-tabela">`) e dica (`data-dica` + `js/dica.js`). No SVG: `role="group"` com `aria-label` no `<svg>`, e cada barra com `tabindex="0" role="img" aria-label="…"` (o mesmo texto da dica).
 
 ## Antes de entregar

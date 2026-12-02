@@ -1,7 +1,15 @@
-/* Bunker Design System · interface (Fase 1: painéis)
-   Adaptação de 28/11/2026, aprovada e publicada na biblioteca do Figma. Especificação em docs/interface.md.
-   Segue o visual Bunker: cantos retos em botão, campo, alerta, modal e cartão; pílula só em busca,
-   status, segmentado, chave e avatar; roxo no que é chave; sem gradiente.
+/* Bunker Design System · interface (painéis, dashboard dos clientes, site e relatório)
+   UI v2 da página 11 do Figma (revisão de 02/12/2026). Especificação em docs/interface.md.
+   Regras da v2:
+   1. Texto roxo sobre preto usa --roxo-texto (Roxo/300 #B56BFF). O #9300FF (--destaque) fica só
+      em preenchimento: botão, tarja, barra, gráfico.
+   2. Tudo que se clica é cápsula: botões, botão de ícone (círculo), busca, segmentado, status,
+      filtros, paginação, dia do calendário.
+   3. Contêiner tem canto arredondado: campo 12, alerta 14, aviso e envio 16, cartão 20,
+      plano e formulário 24, modal 28 (variáveis --raio-* abaixo).
+   4. Liquid Glass: proeminente com tinta roxa no botão primário; clear no contorno, perigo,
+      busca e seletor segmentado. No Figma é o efeito nativo do kit da Apple; aqui é uma aproximação.
+   5. Vidro só na camada de controle. Cartões, tabelas e textos ficam sem vidro.
    Usa só variáveis de tema, então funciona no escuro, no claro e no papel. */
 
 :root, [data-tema] {
@@ -30,8 +38,48 @@
   --veu: rgb(0 0 0 / 0.72);
   --topo-site: rgb(0 0 0 / 0.82);
   --vidro-escurecer-cor: rgb(0 0 0 / var(--vidro-escurecer));
+
+  /* v2 · cantos (tokens.json > interface.v2.raios) */
+  --raio-marcacao: 5px;
+  --raio-item: 10px;
+  --raio-campo: 12px;
+  --raio-alerta: 14px;
+  --raio-aviso: 16px;
+  --raio-cartao: 20px;
+  --raio-plano: 24px;
+  --raio-modal: 28px;
+
+  /* v2 · cores de controle */
+  --primario-hover: #A433FF;            /* tinta do vidro no hover do primário */
+  --ui-hover-vidro: rgb(255 255 255 / 0.08); /* hover geral: +8% de branco */
+
+  /* v2 · Liquid Glass de controle (aproximação do kit da Apple, "Regular - Small").
+     Clear: preenchimento #999999 a 17%, desfoque, luz no topo e contorno fino de luz.
+     Proeminente: White Backing 94% + tinta #9300FF em Linear Burn ≈ roxo quase opaco com brilho. */
+  --vidro-clear-fundo: rgb(153 153 153 / 0.17);
+  --vidro-clear-filtro: blur(12px) saturate(160%);
+  --vidro-clear-luz: inset 0 1px 0 rgb(255 255 255 / 0.26), inset 0 -1px 0 rgb(255 255 255 / 0.05), inset 0 0 0 1px rgb(255 255 255 / 0.12);
+  --vidro-roxo-fundo: rgb(var(--roxo-500-rgb) / 0.94);
+  --vidro-roxo-hover: rgb(164 51 255 / 0.96);
+  --vidro-roxo-luz: inset 0 1px 0 rgb(255 255 255 / 0.42), inset 0 -1px 0 rgb(42 0 73 / 0.35), inset 0 0 0 1px rgb(255 255 255 / 0.14), inset 0 0 14px rgb(255 255 255 / 0.10);
+  --vidro-controle-sombra: 0 4px 16px rgb(0 0 0 / 0.35);
 }
-[data-tema="claro"], [data-tema="papel"] { --ui-hover: rgb(13 13 13 / 0.06); --ui-hover-linha: rgb(13 13 13 / 0.03); --ui-sombra: 0 12px 32px rgb(13 13 13 / 0.18); }
+[data-tema="claro"], [data-tema="papel"] {
+  --ui-hover: rgb(13 13 13 / 0.06); --ui-hover-linha: rgb(13 13 13 / 0.03); --ui-sombra: 0 12px 32px rgb(13 13 13 / 0.18);
+  --ui-hover-vidro: rgb(13 13 13 / 0.06);
+  --vidro-clear-fundo: rgb(255 255 255 / 0.45);
+  --vidro-clear-luz: inset 0 1px 0 rgb(255 255 255 / 0.85), inset 0 0 0 1px rgb(13 13 13 / 0.10);
+  --vidro-controle-sombra: 0 2px 10px rgb(13 13 13 / 0.10);
+}
+
+/* Receitas de vidro para controles. Cada componente abaixo repete a receita com as variáveis
+   (sem depender da ordem das regras). Use .vidro-clear e .vidro-roxo em controles novos. */
+.vidro-clear {
+  background-color: var(--vidro-clear-fundo);
+  -webkit-backdrop-filter: var(--vidro-clear-filtro); backdrop-filter: var(--vidro-clear-filtro);
+  box-shadow: var(--vidro-clear-luz), var(--vidro-controle-sombra);
+}
+.vidro-roxo { background-color: var(--vidro-roxo-fundo); box-shadow: var(--vidro-roxo-luz), var(--vidro-controle-sombra); color: var(--marca-branco); }
 
 /* ---------- Ícones (marca/icones/sprite.svg) ---------- */
 .icone { width: 20px; height: 20px; flex: none; display: inline-block; vertical-align: middle; }
@@ -39,24 +87,35 @@
 .icone--g { width: 32px; height: 32px; }
 
 /* ---------- Botões: tamanhos, variantes e estados ---------- */
-/* Botão de interface não leva a seta "→" das peças de arte. */
+/* v2: todo .botao é cápsula. Primário = vidro roxo (proeminente); Contorno e Perigo = vidro clear;
+   Texto = sem vidro, em roxo claro. Botão de interface não leva a seta "→" das peças de arte. */
 .app .botao::after, .modal .botao::after, .gaveta .botao::after, .botao:has(.icone)::after,
 .botao--g::after, .botao--m::after, .botao--p::after { content: none; }
 .botao.botao--m, .app .botao, .modal .botao, .gaveta .botao {
   height: var(--ui-m); padding: 0 16px; font-size: 14px; gap: 8px; justify-content: center;
 }
 .botao.botao--g { height: var(--ui-g); padding: 0 20px; font-size: 16px; gap: 8px; }
-.botao.botao--p { height: var(--ui-p); padding: 0 12px; font-size: 13px; gap: 6px; }
+.botao.botao--p { height: var(--ui-p); padding: 0 12px; font-size: 13px; gap: 8px; }
 .botao.botao--p .icone { width: 16px; height: 16px; }
-.botao { transition: background-color var(--ui-tempo), border-color var(--ui-tempo), color var(--ui-tempo); }
-.botao:hover { filter: none; background: var(--roxo-700); border-color: var(--roxo-700); }
-.botao:active { background: var(--roxo-900); }
-.botao--contorno { border-width: 1px; }
-.botao--contorno:hover { background: rgb(var(--roxo-500-rgb) / 0.12); border-color: var(--destaque); }
-.botao--texto { background: transparent; border-color: transparent; color: var(--destaque-texto); }
-.botao--texto:hover { background: var(--ui-hover); border-color: transparent; }
-.botao--perigo { background: transparent; border: 1px solid var(--estado-negativo); color: var(--estado-negativo); }
-.botao--perigo:hover { background: color-mix(in srgb, var(--estado-negativo) 12%, transparent); border-color: var(--estado-negativo); }
+.botao {
+  border-radius: var(--raio-pilula); border-color: transparent;
+  background-color: var(--vidro-roxo-fundo); color: var(--marca-branco);
+  box-shadow: var(--vidro-roxo-luz), var(--vidro-controle-sombra);
+  transition: background-color var(--ui-tempo), box-shadow var(--ui-tempo), color var(--ui-tempo);
+}
+.botao:hover { filter: none; background-color: var(--vidro-roxo-hover); border-color: transparent; }
+.botao:active { background-color: var(--roxo-700); }
+.botao--contorno, .botao--perigo {
+  color: var(--texto); border-color: transparent;
+  background-color: var(--vidro-clear-fundo);
+  -webkit-backdrop-filter: var(--vidro-clear-filtro); backdrop-filter: var(--vidro-clear-filtro);
+  box-shadow: var(--vidro-clear-luz), var(--vidro-controle-sombra);
+}
+.botao--perigo { color: var(--estado-negativo); }
+.botao--contorno:hover, .botao--perigo:hover,
+.botao--contorno:active, .botao--perigo:active { background-color: var(--vidro-clear-fundo); background-image: linear-gradient(var(--ui-hover-vidro), var(--ui-hover-vidro)); border-color: transparent; }
+.botao--texto { background: transparent; border-color: transparent; box-shadow: none; color: var(--destaque-texto); }
+.botao--texto:hover, .botao--texto:active { background: var(--ui-hover-vidro); border-color: transparent; }
 .botao:disabled, .botao[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; pointer-events: none; }
 .botao[aria-busy="true"] { pointer-events: none; }
 .botao[aria-busy="true"]::before {
@@ -68,14 +127,19 @@
 .botao-icone {
   display: inline-grid; place-items: center; flex: none;
   width: var(--ui-m); height: var(--ui-m); padding: 0;
-  border: 1px solid transparent; border-radius: 0;
+  border: 0; border-radius: 50%;
   background: transparent; color: var(--texto-apoio); cursor: pointer;
   transition: background-color var(--ui-tempo), color var(--ui-tempo);
 }
-.botao-icone:hover { background: var(--ui-hover); color: var(--texto); }
-.botao-icone--primario { background: var(--destaque); color: var(--sobre-destaque); }
-.botao-icone--primario:hover { background: var(--roxo-700); color: var(--sobre-destaque); }
-.botao-icone--contorno { border-color: var(--destaque); color: var(--texto); }
+.botao-icone:hover { background-color: var(--ui-hover-vidro); color: var(--texto); }
+.botao-icone--primario { background-color: var(--vidro-roxo-fundo); box-shadow: var(--vidro-roxo-luz), var(--vidro-controle-sombra); color: var(--marca-branco); }
+.botao-icone--primario:hover { background-color: var(--vidro-roxo-hover); color: var(--marca-branco); }
+.botao-icone--contorno {
+  color: var(--texto); background-color: var(--vidro-clear-fundo);
+  -webkit-backdrop-filter: var(--vidro-clear-filtro); backdrop-filter: var(--vidro-clear-filtro);
+  box-shadow: var(--vidro-clear-luz), var(--vidro-controle-sombra);
+}
+.botao-icone--contorno:hover { background-color: var(--vidro-clear-fundo); background-image: linear-gradient(var(--ui-hover-vidro), var(--ui-hover-vidro)); }
 .botao-icone--p { width: var(--ui-p); height: var(--ui-p); }
 .botao-icone--p .icone { width: 16px; height: 16px; }
 .botao-icone:disabled { opacity: 0.4; cursor: not-allowed; }
@@ -91,7 +155,7 @@
 .entrada {
   width: 100%; min-width: 0; height: var(--ui-m); padding: 0 12px;
   font: 400 14px/1.4 var(--fonte-corpo); color: var(--texto);
-  background: var(--superficie); border: 1px solid var(--contorno-neutro); border-radius: 0;
+  background: var(--superficie); border: 1px solid var(--contorno-neutro); border-radius: var(--raio-campo);
   transition: border-color var(--ui-tempo), box-shadow var(--ui-tempo);
   -webkit-appearance: none; appearance: none;
 }
@@ -112,14 +176,22 @@ select.entrada {
 select.entrada option { background: var(--superficie); color: var(--texto); }
 
 .busca { position: relative; display: flex; align-items: center; min-width: 0; }
-.busca .icone { position: absolute; left: 14px; width: 16px; height: 16px; color: var(--texto-secundario); pointer-events: none; }
-.busca .entrada { border-radius: var(--raio-pilula); padding-left: 38px; }
+.busca .icone { position: absolute; z-index: 1; left: 16px; width: 16px; height: 16px; color: var(--texto-secundario); pointer-events: none; }
+/* Busca: cápsula de vidro clear, sem contorno; o foco é um anel por cima do vidro. */
+.busca .entrada {
+  border-radius: var(--raio-pilula); border-color: transparent; padding-left: 40px; padding-right: 16px;
+  background-color: var(--vidro-clear-fundo);
+  -webkit-backdrop-filter: var(--vidro-clear-filtro); backdrop-filter: var(--vidro-clear-filtro);
+  box-shadow: var(--vidro-clear-luz), var(--vidro-controle-sombra);
+}
+.busca .entrada:hover { border-color: transparent; background-image: linear-gradient(var(--ui-hover-vidro), var(--ui-hover-vidro)); }
+.busca .entrada:focus { border-color: var(--destaque); box-shadow: var(--vidro-clear-luz), var(--ui-anel); }
 
 /* Caixa de marcação e opção única */
 .marcacao { display: inline-grid; grid-template-columns: 18px 1fr; column-gap: 10px; align-items: start; cursor: pointer; font-size: 14px; line-height: 1.35; }
 .marcacao input {
   -webkit-appearance: none; appearance: none; margin: 1px 0 0; width: 18px; height: 18px;
-  border: 1.5px solid var(--contorno-neutro); border-radius: 2px; background: var(--superficie);
+  border: 1.5px solid var(--contorno-neutro); border-radius: var(--raio-marcacao); background: var(--superficie);
   display: grid; place-items: center; cursor: pointer; transition: background-color var(--ui-tempo), border-color var(--ui-tempo);
 }
 .marcacao input:hover { border-color: var(--texto-secundario); }
@@ -171,10 +243,15 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 .abas [role="tab"]:focus-visible { outline: none; box-shadow: inset 0 -2px 0 var(--destaque), var(--ui-anel); }
 [role="tabpanel"][hidden] { display: none; }
 
-.segmentado { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--linha); border-radius: var(--raio-pilula); max-width: 100%; overflow-x: auto; }
+.segmentado {
+  display: inline-flex; gap: 4px; padding: 4px; border-radius: var(--raio-pilula); max-width: 100%; overflow-x: auto; scrollbar-width: none;
+  background-color: var(--vidro-clear-fundo);
+  -webkit-backdrop-filter: var(--vidro-clear-filtro); backdrop-filter: var(--vidro-clear-filtro);
+  box-shadow: var(--vidro-clear-luz), var(--vidro-controle-sombra);
+}
 .segmentado button {
-  height: var(--ui-p); padding: 0 14px; border: 0; border-radius: var(--raio-pilula); background: transparent; cursor: pointer; white-space: nowrap;
-  font: 500 13px/1 var(--fonte-corpo); color: var(--texto-apoio);
+  height: var(--ui-p); padding: 0 16px; border: 0; border-radius: var(--raio-pilula); background: transparent; cursor: pointer; white-space: nowrap;
+  font: 500 13px/1 var(--fonte-corpo); color: var(--texto-secundario);
 }
 .segmentado button:hover { background: var(--ui-hover); color: var(--texto); }
 .segmentado button[aria-pressed="true"] { background: var(--destaque); color: var(--sobre-destaque); }
@@ -188,7 +265,7 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 .paginacao { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-family: var(--fonte-meta); font-size: 13px; }
 .paginacao a, .paginacao button, .paginacao span {
   display: inline-grid; place-items: center; min-width: var(--ui-p); height: var(--ui-p); padding: 0 8px;
-  border: 0; background: none; color: var(--texto-apoio); text-decoration: none; cursor: pointer; font: inherit;
+  border: 0; border-radius: var(--raio-pilula); background: none; color: var(--texto-apoio); text-decoration: none; cursor: pointer; font: inherit;
 }
 .paginacao a:hover, .paginacao button:hover { background: var(--ui-hover); color: var(--texto); }
 .paginacao [aria-current="page"] { background: var(--destaque); color: var(--sobre-destaque); }
@@ -201,12 +278,12 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 .menu > summary::-webkit-details-marker { display: none; }
 .menu__lista {
   position: absolute; z-index: 40; top: calc(100% + 6px); right: 0; min-width: 220px; padding: 6px;
-  background: var(--superficie); border: 1px solid var(--linha); box-shadow: var(--ui-sombra);
+  background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio-aviso); box-shadow: var(--ui-sombra);
 }
 .menu--esquerda .menu__lista { right: auto; left: 0; }
 .menu__item {
   display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 12px;
-  border: 0; background: none; text-align: left; cursor: pointer; text-decoration: none;
+  border: 0; border-radius: var(--raio-item); background: none; text-align: left; cursor: pointer; text-decoration: none;
   font: 400 14px/1 var(--fonte-corpo); color: var(--texto-apoio);
 }
 .menu__item:hover, .menu__item:focus-visible { outline: none; background: var(--ui-hover); color: var(--texto); }
@@ -223,12 +300,11 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 .lateral__grupo { display: grid; gap: 2px; }
 .lateral__rotulo { padding: 0 12px 8px; font-family: var(--fonte-meta); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-secundario); }
 .lateral__item {
-  position: relative; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px;
-  font-size: 14px; color: var(--texto-apoio); text-decoration: none; transition: background-color var(--ui-tempo), color var(--ui-tempo);
+  position: relative; display: flex; align-items: center; gap: 12px; height: 40px; padding: 0 12px; border-radius: var(--raio-item);
+  font-size: 14px; font-weight: 500; color: var(--texto-secundario); text-decoration: none; transition: background-color var(--ui-tempo), color var(--ui-tempo);
 }
 .lateral__item:hover { background: var(--ui-hover); color: var(--texto); }
-.lateral__item[aria-current="page"] { color: var(--texto); background: var(--roxo-12); }
-.lateral__item[aria-current="page"]::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 2px; background: var(--destaque); }
+.lateral__item[aria-current="page"] { color: var(--texto); background: var(--roxo-12); } /* v2: sem a barra lateral */
 .lateral__item .contador { margin-left: auto; font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-secundario); }
 .lateral__rodape { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 12px; border-top: 1px solid var(--linha); font-size: 13px; }
 .lateral__rodape small { display: block; font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-secundario); }
@@ -259,23 +335,26 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 
 /* ---------- Dados ---------- */
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; }
-.kpi { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--linha); min-width: 0; }
+.kpi { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--linha); border-radius: var(--raio-cartao); min-width: 0; }
 .kpi__rotulo { font-family: var(--fonte-meta); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--meta); }
 .kpi__valor { font: 300 40px/0.95 var(--fonte-titulo); letter-spacing: -0.03em; color: var(--texto); font-variant-numeric: lining-nums tabular-nums; white-space: nowrap; }
 .kpi__valor small { font-size: 0.5em; letter-spacing: 0; margin-left: 2px; }
-.kpi--destaque { border-top: 2px solid var(--destaque); }
-.kpi--destaque .kpi__valor { color: var(--destaque); }
+.kpi--destaque .kpi__valor { color: var(--roxo-texto); }
 .kpi__linha { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .kpi__variacao { font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-apoio); white-space: nowrap; }
 .kpi__variacao[data-sinal="positivo"]::before { content: "▲ "; color: var(--estado-positivo); }
 .kpi__variacao[data-sinal="negativo"]::before { content: "▼ "; color: var(--estado-negativo); }
+.kpi__variacao[data-sinal="neutro"]::before { content: "– "; color: var(--texto-secundario); }
+.kpi > .kpi__mini { width: 100%; height: 32px; } /* v2: mini gráfico na largura do cartão, abaixo da variação */
 .kpi__mini { width: 96px; height: 32px; flex: none; }
-.kpi__mini .linha { fill: none; stroke: var(--grafico-serie); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.kpi__mini .linha { fill: none; stroke: var(--grafico-linha); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .kpi__mini .area { fill: var(--grafico-area); }
 .kpi .fonte-dado { margin-top: auto; }
 
 /* Tabela de aplicativo: soma-se a .tabela */
-.tabela-app { border: 1px solid var(--linha); min-width: 0; }
+.tabela-app { border: 1px solid var(--linha); border-radius: var(--raio-cartao); min-width: 0; }
+.tabela-app__rolagem { border-radius: 0 0 var(--raio-cartao) var(--raio-cartao); }
+.tabela-app__rolagem:first-child { border-radius: var(--raio-cartao); }
 .tabela-app__barra { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--linha); }
 .tabela-app__barra .busca { width: min(260px, 100%); }
 .tabela-app__acoes { display: none; align-items: center; gap: 12px; margin-left: auto; font-size: 13px; color: var(--texto-apoio); }
@@ -302,19 +381,20 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 .tabela--app th.num button { flex-direction: row-reverse; }
 .tabela--app th button:hover, .tabela--app th[aria-sort="ascending"] button, .tabela--app th[aria-sort="descending"] button { color: var(--texto); }
 .tabela--app th button::after { content: "↕"; font-size: 11px; opacity: 0.5; }
-.tabela--app th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; color: var(--destaque-texto); }
-.tabela--app th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; color: var(--destaque-texto); }
+.tabela--app th[aria-sort="ascending"] button::after { content: "↑"; opacity: 1; color: var(--texto); }
+.tabela--app th[aria-sort="descending"] button::after { content: "↓"; opacity: 1; color: var(--texto); }
 .tabela--app td .secundario { display: block; font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-secundario); }
 
+/* Status: sempre a pílula com ponto e fundo tingido a 12%, sem contorno. */
 .status {
   --cor: var(--texto-secundario);
   display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: var(--raio-pilula);
   font-family: var(--fonte-meta); font-size: 12px; line-height: 1; white-space: nowrap;
-  color: var(--texto-apoio); border: 1px solid var(--contorno-neutro);
+  color: var(--texto-apoio); background: var(--neutro-12);
 }
 .status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--cor); flex: none; }
-.status--marca { --cor: var(--destaque); color: var(--destaque-texto); border-color: transparent; background: var(--roxo-16); }
-.status--positivo, .status--atencao, .status--negativo { color: var(--cor); border-color: transparent; background: color-mix(in srgb, var(--cor) 12%, transparent); }
+.status--marca { --cor: var(--destaque-texto); color: var(--destaque-texto); background: var(--roxo-12); }
+.status--positivo, .status--atencao, .status--negativo { color: var(--cor); background: color-mix(in srgb, var(--cor) 12%, transparent); }
 .status--positivo { --cor: var(--estado-positivo); }
 .status--atencao { --cor: var(--estado-atencao); }
 .status--negativo { --cor: var(--estado-negativo); }
@@ -336,8 +416,10 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 .avatar--p { width: 24px; height: 24px; font-size: 12px; }
 .avatar--g { width: 40px; height: 40px; font-size: 15px; }
 
-.vazio { display: grid; justify-items: start; gap: 10px; padding: 40px 24px; max-width: 560px; }
+.vazio { display: grid; justify-items: start; gap: 10px; padding: 32px; max-width: 560px; }
 .vazio .icone { width: 32px; height: 32px; color: var(--contorno-neutro); margin-bottom: 6px; }
+/* v2: o estado vazio usa o objeto 3D da caixa vazia (elementos.css), 74 × 96, no lugar do ícone. */
+.vazio > .objeto-3d { width: 74px; height: auto; margin-bottom: 6px; }
 .vazio__titulo { font: 400 20px/1.15 var(--fonte-titulo); letter-spacing: -0.03em; color: var(--texto); }
 .vazio__texto { font-size: 14px; color: var(--texto-secundario); max-width: 44ch; }
 .vazio .botao { margin-top: 8px; }
@@ -349,9 +431,9 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 
 /* ---------- Retorno ao usuário ---------- */
 .alerta {
-  --cor: var(--destaque); --cor-icone: var(--destaque-texto);
+  --cor: var(--destaque-texto); --cor-icone: var(--destaque-texto);
   display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 4px 12px; align-items: start;
-  padding: 16px; border-left: 2px solid var(--cor); background: color-mix(in srgb, var(--cor) 8%, transparent);
+  padding: 16px; border-radius: var(--raio-alerta); background: color-mix(in srgb, var(--cor) 8%, transparent); /* v2: sem a barra lateral */
 }
 .alerta > .icone { color: var(--cor-icone); grid-row: span 2; }
 .alerta__titulo { font-weight: 500; font-size: 14px; line-height: 1.4; color: var(--texto); }
@@ -366,7 +448,7 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 .aviso {
   --cor: var(--destaque-texto);
   display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 8px 12px 16px;
-  background: var(--superficie); border: 1px solid var(--linha); box-shadow: var(--ui-sombra);
+  background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio-aviso); box-shadow: var(--ui-sombra);
   font-size: 14px; line-height: 1.4; color: var(--texto); pointer-events: auto;
   animation: ui-entra 0.2s ease-out;
 }
@@ -377,7 +459,7 @@ fieldset.formulario__grupo legend { padding: 0; margin-bottom: 4px; font-weight:
 @keyframes ui-entra { from { opacity: 0; transform: translateY(8px); } }
 
 dialog.modal, dialog.gaveta {
-  padding: 0; border: 1px solid var(--linha); border-radius: 0; color: var(--texto);
+  padding: 0; border: 1px solid var(--linha); border-radius: var(--raio-modal); color: var(--texto);
   background: var(--superficie); box-shadow: var(--ui-sombra);
 }
 dialog.modal::backdrop, dialog.gaveta::backdrop { background: var(--veu); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
@@ -386,7 +468,7 @@ dialog.modal { width: min(560px, calc(100vw - 32px)); max-height: calc(100vh - 3
 .modal__titulo { font: 300 28px/1.1 var(--fonte-titulo); letter-spacing: -0.03em; }
 .modal__texto { font-size: 15px; line-height: 1.55; color: var(--texto-apoio); }
 .modal__acoes { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; margin-top: 8px; }
-dialog.gaveta { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(440px, 100vw); border-width: 0 0 0 1px; }
+dialog.gaveta { margin: 0 0 0 auto; height: 100vh; max-height: 100vh; width: min(440px, 100vw); border-width: 0 0 0 1px; border-radius: var(--raio-plano) 0 0 var(--raio-plano); }
 dialog.gaveta[open] { display: flex; flex-direction: column; }
 .gaveta__topo { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px 24px; border-bottom: 1px solid var(--linha); }
 .gaveta__topo h2 { font: 300 24px/1.1 var(--fonte-titulo); letter-spacing: -0.03em; }
@@ -428,7 +510,7 @@ dialog.gaveta[open] { display: flex; flex-direction: column; }
 /* Envio de arquivo: <label class="upload"><input type="file">…</label> + <ul class="arquivos"> */
 .upload {
   position: relative; display: grid; justify-items: start; gap: 8px; padding: 28px; cursor: pointer;
-  border: 1.5px dashed var(--contorno-neutro); background: var(--superficie);
+  border: 1.5px dashed var(--contorno-neutro); border-radius: var(--raio-aviso); background: var(--superficie);
   transition: border-color var(--ui-tempo), background-color var(--ui-tempo);
 }
 .upload:hover, .upload[data-arrastando] { border-color: var(--destaque); background: rgb(var(--roxo-500-rgb) / 0.06); }
@@ -439,7 +521,7 @@ dialog.gaveta[open] { display: flex; flex-direction: column; }
 .upload__texto { font-size: 13px; color: var(--texto-secundario); }
 .upload__texto u { color: var(--destaque-texto); text-underline-offset: 3px; }
 .arquivos { display: grid; gap: 8px; padding: 0; margin: 12px 0 0; list-style: none; }
-.arquivo { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--linha); font-size: 14px; }
+.arquivo { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto auto; gap: 12px; align-items: center; padding: 10px 12px; border: 1px solid var(--linha); border-radius: var(--raio-campo); font-size: 14px; }
 .arquivo > .icone { color: var(--texto-secundario); }
 .arquivo__nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .arquivo__tamanho { font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-secundario); }
@@ -451,14 +533,14 @@ dialog.gaveta[open] { display: flex; flex-direction: column; }
 .seletor-data > .icone { position: absolute; left: 12px; bottom: 10px; width: 18px; height: 18px; color: var(--texto-secundario); pointer-events: none; }
 .seletor-data .calendario { position: absolute; z-index: 45; top: calc(100% + 6px); left: 0; }
 .seletor-data .calendario[hidden] { display: none; }
-.calendario { width: 296px; padding: 16px; background: var(--superficie); border: 1px solid var(--linha); box-shadow: var(--ui-sombra); }
+.calendario { width: 296px; padding: 16px; background: var(--superficie); border: 1px solid var(--linha); border-radius: var(--raio-cartao); box-shadow: var(--ui-sombra); }
 .calendario__topo { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
 .calendario__mes { font: 500 14px/1 var(--fonte-corpo); }
 .calendario__mes::first-letter { text-transform: uppercase; } /* "Dezembro de 2026", não "Dezembro De 2026" */
 .calendario__grade { display: grid; grid-template-columns: repeat(7, 36px); gap: 2px 2px; }
 .calendario__semana { display: grid; place-items: center; height: 28px; font-family: var(--fonte-meta); font-size: 12px; color: var(--texto-secundario); }
 .calendario__dia {
-  width: 36px; height: 36px; border: 0; padding: 0; background: none; cursor: pointer;
+  width: 36px; height: 36px; border: 0; border-radius: 50%; padding: 0; background: none; cursor: pointer;
   font: 400 13px/1 var(--fonte-meta); color: var(--texto-apoio);
 }
 .calendario__dia:hover { background: var(--ui-hover); color: var(--texto); }
@@ -478,5 +560,7 @@ dialog.gaveta[open] { display: flex; flex-direction: column; }
 .grafico__legenda button[aria-pressed="false"] { color: var(--texto-secundario); border-style: dashed; }
 .grafico__legenda button[aria-pressed="false"]::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--cor, var(--grafico-serie)); }
 .grafico svg [data-serie][data-oculta] { display: none; }
+/* Gráfico de colunas: topo arredondado de 6 px. Em SVG, desenhe cada coluna com <path> (ver o guia)
+   ou use <rect rx="6"> com a base escondida sob o eixo. */
 .grafico svg .linha-referencia { stroke: var(--texto-apoio); stroke-width: 1; shape-rendering: crispEdges; }
 .grafico svg .rotulo-referencia { fill: var(--texto-apoio); font-family: var(--fonte-meta); font-size: 12px; }

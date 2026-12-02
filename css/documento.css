@@ -1,6 +1,7 @@
 /* Bunker Design System · documento A4 (relatório e proposta em PDF)
-   Adaptação: o Figma define slide 1920 × 1080, não A4. Aqui a linguagem é a mesma (fundo preto,
-   título com tarja, fios, roxo no que é chave) na escala A4 de tokens.json > adaptacoes.a4.
+   UI v2 (02/12/2026): segue o "11 · Exemplo · Relatório A4" do Figma, 5 páginas de 794 × 1123 px
+   (capa, resumo, números, decisões e fechamento claro). Título sem tarja, texto roxo em Roxo/300,
+   cartões de canto 20, anel de meta e objetos 3D só sobre preto e longe do texto.
    Cada <section class="folha"> é uma página. O render falha se algum conteúdo vazar da folha:
    ajuste a composição, nunca reduza números, ressalvas ou período para caber.
    Fundo preto é o padrão. Para imprimir em papel, use data-tema="papel" no <html>. */
@@ -86,6 +87,27 @@ body.documento { counter-reset: folha; }
   --camadas-passo-y: 70;
 }
 .folha--capa .titulo--capa { max-width: 12ch; }
+
+/* ---------- v2: objetos 3D, número da capa e cartões no A4 ---------- */
+/* O objeto 3D é filho direto da .folha (fora do .folha__corpo) e fica preso a um canto. */
+.folha__objeto { position: absolute; z-index: 0; }
+.folha__objeto--topo { top: -6px; right: 0; width: 319px; }
+.folha__objeto--base { right: 64px; bottom: 152px; width: 182px; }
+.folha__objeto--aviao { right: 40px; bottom: 124px; width: 337px; }
+.folha__numero-grande { font: 300 220px/0.8 var(--fonte-titulo); letter-spacing: -0.05em; color: var(--roxo-texto); font-variant-numeric: lining-nums; }
+.folha--capa-v2 .folha__corpo { justify-content: space-between; padding-top: 72mm; gap: 0; }
+.folha--capa-v2 .titulo--capa { font-size: 72px; max-width: none; }
+.folha .kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.folha .kpi { padding: 20px; gap: 8px; }
+.folha .kpi__valor { font-size: 40px; }
+.folha .kpi .fonte-dado { margin-top: 12px; }
+.folha .quadro { padding: 24px; }
+.folha .alerta__texto, .folha .alerta__titulo { font-size: 14px; }
+.folha .tabela--relatorio { --tabela-tamanho: 13px; }
+.folha .tabela--relatorio th { font-size: 10px; }
+.folha__meta-anel { display: grid; grid-template-columns: 302px minmax(0, 1fr); gap: 32px; align-items: start; }
+.folha__meta-anel .quadro { min-height: 320px; display: grid; align-content: start; gap: 40px; }
+.folha__rotulo-roxo { font: 400 12px/1.2 var(--fonte-meta); letter-spacing: 0.06em; text-transform: uppercase; color: var(--roxo-texto); }
 
 /* Fechamento claro (#DCDCDC), como a última tela do carrossel. */
 .folha--fechamento .folha__corpo { justify-content: center; }

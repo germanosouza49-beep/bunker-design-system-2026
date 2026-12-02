@@ -1,7 +1,9 @@
 /* Bunker Design System · painel (tela)
-   Adaptação para painéis e dashboards. Usa a linguagem de fios do Figma (seção 07: "botão, indicador,
-   linha numerada e rodapé, usados em story, slide, proposta e relatório") na escala de tela.
-   O vidro aparece no máximo em um ou dois elementos, sobre as Camadas do topo. */
+   Painel de resultados do cliente. A partir da UI v2 (02/12/2026) segue o "10 · Exemplo · Painel de
+   resultados" do Figma: abertura sem tarja com um objeto 3D à direita, Cartão com Camadas no
+   indicador principal, gráficos em quadros de canto 20, tabela e próximos passos.
+   .painel__capa (com Camadas inteiras) fica só para o guia (index.html): no produto, Camadas
+   inteiras só no Hero do site. */
 
 .painel {
   --painel-margem: clamp(16px, 4vw, 56px);
@@ -53,6 +55,40 @@
   .painel__barra .tags { display: none; }
 }
 
+/* ---------- Abertura (v2): título sem tarja à esquerda, objeto 3D à direita ---------- */
+.painel__abertura {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: center;
+  padding: clamp(40px, 5vw, 56px) 0 clamp(40px, 5vw, 64px);
+}
+.painel__abertura-texto { display: grid; gap: 24px; justify-items: start; max-width: 680px; }
+.painel__abertura-texto .secao { margin-bottom: -8px; }
+.painel__abertura .titulo--capa { font-size: clamp(40px, 5vw, 72px); line-height: 1; }
+.painel__acoes { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; margin-top: 8px; }
+.painel__objeto { width: clamp(180px, 20vw, 291px); margin-right: clamp(0px, 3vw, 40px); }
+@media (max-width: 860px) {
+  .painel__abertura { grid-template-columns: minmax(0, 1fr); }
+  .painel__objeto { display: none; } /* o texto ocupa a largura toda: o objeto 3D nunca fica atrás dele */
+}
+
+/* Seções v2: rótulo numerado + fonte à direita, conteúdo em quadros. */
+.painel__secao { padding: 32px 0; }
+.painel__grade--v2 { gap: 0 24px; }
+.painel__grade--v2 > .painel__secao { display: flex; flex-direction: column; }
+.painel__grade--v2 > .painel__secao > :last-child { flex: 1; }
+.painel__secao-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 16px; }
+.painel__kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; }
+.painel__kpis > * { min-width: 0; }
+@media (max-width: 1180px) { .painel__kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .painel__kpis { grid-template-columns: minmax(0, 1fr); } }
+.painel__reuniao { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.painel__reuniao .icone-vidro { margin-bottom: 24px; }
+.painel__reuniao-data { font: 300 40px/1 var(--fonte-titulo); letter-spacing: -0.03em; }
+.painel__reuniao-texto { font-size: 14px; color: var(--texto-apoio); }
+.painel__reuniao .botao { margin-top: auto; }
+.painel__passos { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.painel__passos .lista-numerada { border-top: var(--fio-espessura) solid var(--linha); border-bottom: var(--fio-espessura) solid var(--linha); }
+@media (max-width: 960px) { .painel__passos { grid-template-columns: minmax(0, 1fr); } }
+
 /* Blocos: rótulo de seção + conteúdo, separados por fio. */
 .painel__bloco { padding: 40px 0; border-top: var(--fio-espessura) solid var(--linha); }
 .painel__bloco-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -79,6 +115,8 @@
 
 .painel__rolagem { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .painel__rolagem > svg { min-width: 640px; } /* = largura do viewBox: o texto do gráfico não encolhe abaixo de 12 px */
+.painel__rolagem > svg[data-largura="560"] { min-width: 560px; }
 .painel__rolagem > .tabela { min-width: 600px; }
 
 .painel__rodape { padding-top: 28px; border-top: var(--fio-espessura) solid var(--linha); }
+.painel__rodape--v2 { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 32px; padding-top: 40px; }

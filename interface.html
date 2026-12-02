@@ -22,20 +22,35 @@
 <main class="painel">
   <header class="painel__barra">
     <img class="logo" src="marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 26px">
-    <p class="tags"><a class="pilula pilula--neutra" href="index.html">Voltar ao guia</a><span>interface · fases 1 a 3 · v1.3.0</span></p>
+    <p class="tags"><a class="pilula pilula--neutra" href="index.html">Voltar ao guia</a><span>interface · UI v2 · v2.0.0</span></p>
   </header>
 
   <section class="painel__capa" style="min-height: 0">
     <div class="painel__capa-texto" style="max-width: 820px">
-      <p class="secao">Componentes de painel · aprovados e publicados em 28/11/2026</p>
-      <h1 class="titulo titulo--capa">Interface <mark class="tarja">para painéis.</mark></h1>
+      <p class="secao">UI v2 · revisão de 02/12/2026 · página 11 do Figma</p>
+      <h1 class="titulo titulo--capa">Interface para painéis, sites e relatórios.</h1>
       <p class="apoio">O Figma da Bunker foi feito para peças de arte. Estes componentes completam o que falta para painéis e aplicativos. A base é uma pesquisa em Carbon, Polaris, Material 3, Tremor e no Simple Design System da comunidade do Figma. A especificação está em docs/interface.md, e a página "11 · UI · Painéis e sites" do Figma traz os mesmos componentes.</p>
-      <div class="painel__filtros"><a class="pilula pilula--cheia" href="modelos/app/index.html">Modelo de painel</a><a class="pilula" href="modelos/site/index.html">Modelo de site</a></div>
+      <div class="painel__filtros"><a class="pilula pilula--cheia" href="modelos/painel/index.html">Painel de resultados</a><a class="pilula" href="modelos/app/index.html">Painel de campanhas</a><a class="pilula" href="modelos/site/index.html">Site</a><a class="pilula" href="modelos/relatorio/relatorio.html">Relatório A4</a></div>
     </div>
   </section>
 
   <section class="painel__bloco">
-    <div class="painel__bloco-topo"><h2 class="secao">01 · Botões</h2><p class="fonte-dado">Cantos retos, como no Figma</p></div>
+    <div class="painel__bloco-topo"><h2 class="secao">00 · Regras da v2</h2><p class="fonte-dado">Painel, dashboard dos clientes, site e relatório. O social segue a página DESIGN SYSTEM</p></div>
+    <ol class="lista-numerada" style="--lista-tamanho: 15px">
+      <li><span class="lista-numerada__titulo">Texto roxo sobre preto usa o Roxo/300 #B56BFF (6,5:1). O #9300FF fica só em preenchimento: botão, tarja, barra, gráfico.</span></li>
+      <li><span class="lista-numerada__titulo">Tudo que se clica é cápsula: botões, botão de ícone (círculo), busca, seletor segmentado, status, filtros, paginação.</span></li>
+      <li><span class="lista-numerada__titulo">Contêiner tem canto arredondado: campo 12, alerta 14, aviso e envio 16, cartão 20, plano e formulário 24, modal 28.</span></li>
+      <li><span class="lista-numerada__titulo">Liquid Glass: proeminente com tinta roxa no botão primário; clear no contorno, perigo, busca e seletor segmentado.</span></li>
+      <li><span class="lista-numerada__titulo">Vidro só na camada de controle. Cartões, tabelas e textos ficam sem vidro.</span></li>
+      <li><span class="lista-numerada__titulo">Tarja no produto só no Hero e na Chamada final do site. Títulos de seção, painel e relatório ficam sem tarja.</span></li>
+      <li><span class="lista-numerada__titulo">Camadas inteiras só no Hero do site. Em pedaços, só dentro do Cartão com Camadas, no máximo um por tela.</span></li>
+      <li><span class="lista-numerada__titulo">Status é sempre a pílula com ponto e fundo tingido. Período é sempre o seletor segmentado.</span></li>
+      <li><span class="lista-numerada__titulo">Elementos (seção 08 abaixo): um ou dois por tela, sempre com função. Objeto 3D só sobre preto e nunca atrás de texto.</span></li>
+    </ol>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">01 · Botões</h2><p class="fonte-dado">Cápsula com Liquid Glass: roxo no primário, clear no contorno e no perigo</p></div>
     <p class="guia-nome">Variantes</p>
     <div class="guia-linha">
       <button class="botao botao--m" type="button">Primário</button>
@@ -139,7 +154,7 @@
     <p class="guia-nome">Avatar</p>
     <div class="guia-linha"><span class="avatar avatar--p">AB</span><span class="avatar">AB</span><span class="avatar avatar--g">AB</span></div>
     <div class="guia-grade" style="margin-top: 28px">
-      <div><p class="guia-nome">Estado vazio</p><div class="vazio" style="border: 1px solid var(--linha)"><svg class="icone" aria-hidden="true"><use href="#i-relatorio"/></svg><p class="vazio__titulo">Nenhum relatório ainda</p><p class="vazio__texto">O primeiro relatório sai no fechamento do mês.</p><button class="botao botao--contorno botao--m" type="button">Gerar agora</button></div></div>
+      <div><p class="guia-nome">Estado vazio</p><div class="vazio" style="border: 1px solid var(--linha)"><img class="objeto-3d" src="ilustracoes/objetos-3d/caixa-vazia.webp" alt="" width="74" height="96"><p class="vazio__titulo">Nenhum relatório ainda</p><p class="vazio__texto">O primeiro relatório sai no fechamento do mês.</p><button class="botao botao--contorno botao--m" type="button">Gerar agora</button></div></div>
       <div><p class="guia-nome">Esqueleto (carregando)</p><div style="display: grid; gap: 12px" aria-busy="true" aria-label="Carregando"><span class="esqueleto esqueleto--titulo"></span><span class="esqueleto"></span><span class="esqueleto" style="width: 70%"></span><span class="esqueleto esqueleto--bloco"></span></div></div>
     </div>
     <p class="meta" style="margin-top: 20px">A tabela completa, com ordenação, seleção, barra de ações e paginação, está no <a href="modelos/app/index.html" style="color: var(--destaque-texto)">modelo de painel</a>.</p>
@@ -187,7 +202,7 @@
         </div>
       </div>
     </div>
-    <figure class="grafico" style="margin-top: 32px; max-width: 760px">
+    <figure class="grafico quadro" style="margin-top: 32px; max-width: 760px">
       <figcaption><p class="grafico__titulo">Leads por semana</p><p class="grafico__subtitulo">Clique na legenda para mostrar ou esconder uma série. A linha marca a meta semanal.</p></figcaption>
       <div class="grafico__legenda" role="group" aria-label="Séries">
         <button type="button" aria-pressed="true" data-alterna-serie="nov" style="--cor: var(--grafico-serie)">Novembro</button>
@@ -198,8 +213,8 @@
           <line class="grade" x1="40" x2="630" y1="220" y2="220"/><text x="32" y="224" text-anchor="end">0</text>
           <line class="grade" x1="40" x2="630" y1="153.33" y2="153.33"/><text x="32" y="157.33" text-anchor="end">50</text>
           <line class="grade" x1="40" x2="630" y1="20" y2="20"/><text x="32" y="24" text-anchor="end">150</text>
-          <g data-serie="out"><path class="contexto" d="M88.75 220V130.67Q88.75 126.67 92.75 126.67H108.75Q112.75 126.67 112.75 130.67V220Z" tabindex="0" role="img" aria-label="Semana 1 · outubro: 70 leads" data-dica="Semana 1 · outubro: 70 leads"/><path class="contexto" d="M236.25 220V114.67Q236.25 110.67 240.25 110.67H256.25Q260.25 110.67 260.25 114.67V220Z" tabindex="0" role="img" aria-label="Semana 2 · outubro: 82 leads" data-dica="Semana 2 · outubro: 82 leads"/><path class="contexto" d="M383.75 220V110.67Q383.75 106.67 387.75 106.67H403.75Q407.75 106.67 407.75 110.67V220Z" tabindex="0" role="img" aria-label="Semana 3 · outubro: 85 leads" data-dica="Semana 3 · outubro: 85 leads"/><path class="contexto" d="M531.25 220V74.67Q531.25 70.67 535.25 70.67H551.25Q555.25 70.67 555.25 74.67V220Z" tabindex="0" role="img" aria-label="Semana 4 · outubro: 112 leads" data-dica="Semana 4 · outubro: 112 leads"/></g>
-          <g data-serie="nov"><path class="serie" d="M114.75 220V120Q114.75 116 118.75 116H134.75Q138.75 116 138.75 120V220Z" tabindex="0" role="img" aria-label="Semana 1 · novembro: 78 leads" data-dica="Semana 1 · novembro: 78 leads"/><path class="serie" d="M262.25 220V96Q262.25 92 266.25 92H282.25Q286.25 92 286.25 96V220Z" tabindex="0" role="img" aria-label="Semana 2 · novembro: 96 leads" data-dica="Semana 2 · novembro: 96 leads"/><path class="serie" d="M409.75 220V74.67Q409.75 70.67 413.75 70.67H429.75Q433.75 70.67 433.75 74.67V220Z" tabindex="0" role="img" aria-label="Semana 3 · novembro: 112 leads" data-dica="Semana 3 · novembro: 112 leads"/><path class="serie" d="M557.25 220V56Q557.25 52 561.25 52H577.25Q581.25 52 581.25 56V220Z" tabindex="0" role="img" aria-label="Semana 4 · novembro: 126 leads" data-dica="Semana 4 · novembro: 126 leads"/></g>
+          <g data-serie="out"><path class="contexto" d="M88.75 220V132.67Q88.75 126.67 94.75 126.67H106.75Q112.75 126.67 112.75 132.67V220Z" tabindex="0" role="img" aria-label="Semana 1 · outubro: 70 leads" data-dica="Semana 1 · outubro: 70 leads"/><path class="contexto" d="M236.25 220V116.67Q236.25 110.67 242.25 110.67H254.25Q260.25 110.67 260.25 116.67V220Z" tabindex="0" role="img" aria-label="Semana 2 · outubro: 82 leads" data-dica="Semana 2 · outubro: 82 leads"/><path class="contexto" d="M383.75 220V112.67Q383.75 106.67 389.75 106.67H401.75Q407.75 106.67 407.75 112.67V220Z" tabindex="0" role="img" aria-label="Semana 3 · outubro: 85 leads" data-dica="Semana 3 · outubro: 85 leads"/><path class="contexto" d="M531.25 220V76.67Q531.25 70.67 537.25 70.67H549.25Q555.25 70.67 555.25 76.67V220Z" tabindex="0" role="img" aria-label="Semana 4 · outubro: 112 leads" data-dica="Semana 4 · outubro: 112 leads"/></g>
+          <g data-serie="nov"><path class="serie" d="M114.75 220V122Q114.75 116 120.75 116H132.75Q138.75 116 138.75 122V220Z" tabindex="0" role="img" aria-label="Semana 1 · novembro: 78 leads" data-dica="Semana 1 · novembro: 78 leads"/><path class="serie" d="M262.25 220V98Q262.25 92 268.25 92H280.25Q286.25 92 286.25 98V220Z" tabindex="0" role="img" aria-label="Semana 2 · novembro: 96 leads" data-dica="Semana 2 · novembro: 96 leads"/><path class="serie" d="M409.75 220V76.67Q409.75 70.67 415.75 70.67H427.75Q433.75 70.67 433.75 76.67V220Z" tabindex="0" role="img" aria-label="Semana 3 · novembro: 112 leads" data-dica="Semana 3 · novembro: 112 leads"/><path class="serie" d="M557.25 220V58Q557.25 52 563.25 52H575.25Q581.25 52 581.25 58V220Z" tabindex="0" role="img" aria-label="Semana 4 · novembro: 126 leads" data-dica="Semana 4 · novembro: 126 leads"/></g>
           <line class="linha-referencia" x1="40" x2="630" y1="86.67" y2="86.67"/><text class="rotulo-referencia" x="630" y="80" text-anchor="end">Meta 100</text>
           <text x="113.75" y="244" text-anchor="middle">Semana 1</text><text x="261.25" y="244" text-anchor="middle">Semana 2</text><text x="408.75" y="244" text-anchor="middle">Semana 3</text><text x="556.25" y="244" text-anchor="middle">Semana 4</text>
         </svg>
@@ -214,7 +229,61 @@
   </section>
 
   <section class="painel__bloco">
-    <div class="painel__bloco-topo"><h2 class="secao">08 · Tema claro</h2><p class="fonte-dado">Os mesmos componentes com data-tema="claro"</p></div>
+    <div class="painel__bloco-topo"><h2 class="secao">08 · Elementos</h2><p class="fonte-dado">Figma, seção 12 · um ou dois por tela, sempre com função</p></div>
+    <p class="guia-nome">Ícone em vidro · Roxo e Clear, G 64 · M 48 · P 36</p>
+    <div class="guia-linha">
+      <span class="icone-vidro" aria-hidden="true"><svg class="icone"><use href="#i-grafico"/></svg></span>
+      <span class="icone-vidro icone-vidro--m" aria-hidden="true"><svg class="icone"><use href="#i-grafico"/></svg></span>
+      <span class="icone-vidro icone-vidro--p" aria-hidden="true"><svg class="icone"><use href="#i-grafico"/></svg></span>
+      <span class="icone-vidro icone-vidro--clear" aria-hidden="true"><svg class="icone"><use href="#i-grafico"/></svg></span>
+      <span class="icone-vidro icone-vidro--clear icone-vidro--m" aria-hidden="true"><svg class="icone"><use href="#i-grafico"/></svg></span>
+      <span class="icone-vidro icone-vidro--clear icone-vidro--p" aria-hidden="true"><svg class="icone"><use href="#i-grafico"/></svg></span>
+    </div>
+    <p class="guia-nome">Cartão com Camadas · Destaque e Faixa (no máximo um por tela)</p>
+    <div style="display: grid; gap: 24px">
+      <article class="cartao-camadas" aria-label="Leads no mês" style="max-width: 302px">
+        <div class="cartao-camadas__palco" aria-hidden="true"><div class="camadas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="cartao-camadas__painel"><span class="cartao-camadas__rotulo">Leads</span><span class="cartao-camadas__valor">412</span><span class="cartao-camadas__variacao" data-sinal="positivo">18% contra outubro</span></div>
+      </article>
+      <article class="cartao-camadas cartao-camadas--faixa" aria-label="Leads acima da meta">
+        <div class="cartao-camadas__texto"><p class="cartao-camadas__sobretitulo">Novembro · tráfego pago</p><p class="cartao-camadas__titulo">Leads acima da meta.</p></div>
+        <div class="cartao-camadas__palco" aria-hidden="true"><div class="camadas"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+        <div class="cartao-camadas__painel"><span class="cartao-camadas__rotulo">Meta do mês</span><span class="cartao-camadas__valor">92%</span></div>
+      </article>
+    </div>
+    <p class="guia-nome">Gráficos com mais vida · anel de meta e mapa de calor (a área com brilho está no painel de resultados)</p>
+    <div class="guia-grade">
+      <figure class="quadro" style="margin: 0; display: grid; gap: 24px">
+        <figcaption><p class="quadro__titulo">Meta de leads</p><p class="quadro__subtitulo">412 de 450</p></figcaption>
+        <div class="anel" style="--valor: 92" role="img" aria-label="92% da meta de leads">
+          <svg viewBox="0 0 156 156" aria-hidden="true"><defs><linearGradient id="g-degrade-anel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="degrade-anel-inicio"/><stop offset="1" class="degrade-anel-fim"/></linearGradient></defs><circle class="anel__trilho" cx="78" cy="78" r="71"/><circle class="anel__progresso" cx="78" cy="78" r="71" pathLength="100" stroke="url(#g-degrade-anel)"/></svg>
+          <div class="anel__centro" aria-hidden="true"><p class="anel__numero">92%</p><p class="anel__legenda">da meta</p></div>
+        </div>
+      </figure>
+      <figure class="quadro" style="margin: 0">
+        <figcaption style="margin-bottom: 16px"><p class="quadro__titulo">Quando os leads chegam</p><p class="quadro__subtitulo">Três dias de exemplo, de 0h a 22h</p></figcaption>
+        <div class="mapa-calor" role="img" aria-label="Exemplo de mapa de calor: mais leads entre 12h e 20h">
+          <span class="mapa-calor__dia">Seg</span><i style="--v: 6"></i><i style="--v: 20"></i><i style="--v: 11"></i><i style="--v: 25"></i><i style="--v: 44"></i><i style="--v: 59"></i><i style="--v: 90"></i><i style="--v: 86"></i><i style="--v: 94"></i><i style="--v: 100"></i><i style="--v: 68"></i><i style="--v: 53"></i>
+          <span class="mapa-calor__dia">Ter</span><i style="--v: 15"></i><i style="--v: 6"></i><i style="--v: 20"></i><i style="--v: 11"></i><i style="--v: 54"></i><i style="--v: 69"></i><i style="--v: 75"></i><i style="--v: 95"></i><i style="--v: 80"></i><i style="--v: 100"></i><i style="--v: 77"></i><i style="--v: 39"></i>
+          <span class="mapa-calor__dia">Qua</span><i style="--v: 25"></i><i style="--v: 15"></i><i style="--v: 6"></i><i style="--v: 20"></i><i style="--v: 39"></i><i style="--v: 78"></i><i style="--v: 85"></i><i style="--v: 81"></i><i style="--v: 90"></i><i style="--v: 97"></i><i style="--v: 86"></i><i style="--v: 48"></i>
+        </div>
+      </figure>
+    </div>
+    <p class="guia-nome">Objetos 3D em cromo · só sobre preto, nunca atrás de texto</p>
+    <div class="guia-linha" style="gap: 24px">
+        <figure><img class="objeto-3d" src="ilustracoes/objetos-3d/funil.webp" alt="" width="160" height="160" loading="lazy" style="width: 160px; height: 160px; object-fit: contain"><figcaption class="guia-nome" style="margin: 8px 0 0">Funil de leads · <code>funil</code></figcaption></figure>
+        <figure><img class="objeto-3d" src="ilustracoes/objetos-3d/alvo-calendario.webp" alt="" width="160" height="160" loading="lazy" style="width: 160px; height: 160px; object-fit: contain"><figcaption class="guia-nome" style="margin: 8px 0 0">Meta do mês · <code>alvo-calendario</code></figcaption></figure>
+        <figure><img class="objeto-3d" src="ilustracoes/objetos-3d/lupa-grafico.webp" alt="" width="160" height="160" loading="lazy" style="width: 160px; height: 160px; object-fit: contain"><figcaption class="guia-nome" style="margin: 8px 0 0">Análise · <code>lupa-grafico</code></figcaption></figure>
+        <figure><img class="objeto-3d" src="ilustracoes/objetos-3d/megafone.webp" alt="" width="160" height="160" loading="lazy" style="width: 160px; height: 160px; object-fit: contain"><figcaption class="guia-nome" style="margin: 8px 0 0">Anúncio · <code>megafone</code></figcaption></figure>
+        <figure><img class="objeto-3d" src="ilustracoes/objetos-3d/foguete.webp" alt="" width="160" height="160" loading="lazy" style="width: 160px; height: 160px; object-fit: contain"><figcaption class="guia-nome" style="margin: 8px 0 0">Crescimento · <code>foguete</code></figcaption></figure>
+        <figure><img class="objeto-3d" src="ilustracoes/objetos-3d/caixa-vazia.webp" alt="" width="160" height="160" loading="lazy" style="width: 160px; height: 160px; object-fit: contain"><figcaption class="guia-nome" style="margin: 8px 0 0">Estado vazio · <code>caixa-vazia</code></figcaption></figure>
+        <figure><img class="objeto-3d" src="ilustracoes/objetos-3d/ima.webp" alt="" width="160" height="160" loading="lazy" style="width: 160px; height: 160px; object-fit: contain"><figcaption class="guia-nome" style="margin: 8px 0 0">Atração de leads · <code>ima</code></figcaption></figure>
+        <figure><img class="objeto-3d" src="ilustracoes/objetos-3d/aviao-relatorio.webp" alt="" width="160" height="160" loading="lazy" style="width: 160px; height: 160px; object-fit: contain"><figcaption class="guia-nome" style="margin: 8px 0 0">Envio do relatório · <code>aviao-relatorio</code></figcaption></figure>
+    </div>
+  </section>
+
+  <section class="painel__bloco">
+    <div class="painel__bloco-topo"><h2 class="secao">09 · Tema claro</h2><p class="fonte-dado">Os mesmos componentes com data-tema="claro"</p></div>
     <div class="guia-claro" data-tema="claro">
       <div class="guia-linha">
         <button class="botao botao--m" type="button">Primário</button>
@@ -229,7 +298,7 @@
 
   <footer class="painel__rodape rodape">
     <img class="logo" src="marca/bnkr-sobre-escuro.svg" alt="Bunker" style="--logo-altura: 22px">
-    <p class="rodape__site"><span>adsbunker.com</span><span>interface v1.3.0 · 28/11/2026</span></p>
+    <p class="rodape__site"><span>adsbunker.com</span><span>interface v2.0.0 · 02/12/2026</span></p>
   </footer>
 </main>
 

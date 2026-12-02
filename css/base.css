@@ -14,8 +14,9 @@
   --linha: var(--social-linha);             /* #2E2E2E: fios e divisórias */
   --contorno-neutro: var(--social-vazio);   /* #5C5C5C: pílula neutra, itens inativos */
   --superficie: var(--social-tinta);        /* #0D0D0D: campo, menu, modal, aviso (interface) */
-  --destaque: var(--marca-roxo);            /* tarja, número, botão, fio-chave */
-  --destaque-texto: var(--roxo-claro);      /* roxo em texto pequeno sobre escuro */
+  --destaque: var(--marca-roxo);            /* só preenchimento: tarja, botão, barra, gráfico, fio-chave */
+  --roxo-texto: var(--roxo-300);            /* v2: todo texto roxo sobre escuro (#B56BFF, 6,5:1) */
+  --destaque-texto: var(--roxo-claro);      /* #C69BFF: botão Texto, status de marca, ação do aviso */
   --sobre-destaque: var(--marca-branco);
   --logo-letras: var(--marca-branco);
   --grafico-trilho: var(--roxo-900);
@@ -32,6 +33,7 @@
   --contorno-neutro: var(--social-secundario);
   --superficie: var(--marca-nevoa);
   --destaque: var(--marca-roxo);
+  --roxo-texto: var(--roxo-700);
   --destaque-texto: var(--roxo-700);
   --sobre-destaque: var(--marca-branco);
   --logo-letras: var(--marca-grafite);
@@ -49,6 +51,7 @@
   --contorno-neutro: var(--marca-cinza);
   --superficie: var(--marca-branco);
   --destaque: var(--marca-roxo);
+  --roxo-texto: var(--roxo-700);
   --destaque-texto: var(--roxo-700);
   --sobre-destaque: var(--marca-branco);
   --logo-letras: var(--marca-grafite);
@@ -108,7 +111,7 @@ body {
 }
 
 .titulo--capa { font-size: clamp(40px, 5vw, 72px); }
-.titulo--roxo { color: var(--destaque); }
+.titulo--roxo { color: var(--roxo-texto); }
 
 .destaque-texto {
   font-family: var(--fonte-titulo);

@@ -1,5 +1,29 @@
 # Mudanças
 
+## 2.0.0 · 02/12/2026
+
+UI v2: o código segue a revisão de 02/12/2026 da página "11 · UI · Painéis e sites" do Figma, já publicada na biblioteca. Vale para painel, dashboard dos clientes, site e relatório; o social segue a página DESIGN SYSTEM.
+
+**Muda o visual de quem já usa o design system** (por isso a versão 2):
+
+- **Texto roxo** passa a ser o Roxo/300 #B56BFF (`--roxo-texto`). O #9300FF (`--destaque`) fica só em preenchimento. Isso muda a cor do número do KPI de destaque, do `.titulo--roxo`, do número do indicador e do caso, da faixa, da conclusão, da numeração da lista e do valor-chave da tabela. Linhas e marcadores de gráfico também usam o Roxo/300.
+- **Todo `.botao` é cápsula com Liquid Glass:** primário em vidro roxo (hover #A433FF), contorno e perigo em vidro clear (o perigo perdeu a borda vermelha), texto sem vidro. Botão de ícone vira círculo. Busca e seletor segmentado também ficam em vidro clear; paginação e dia do calendário viram cápsula.
+- **Cantos:** campo 12, alerta 14, menu, aviso e envio 16, cartão 20 (KPI, tabela, calendário, caso), plano, formulário e painel lateral 24, modal 28, item de menu e lateral 10, caixa de marcação 5.
+- **Sem detalhes da v1:** a barra roxa do item lateral ativo, a barra lateral do alerta, o fio roxo em cima do KPI de destaque e o contorno do status saíram.
+- **Barras horizontais** viram cápsula de 10 px sobre trilho Roxo/900; as colunas do guia ganharam topo de 6 px.
+
+**Novo:**
+
+- `css/elementos.css` (já importado por `bunker.css`): Ícone em vidro, Cartão com Camadas (Destaque e Faixa), `.quadro` (cartão de painel), gráfico de área com brilho, Anel de meta, Mapa de calor e Objeto 3D.
+- `ilustracoes/objetos-3d/`: os 8 objetos 3D em cromo da seção 12, baixados do Figma na resolução original e convertidos para WebP (320 KB no total).
+- `tokens.json > interface.v2`: cores, cantos, receita do vidro de controle e tamanhos do ícone em vidro.
+- `modelos/painel/index.html` refeito a partir do "10 · Exemplo · Painel de resultados" e `modelos/relatorio/relatorio.html` a partir do "11 · Exemplo · Relatório A4". O estado vazio do painel de campanhas usa o objeto 3D da caixa vazia; o site trocou os ícones de recurso pelo Ícone em vidro e tirou a tarja das cabeças de seção.
+- `interface.html`: seção 00 com as regras da v2 e seção 08 com os elementos.
+- `docs/interface.md` (seção UI v2) e `docs/figma-componentes.md` (seções 10 a 12 e chaves dos 14 componentes novos). Capturas da página 11 atualizadas e 3 novas.
+- **Testes:** `tests/v2.test.mjs` confere contraste do Roxo/300, ausência de texto em #9300FF, cápsula em tudo que se clica, tarja só no Hero e na Chamada final, cantos, vidro, status e objetos 3D longe do texto. Os testes de Camadas do painel e da capa do relatório viraram testes de objeto 3D e de Cartão com Camadas. Total: 64.
+
+**Diferenças com o Figma, registradas em `docs/figma-componentes.md`:** a Cabeça de seção e o Bloco de diagnóstico ainda têm tarja no Figma (o código segue a regra 6, sem tarja); a Pergunta continua sem canto no Figma (o código segue o Figma); algumas descrições de componente no Figma ainda falam em "cantos retos".
+
 ## 1.4.1 · 28/11/2026
 
 A biblioteca do Figma com a página "11 · UI · Painéis e sites" foi aprovada e publicada.

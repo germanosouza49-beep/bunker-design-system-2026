@@ -2,7 +2,7 @@
 
 Os componentes de interface existem nos dois lados, a partir da mesma especificação ([`interface.md`](interface.md)):
 
-- **Figma:** página **11 · UI · Painéis e sites** do arquivo [BUNKER] - DESIGN SYSTEM, com 9 seções, criadas em 28/11/2026.
+- **Figma:** página **11 · UI · Painéis e sites** do arquivo [BUNKER] - DESIGN SYSTEM, com 12 seções e o quadro **Regras da v2** (`88:2797`). As seções 1 a 9 foram criadas em 28/11/2026; a revisão de 02/12/2026 (UI v2) mudou o visual das seções 2 a 9 e criou as seções 10 a 12.
 - **Código:** este repositório.
 
 Esta tabela liga cada componente do Figma à classe ou ao elemento HTML que faz o mesmo papel. Use-a para passar uma tela do Figma para o código e para conferir se os dois lados continuam iguais.
@@ -25,7 +25,7 @@ As capturas das seções estão em [`referencias-figma/`](referencias-figma/) (a
 | Campo de texto (8) | `.campo` > `.campo__rotulo` + `input.entrada` + `.campo__ajuda`, `.campo__erro` (`aria-invalid`) |
 | Área de texto (8) | `textarea.entrada` |
 | Seleção (8) | `select.entrada` |
-| Busca (4) | `label.busca` com `.icone` e `input.entrada` |
+| Busca (4) | `label.busca` com `.icone` e `input.entrada` (vidro clear em cápsula) |
 | Caixa de marcação (6) | `label.marcacao` > `input[type=checkbox]` (marcada e indeterminada) |
 | Opção única (4) | `label.marcacao` > `input[type=radio]` |
 | Chave (4) | `label.alternador` > `input[type=checkbox][role=switch]` |
@@ -98,22 +98,62 @@ Corresponde a [`modelos/app/index.html`](../modelos/app/index.html).
 
 Corresponde a [`modelos/site/index.html`](../modelos/site/index.html).
 
+## Seção 10 · Exemplo · Painel de resultados (`91:3558`, quadro `91:3579`)
+
+Corresponde a [`modelos/painel/index.html`](../modelos/painel/index.html): abertura com o Objeto 3D/funil, Cartão com Camadas · Destaque no indicador principal, Cartões de KPI, Gráfico de área, barras por campanha, Mapa de calor, Anel de meta, cartão de próxima reunião com Ícone em vidro, Tabela de campanhas, próximos passos e Alerta.
+
+## Seção 11 · Exemplo · Relatório A4 (`91:3978`, quadro `91:3999`)
+
+Corresponde a [`modelos/relatorio/relatorio.html`](../modelos/relatorio/relatorio.html): 5 páginas de 794 × 1123 (capa com Objeto 3D/foguete, resumo com Anel de meta e Objeto 3D/alvo-calendario, números, decisões com Objeto 3D/aviao-relatorio e fechamento em fundo claro).
+
+## Seção 12 · Elementos (`91:4309`)
+
+| Figma | Código (`css/elementos.css`) |
+|---|---|
+| Ícone em vidro (6): Tipo [Roxo, Clear] × Tamanho [G, M, P] | `span.icone-vidro` + `--clear`, `--m`, `--p`, com um `svg.icone` dentro |
+| Cartão com Camadas · Destaque | `article.cartao-camadas` > `.cartao-camadas__palco` (com `.camadas`) + `.cartao-camadas__painel` |
+| Cartão com Camadas · Faixa | `article.cartao-camadas.cartao-camadas--faixa` > `.cartao-camadas__texto` + `__palco` + `__painel` |
+| Gráfico de área | `figure.grafico.quadro` com SVG: `.area-brilho` (degradê), `.linha-brilho`, `.halo`, `.ponto-brilho`, `.etiqueta-valor` |
+| Anel de meta | `.anel[style="--valor: 92"]` com SVG (`.anel__trilho`, `.anel__progresso`) e `.anel__centro` |
+| Mapa de calor | `.mapa-calor` com `<i style="--v: 0–100">` por célula e `.mapa-calor__legenda` |
+| Objeto 3D/funil, alvo-calendario, lupa-grafico, megafone, foguete, caixa-vazia, ima, aviao-relatorio | `img.objeto-3d` com `ilustracoes/objetos-3d/<nome>.webp` |
+
 ## Diferenças conhecidas entre o Figma e o código
 
 - **Desfoque do topo do site:** existe só no código. No Figma, o topo usa preto a 82%.
 - **Partes só do código:** o brilho animado do esqueleto, o hover de linha da tabela e a barra de ações em massa.
 - **Calendário:** no Figma, aparece empilhado abaixo do campo. No código, é um popover.
 - **Títulos de site:** o Figma usa tamanhos fixos de desktop (estilos `Site/*`). O código usa `clamp()` e reduz no celular.
+- **Vidro:** no Figma, é o efeito nativo do kit da Apple (instância de Liquid Glass - Regular - Small). No código, é uma aproximação com `backdrop-filter` (ver [`interface.md`](interface.md#vidro-no-código)).
+- **Tarja na Cabeça de seção e no Bloco de diagnóstico:** os dois componentes (e o exemplo de site) ainda têm tarja no Figma. A regra 6 da v2 tira a tarja dos títulos de seção, e o código segue a regra.
+- **Pergunta:** o resumo da revisão cita canto 16, mas o componente do Figma continua sem canto. O código segue o Figma.
+- **Descrições dos componentes no Figma:** algumas ainda descrevem a v1 (por exemplo, "cantos retos" no Cartão de KPI e no Hero). O visual dos componentes já é o da v2.
+- **Objetos 3D no tema claro:** no Figma, só aparecem sobre preto. No código, `.objeto-3d` some sozinho nos temas claro e papel.
+- **Faixa com Camadas no celular:** o Figma só tem a versão de 1280. No código, abaixo de 900 px, a faixa empilha e as Camadas ficam só atrás do painel de vidro.
 - **Propriedades de texto renomeadas na publicação:** em Busca, Campo de texto, Seleção e Área de texto, a propriedade de texto "Valor" virou "Texto do valor", porque tinha o mesmo nome da variante Valor. No Cartão de KPI, a propriedade de texto "Variação" virou "Percentual".
 
 ## Chaves da biblioteca publicada
 
-A biblioteca [BUNKER] - DESIGN SYSTEM foi publicada em 28/11/2026 com a página 11. As chaves abaixo importam cada componente em outro arquivo da equipe. No `use_figma`, use `figma.importComponentSetByKeyAsync(chave)` para conjuntos (set) e `figma.importComponentByKeyAsync(chave)` para componentes avulsos. As chaves só funcionam para quem tem acesso à biblioteca da equipe Bunker.
+A biblioteca [BUNKER] - DESIGN SYSTEM foi publicada em 28/11/2026 com a página 11 e de novo em 02/12/2026 com a UI v2 (os 14 componentes marcados com v2 entraram nessa publicação; as chaves dos demais não mudaram). As chaves abaixo importam cada componente em outro arquivo da equipe. No `use_figma`, use `figma.importComponentSetByKeyAsync(chave)` para conjuntos (set) e `figma.importComponentByKeyAsync(chave)` para componentes avulsos. As chaves só funcionam para quem tem acesso à biblioteca da equipe Bunker.
 
 - Coleção de variáveis **Bunker · Interface**: `b3424b403381d71ead97344bcb0ce3e1b1acbf54`
 
 | Componente | Tipo | Chave |
 |---|---|---|
+| Ícone em vidro (v2) | conjunto | `7ecc6b16d05a2d8c027f61de5f8d989faa3af010` |
+| Cartão com Camadas · Destaque (v2) | componente | `6299353fbde2843d0b6736cf67b3b1db76011f67` |
+| Cartão com Camadas · Faixa (v2) | componente | `2c1b0eaac4f06ce6611e41cd6abed39606960021` |
+| Gráfico de área (v2) | componente | `78c8d63df07a427c33ea66a4a228afd067ec455e` |
+| Anel de meta (v2) | componente | `50f7d5b71d2da32b7e0e5ff1c2fb55910f0cffd4` |
+| Mapa de calor (v2) | componente | `122afc7478ed487f479383510bdf205ecb16b02f` |
+| Objeto 3D/funil (v2) | componente | `aec261362b048363acd6992851f8d474f325a21a` |
+| Objeto 3D/alvo-calendario (v2) | componente | `f6be4feba0a418bb715c73cac3b230d386e9a162` |
+| Objeto 3D/lupa-grafico (v2) | componente | `62327b7cdc4854c4f88eeec45687978336eedb75` |
+| Objeto 3D/megafone (v2) | componente | `e746c72c0e9ebec93ba7e2a2dc7956f6d6c15096` |
+| Objeto 3D/foguete (v2) | componente | `62e8a16afc283b6139232870a1a01375bc7516fa` |
+| Objeto 3D/caixa-vazia (v2) | componente | `cd8265253fc519901059d6ae273545b2d524307d` |
+| Objeto 3D/ima (v2) | componente | `32538cceaa5b7def44708831c33c26620ccf76b1` |
+| Objeto 3D/aviao-relatorio (v2) | componente | `8f23110c1c3b9e2da89b5b5b8f5cf472b62810c6` |
 | Botão | conjunto | `c2d6f62fe1082453772f739d02e7d0c14e16c787` |
 | Botão de ícone | conjunto | `a00d74319f21a6dc9b2dcb37785535153afcc78c` |
 | Campo de texto | conjunto | `5c59da655f60c6de7401f6caf83c10bc6933c9bc` |

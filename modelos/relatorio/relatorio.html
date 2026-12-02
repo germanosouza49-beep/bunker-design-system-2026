@@ -9,62 +9,85 @@
   <link rel="stylesheet" href="../../css/documento.css">
 </head>
 <body class="documento">
-  <!-- Modelo de relatório A4. Números ILUSTRATIVOS, marcados assim na fonte.
+  <!-- Modelo de relatório A4 (UI v2, Figma "11 · Exemplo · Relatório A4", 02/12/2026).
+       Números ILUSTRATIVOS, marcados assim na fonte.
        Gerar o PDF: npm run render -- modelos/relatorio/relatorio.html
-       Para papel: troque data-tema="escuro" por data-tema="papel" no <html> e use o logo sobre claro. -->
+       Títulos sem tarja; número principal em Roxo/300; objeto 3D só sobre preto e longe do texto.
+       Para papel: troque data-tema="escuro" por data-tema="papel" no <html> e use o logo sobre claro
+       (no papel os objetos 3D não aparecem). -->
 
   <!-- 01 · Capa -->
-  <section class="folha folha--capa">
-    <div class="camadas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <section class="folha folha--capa folha--capa-v2">
+    <img class="objeto-3d folha__objeto folha__objeto--topo" src="../../ilustracoes/objetos-3d/foguete.webp" alt="" width="319" height="330">
     <header class="folha__topo">
-      <p class="tags"><span>relatório mensal</span><span>tráfego pago</span></p>
+      <p class="tags"><span>relatório mensal</span><span>novembro 2026</span></p>
     </header>
     <div class="folha__corpo">
-      <p class="secao">Nome do cliente · novembro 2026</p>
-      <h1 class="titulo titulo--capa">Mais leads, <mark class="tarja">custo menor.</mark></h1>
-      <p class="apoio" style="max-width: 46ch">Resultado de 01 a 30 de novembro de 2026, com a leitura do mês e as decisões para dezembro.</p>
+      <div style="display: grid; gap: 7mm">
+        <p class="secao">Nome do cliente · tráfego pago</p>
+        <h1 class="titulo titulo--capa">Mais leads,<br>custo menor.</h1>
+        <p class="apoio" style="max-width: 46ch">Resultado de 01 a 30 de novembro de 2026, com a leitura do mês e as decisões para dezembro.</p>
+      </div>
+      <div>
+        <p class="folha__numero-grande">412</p>
+        <p class="secao" style="margin-top: 8mm">leads no mês</p>
+      </div>
     </div>
     <footer class="folha__rodape rodape">
       <img class="logo" src="../../marca/bnkr-sobre-escuro.svg" alt="Bunker">
-      <p class="rodape__site"><span>adsbunker.com</span><span class="folha__numero"></span></p>
+      <p class="rodape__site"><span>adsbunker.com</span></p>
     </footer>
   </section>
 
   <!-- 02 · Resumo -->
   <section class="folha">
+    <img class="objeto-3d folha__objeto folha__objeto--base" src="../../ilustracoes/objetos-3d/alvo-calendario.webp" alt="" width="182" height="170">
     <header class="folha__topo">
       <p class="tags"><span>relatório mensal</span><span>novembro 2026</span></p>
       <p class="secao">01 · Resumo</p>
     </header>
-    <div class="folha__corpo">
-      <h2 class="titulo">Novembro trouxe 412 leads, <mark class="tarja">18% a mais.</mark></h2>
+    <div class="folha__corpo" style="gap: 7mm">
+      <h2 class="titulo">Novembro trouxe 412 leads,<br>18% a mais.</h2>
       <p class="apoio">O custo por lead caiu para R$ 44,66. As vendas ficaram estáveis: o anúncio entregou mais gente, o fechamento não acompanhou.</p>
-      <div class="folha__colunas" style="--colunas: 3">
-        <article class="indicador">
-          <span class="indicador__numero">412</span>
-          <hr class="indicador__fio">
-          <span class="indicador__legenda">leads no mês</span>
-          <span class="indicador__variacao" data-sinal="positivo">18% contra outubro</span>
+      <div class="kpis">
+        <article class="kpi kpi--destaque">
+          <span class="kpi__rotulo">Leads</span>
+          <span class="kpi__valor">412</span>
+          <span class="kpi__variacao" data-sinal="positivo">18% contra outubro</span>
+          <p class="fonte-dado">Meta Ads e Google Ads</p>
         </article>
-        <article class="indicador">
-          <span class="indicador__numero"><small>R$</small>44,66</span>
-          <hr class="indicador__fio">
-          <span class="indicador__legenda">custo por lead</span>
-          <span class="indicador__variacao" data-sinal="positivo">9% menor</span>
+        <article class="kpi">
+          <span class="kpi__rotulo">Custo por lead</span>
+          <span class="kpi__valor"><small>R$</small> 44,66</span>
+          <span class="kpi__variacao" data-sinal="positivo">9% menor que em outubro</span>
+          <p class="fonte-dado">Meta Ads e Google Ads</p>
         </article>
-        <article class="indicador">
-          <span class="indicador__numero">31</span>
-          <hr class="indicador__fio">
-          <span class="indicador__legenda">vendas fechadas</span>
-          <span class="indicador__variacao" data-sinal="negativo">3 a menos</span>
+        <article class="kpi">
+          <span class="kpi__rotulo">Vendas</span>
+          <span class="kpi__valor">31</span>
+          <span class="kpi__variacao" data-sinal="negativo">3 a menos que em outubro</span>
+          <p class="fonte-dado">Meta Ads e Google Ads</p>
         </article>
       </div>
-      <p class="fonte-dado">Dado ilustrativo · Meta Ads e Google Ads, 01–30/11/2026</p>
-      <div class="faixa">
-        <span class="faixa__rotulo">Leitura:</span>
-        <span class="faixa__texto">Remarketing respondeu por 36% dos leads com o menor custo do mês. Interesses amplos ficou com o maior custo e foi pausada no dia 24.</span>
+      <div class="alerta" role="note">
+        <svg class="icone" aria-hidden="true"><use href="#i-info"/></svg>
+        <p class="alerta__titulo">Leitura</p>
+        <p class="alerta__texto">Remarketing respondeu por 36% dos leads com o menor custo do mês. Interesses amplos ficou com o maior custo e foi pausada no dia 24.</p>
       </div>
-      <p class="conclusao" style="margin-top: auto">O gargalo saiu do anúncio e foi para o fechamento.</p>
+      <div class="folha__meta-anel">
+        <figure class="quadro" style="margin: 0">
+          <figcaption><p class="quadro__titulo">Meta de leads</p><p class="quadro__subtitulo">412 de 450</p></figcaption>
+          <div class="anel" style="--valor: 92" role="img" aria-label="92% da meta de leads">
+            <svg viewBox="0 0 156 156" aria-hidden="true">
+              <defs><linearGradient id="degrade-anel" x1="0" y1="0" x2="1" y2="1"><stop offset="0" class="degrade-anel-inicio"/><stop offset="1" class="degrade-anel-fim"/></linearGradient></defs>
+              <circle class="anel__trilho" cx="78" cy="78" r="71"/>
+              <circle class="anel__progresso" cx="78" cy="78" r="71" pathLength="100" stroke="url(#degrade-anel)"/>
+            </svg>
+            <div class="anel__centro" aria-hidden="true"><p class="anel__numero">92%</p><p class="anel__legenda">da meta</p></div>
+          </div>
+        </figure>
+        <p class="apoio" style="font-size: 15px; margin-top: 24px">Faltaram 38 leads para a meta de 450. Com o custo de novembro, isso custaria cerca de R$ 1.700 a mais em dezembro.</p>
+      </div>
     </div>
     <footer class="folha__rodape rodape">
       <img class="logo" src="../../marca/bnkr-sobre-escuro.svg" alt="Bunker">
@@ -78,36 +101,36 @@
       <p class="tags"><span>relatório mensal</span><span>novembro 2026</span></p>
       <p class="secao">02 · Números do período</p>
     </header>
-    <div class="folha__corpo">
-      <h2 class="titulo">Remarketing <mark class="tarja">puxou o mês.</mark></h2>
-      <figure class="grafico">
+    <div class="folha__corpo" style="gap: 8mm">
+      <h2 class="titulo">Remarketing puxou o mês.</h2>
+      <figure class="grafico quadro" style="margin: 0">
         <figcaption>
-          <p class="grafico__titulo">Leads por campanha</p>
-          <p class="grafico__subtitulo">Novembro de 2026</p>
+          <p class="quadro__titulo">Leads por campanha</p>
+          <p class="quadro__subtitulo">Novembro de 2026</p>
         </figcaption>
-        <div class="barras" style="margin-top: 6mm">
+        <div class="barras" style="margin-top: 7mm; gap: 5mm">
           <div class="barras__item"><span class="barras__nome">Remarketing</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 100"></span></span><span class="barras__valor">148</span></div>
           <div class="barras__item"><span class="barras__nome">Público semelhante</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 81.8"></span></span><span class="barras__valor">121</span></div>
           <div class="barras__item"><span class="barras__nome">Pesquisa Google</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 58.8"></span></span><span class="barras__valor">87</span></div>
           <div class="barras__item"><span class="barras__nome">Interesses amplos</span><span class="barras__trilho"><span class="barras__barra" style="--valor: 37.8"></span></span><span class="barras__valor">56</span></div>
         </div>
+        <p class="fonte-dado">Dado ilustrativo · Meta Ads e Google Ads, 01–30/11/2026</p>
       </figure>
-      <table class="tabela">
+      <table class="tabela tabela--relatorio">
         <caption class="secao">Campanhas</caption>
         <thead>
           <tr><th scope="col">Campanha</th><th scope="col">Situação</th><th scope="col" class="num">Investimento</th><th scope="col" class="num">Leads</th><th scope="col" class="num">Custo por lead</th></tr>
         </thead>
         <tbody>
-          <tr><td>Remarketing</td><td><span class="pilula pilula--cheia">Em escala</span></td><td class="num">R$ 4.810</td><td class="num">148</td><td class="num chave">R$ 32,50</td></tr>
-          <tr><td>Público semelhante</td><td><span class="pilula">Em teste</span></td><td class="num">R$ 5.920</td><td class="num">121</td><td class="num">R$ 48,93</td></tr>
-          <tr><td>Pesquisa Google</td><td><span class="pilula">Em teste</span></td><td class="num">R$ 4.350</td><td class="num">87</td><td class="num">R$ 50,00</td></tr>
-          <tr><td>Interesses amplos</td><td><span class="pilula pilula--neutra">Pausada</span></td><td class="num">R$ 3.320</td><td class="num">56</td><td class="num">R$ 59,29</td></tr>
+          <tr><td>Remarketing</td><td><span class="status status--marca">Em escala</span></td><td class="num">R$ 4.810</td><td class="num">148</td><td class="num chave">R$ 32,50</td></tr>
+          <tr><td>Público semelhante</td><td><span class="status status--atencao">Em teste</span></td><td class="num">R$ 5.920</td><td class="num">121</td><td class="num">R$ 48,93</td></tr>
+          <tr><td>Pesquisa Google</td><td><span class="status status--atencao">Em teste</span></td><td class="num">R$ 4.350</td><td class="num">87</td><td class="num">R$ 50,00</td></tr>
+          <tr><td>Interesses amplos</td><td><span class="status">Pausada</span></td><td class="num">R$ 3.320</td><td class="num">56</td><td class="num">R$ 59,29</td></tr>
         </tbody>
         <tfoot>
           <tr><td colspan="2">Total</td><td class="num">R$ 18.400</td><td class="num">412</td><td class="num">R$ 44,66</td></tr>
         </tfoot>
       </table>
-      <p class="fonte-dado">Dado ilustrativo · Meta Ads e Google Ads, 01–30/11/2026</p>
     </div>
     <footer class="folha__rodape rodape">
       <img class="logo" src="../../marca/bnkr-sobre-escuro.svg" alt="Bunker">
@@ -117,20 +140,22 @@
 
   <!-- 04 · Decisões -->
   <section class="folha">
+    <img class="objeto-3d folha__objeto folha__objeto--aviao" src="../../ilustracoes/objetos-3d/aviao-relatorio.webp" alt="" width="337" height="260">
     <header class="folha__topo">
       <p class="tags"><span>relatório mensal</span><span>novembro 2026</span></p>
       <p class="secao">03 · Decisões para dezembro</p>
     </header>
-    <div class="folha__corpo">
-      <h2 class="titulo">Três decisões <mark class="tarja">para dezembro.</mark></h2>
-      <ol class="lista-numerada">
-        <li><span class="lista-numerada__titulo">Levar a verba de interesses amplos para remarketing</span><span class="lista-numerada__apoio">até 05/12</span></li>
+    <div class="folha__corpo" style="gap: 10mm">
+      <h2 class="titulo">Três decisões para dezembro.</h2>
+      <ol class="lista-numerada" style="border-top: var(--fio-espessura) solid var(--linha); border-bottom: var(--fio-espessura) solid var(--linha)">
+        <li><span class="lista-numerada__titulo">Levar verba de interesses amplos para remarketing</span><span class="lista-numerada__apoio">até 05/12</span></li>
         <li><span class="lista-numerada__titulo">Testar dois criativos novos no público semelhante</span><span class="lista-numerada__apoio">até 10/12</span></li>
         <li><span class="lista-numerada__titulo">Revisar o roteiro de atendimento com o comercial</span><span class="lista-numerada__apoio">marketing + vendas</span></li>
       </ol>
-      <div class="faixa">
-        <span class="faixa__rotulo">Ressalva:</span>
-        <span class="faixa__texto">Dezembro tem menos dias úteis e o leilão fica mais caro perto do Natal. A meta de leads do mês considera essa queda.</span>
+      <div class="alerta alerta--atencao" role="note">
+        <svg class="icone" aria-hidden="true"><use href="#i-alerta"/></svg>
+        <p class="alerta__titulo">Ressalva</p>
+        <p class="alerta__texto">Dezembro tem menos dias úteis e o leilão fica mais caro perto do Natal. A meta de leads do mês considera essa queda.</p>
       </div>
     </div>
     <footer class="folha__rodape rodape">
@@ -144,10 +169,11 @@
     <header class="folha__topo">
       <p class="tags"><span>relatório mensal</span><span>novembro 2026</span></p>
     </header>
-    <div class="folha__corpo">
-      <h2 class="titulo titulo--capa" style="font-size: 52px">O que muda no <mark class="tarja">atendimento?</mark></h2>
+    <div class="folha__corpo" style="gap: 7mm">
+      <p class="secao">Próximo passo</p>
+      <h2 class="titulo titulo--capa" style="font-size: 64px">O que muda no<br>atendimento?</h2>
       <p class="apoio">A próxima reunião é em 05/12. Traga o número de leads que o comercial conseguiu atender em novembro.</p>
-      <p><span class="pilula pilula--cheia">Reunião em 05/12</span></p>
+      <p class="folha__rotulo-roxo" style="margin-top: 8mm">Reunião em 05/12</p>
     </div>
     <p class="fonte-dado" style="position: relative; z-index: 1; margin-bottom: 4mm">Fonte: Meta Ads e Google Ads, 01–30/11/2026. Dados ilustrativos.</p>
     <footer class="folha__rodape rodape">
@@ -155,5 +181,7 @@
       <p class="rodape__site"><span>adsbunker.com</span><span class="folha__numero"></span></p>
     </footer>
   </section>
+
+  <script src="../../js/icones.js"></script>
 </body>
 </html>

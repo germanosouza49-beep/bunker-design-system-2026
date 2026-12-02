@@ -5,6 +5,7 @@ Tudo aqui vem do Figma [BUNKER] - DESIGN SYSTEM, salvo o que está marcado como 
 ## 1. Princípios
 
 - Fundo preto, texto branco, roxo só no que é chave: tarja, número, botão, fio.
+- **UI v2 (02/12/2026), em painel, dashboard dos clientes, site e relatório:** texto roxo em Roxo/300 #B56BFF; o #9300FF só preenche. Controles em cápsula com Liquid Glass, contêineres com canto, tarja só no Hero e na Chamada final do site. As 9 regras estão em [`interface.md`](interface.md#ui-v2). O social segue a página DESIGN SYSTEM do Figma.
 - Uma ideia principal por tela ou por bloco.
 - Alinhado à esquerda; nada centralizado por padrão.
 - Estrutura com fios de 2 px (#2E2E2E no escuro). Sem cartão preenchido, sem sombra, sem gradiente. A exceção é o vidro, na camada de controle.
@@ -43,9 +44,10 @@ Tudo aqui vem do Figma [BUNKER] - DESIGN SYSTEM, salvo o que está marcado como 
 | `--texto-secundario` | #909090 | #5C5C5C | #5C5C5C |
 | `--linha` | #2E2E2E | tinta a 16% | #DCDCDC |
 | `--destaque` | #9300FF | #9300FF | #9300FF |
+| `--roxo-texto` | #B56BFF | #6600B3 | #6600B3 |
 | `--destaque-texto` | #C69BFF | #6600B3 | #6600B3 |
 
-O roxo #9300FF tem contraste 3,7:1 sobre preto: serve para texto grande (24 px ou mais), números, fios e fundos de botão. Texto roxo menor que isso usa `--destaque-texto`. Branco sobre roxo passa (5,7:1).
+O roxo #9300FF tem contraste 3,7:1 sobre preto. Na v2, ele fica só em preenchimento (tarja, botão, barra, gráfico, fio). Todo texto roxo usa `--roxo-texto` (Roxo/300, 6,5:1), e o texto pequeno de controle (botão Texto, status de marca, ação do aviso) usa `--destaque-texto`. Branco sobre roxo passa (5,7:1).
 
 **Adaptação · estados:** `--estado-positivo`, `--estado-atencao` e `--estado-negativo`, para variação e alerta em painel. Sempre com sinal (▲ ▼) e texto, nunca só a cor.
 
@@ -87,7 +89,7 @@ Base de painéis e relatórios. Medidas em `em`: o tamanho sai do contexto (tela
 |---|---|---|
 | Pílula contorno, cheia, tracejada, neutra | `.pilula`, `--cheia`, `--tracejada`, `--neutra` | Pílula/* |
 | Seta | `.seta` | Seta |
-| Botão primário e contorno (cantos retos) | `.botao`, `.botao--contorno` | Botão/* |
+| Botão primário e contorno (cápsula com vidro na v2) | `.botao`, `.botao--contorno` | Botão/* |
 | Faixa (fio, rótulo roxo, texto, fio) | `.faixa`, `__rotulo`, `__texto` | Faixa |
 | Conclusão (barra roxa + frase) | `.conclusao` | Conclusão |
 | Indicador (número roxo, fio roxo, legenda, fonte) | `.indicador`, `__numero`, `__fio`, `__legenda`, `__variacao` | Indicador |
@@ -153,19 +155,19 @@ const tema = { serie: cor('--grafico-serie'), contexto: cor('--grafico-contexto'
 `css/painel.css`, modelo em `modelos/painel/index.html`:
 
 1. Barra do topo: logo à esquerda, tags no lado oposto.
-2. Capa: seção, título com tarja, apoio, filtros em pílulas; Camadas presas à metade direita e, no máximo, um cartão de vidro sobre elas.
-3. Blocos separados por fio, cada um com `.secao` numerada ("01 · Indicadores do mês") e a fonte do dado.
-4. Indicadores, gráficos, tabela, próximos passos (lista numerada) e conclusão.
+2. Abertura (v2): seção, título sem tarja, apoio, seletor segmentado de período e botão de exportar; objeto 3D à direita.
+3. Seções com `.secao` numerada ("01 · Indicadores do mês") e a fonte do dado.
+4. Indicadores (o principal no Cartão com Camadas), gráficos em quadros de canto 20 (área com brilho, barras, mapa de calor, anel de meta), tabela de campanhas, próximos passos (lista numerada) e alerta de leitura.
 5. Rodapé: logo à esquerda, site e data de atualização à direita.
 
-Abaixo de 860 px as Camadas saem (o texto ocupa a largura toda) e o cartão de vidro vira um bloco de fio.
+Abaixo de 860 px o objeto 3D sai (o texto ocupa a largura toda). Segue o "10 · Exemplo · Painel de resultados" do Figma.
 
 ## 10. Relatório A4 (adaptação)
 
 `css/documento.css`, modelo em `modelos/relatorio/relatorio.html`. Cada `<section class="folha">` é uma página A4 com topo (tags e seção), corpo e rodapé fixo (logo, site e número da página automático).
 
-- Capa: título no alto; Camadas subindo do canto inferior direito.
-- Páginas internas: título com tarja, indicadores, faixa de leitura, tabela, lista numerada.
+- Capa (v2): objeto 3D no alto à direita, título sem tarja e o número principal em Roxo/300 de 220 px.
+- Páginas internas: título sem tarja, cartões de KPI, alerta de leitura, anel de meta, barras, tabela com status, lista numerada e um objeto 3D longe do texto. Segue o "11 · Exemplo · Relatório A4" do Figma.
 - Fechamento: `data-tema="claro"` (#DCDCDC), pergunta ou conclusão, um CTA discreto, fonte e período acima do rodapé.
 - Para papel: `data-tema="papel"` no `<html>` e o logo sobre claro.
 - O render falha se algum conteúdo vazar da folha.

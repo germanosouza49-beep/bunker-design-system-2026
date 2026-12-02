@@ -1,0 +1,158 @@
+/* Bunker Design System · elementos (Figma, página 11, seção 12 · Elementos, 02/12/2026)
+   Ícone em vidro, Cartão com Camadas, gráficos com mais vida (área com brilho, anel de meta,
+   mapa de calor) e objetos 3D em cromo. Depende de interface.css (vidro de controle e --raio-*)
+   e de vidro.css (Camadas).
+   Regra de uso: um ou dois elementos por tela, sempre com função (destacar o número principal,
+   abrir a página ou ocupar um estado vazio). Objeto 3D só sobre preto e nunca atrás de texto. */
+
+/* ---------- Ícone em vidro ----------
+   <span class="icone-vidro [icone-vidro--clear] [icone-vidro--m|--p]"><svg class="icone"><use href="#i-grafico"/></svg></span>
+   Roxo = vidro proeminente com tinta roxa; Clear = vidro transparente. G 64 · M 48 · P 36.
+   Uso: cartões de recurso, KPIs e itens de lista e de menu. Decorativo: o texto ao lado dá o nome. */
+.icone-vidro {
+  --lado: 64px; --raio: 18px; --icone: 30px;
+  display: inline-grid; place-items: center; flex: none;
+  width: var(--lado); height: var(--lado); border-radius: var(--raio);
+  background-color: var(--vidro-roxo-fundo);
+  box-shadow: var(--vidro-roxo-luz), var(--vidro-controle-sombra);
+  color: var(--marca-branco);
+}
+.icone-vidro--m { --lado: 48px; --raio: 14px; --icone: 22px; }
+.icone-vidro--p { --lado: 36px; --raio: 10px; --icone: 18px; }
+.icone-vidro--clear {
+  background-color: var(--vidro-clear-fundo);
+  -webkit-backdrop-filter: var(--vidro-clear-filtro); backdrop-filter: var(--vidro-clear-filtro);
+  box-shadow: var(--vidro-clear-luz), var(--vidro-controle-sombra);
+  color: var(--texto);
+}
+.icone-vidro > .icone { width: var(--icone); height: var(--icone); }
+
+/* ---------- Contêiner de bloco (cartão de painel) ----------
+   Cartão de gráfico, de meta ou de agenda: fio de 1 px e canto de 20 px, sem vidro e sem fundo. */
+.quadro { position: relative; min-width: 0; padding: 24px; border: 1px solid var(--linha); border-radius: var(--raio-cartao); }
+.quadro--g { border-radius: var(--raio-plano); }
+.quadro__titulo { font: 500 15px/1.5 var(--fonte-corpo); color: var(--texto); }
+.quadro__subtitulo { font: 300 12px/1.4 var(--fonte-meta); color: var(--texto-secundario); }
+.quadro .fonte-dado { margin-top: 16px; }
+
+/* ---------- Cartão com Camadas ----------
+   A única forma de usar as Camadas em pedaços: dentro deste cartão, no máximo um por tela.
+   Destaque (302 × 219): o número principal no painel de vidro, Camadas à direita.
+   Faixa (1280 × 200): abre um painel, relatório ou seção; título à esquerda, número no vidro à direita.
+   As Camadas ficam presas à direita e nunca passam por trás do título.
+
+   <article class="cartao-camadas [cartao-camadas--faixa]">
+     <div class="cartao-camadas__texto">…título…</div>            (só na Faixa)
+     <div class="cartao-camadas__palco" aria-hidden="true">
+       <div class="camadas"><i></i>×7</div>
+     </div>
+     <div class="cartao-camadas__painel">rótulo, valor, variação</div>
+   </article> */
+.cartao-camadas {
+  position: relative; isolation: isolate; overflow: hidden; min-width: 0;
+  min-height: 219px; padding: 16px;
+  display: flex; align-items: stretch;
+  background: var(--social-fundo); color: var(--social-texto);
+  border: 1px solid var(--linha); border-radius: var(--raio-cartao);
+}
+.cartao-camadas__palco { position: absolute; z-index: 0; inset: 0 0 0 auto; width: 222px; pointer-events: none; }
+/* Entrada suave: o preto cobre o começo das Camadas, como no Figma. */
+.cartao-camadas__palco::after {
+  content: ""; position: absolute; inset: 0 auto 0 -1px; width: 207px; z-index: 1;
+  background: linear-gradient(90deg, var(--social-fundo), transparent);
+}
+.cartao-camadas .camadas {
+  --camadas-u: 0.45px; --camadas-x: 360; --camadas-y: -578;
+  --camadas-passo-x: 120; --camadas-passo-y: 100;
+}
+.cartao-camadas__painel {
+  position: relative; z-index: 2;
+  display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  width: min(190px, 72%); padding: 16px; border-radius: 14px;
+  background-color: var(--vidro-clear-fundo);
+  -webkit-backdrop-filter: var(--vidro-clear-filtro); backdrop-filter: var(--vidro-clear-filtro);
+  box-shadow: var(--vidro-clear-luz), var(--vidro-controle-sombra);
+}
+.cartao-camadas__rotulo { font: 400 12px/1.1 var(--fonte-meta); letter-spacing: 0.06em; text-transform: uppercase; color: var(--apoio); }
+.cartao-camadas__valor { font: 300 56px/1 var(--fonte-titulo); letter-spacing: -0.03em; color: var(--marca-branco); font-variant-numeric: lining-nums; white-space: nowrap; }
+.cartao-camadas__variacao { font: 400 12px/1.1 var(--fonte-meta); color: var(--apoio); }
+.cartao-camadas__variacao[data-sinal="positivo"] { color: var(--estado-positivo); }
+.cartao-camadas__variacao[data-sinal="positivo"]::before { content: "▲ "; }
+.cartao-camadas__variacao[data-sinal="negativo"] { color: var(--estado-negativo); }
+.cartao-camadas__variacao[data-sinal="negativo"]::before { content: "▼ "; }
+
+.cartao-camadas--faixa {
+  min-height: 200px; padding: 40px; align-items: center; justify-content: space-between; gap: 32px;
+  border-radius: var(--raio-plano);
+}
+.cartao-camadas--faixa .cartao-camadas__palco { width: clamp(0px, calc(100% - 560px), 660px); }
+.cartao-camadas--faixa .cartao-camadas__palco::after { width: 220px; }
+.cartao-camadas--faixa .camadas { --camadas-u: 0.75px; --camadas-x: 360; --camadas-y: -547; }
+.cartao-camadas__texto { position: relative; z-index: 2; display: grid; gap: 12px; max-width: 520px; }
+.cartao-camadas__sobretitulo { font: 400 13px/1.3 var(--fonte-meta); letter-spacing: 0.06em; text-transform: uppercase; color: var(--texto-secundario); }
+.cartao-camadas__titulo { font: 300 48px/1.1 var(--fonte-titulo); letter-spacing: -0.03em; color: var(--marca-branco); }
+.cartao-camadas--faixa .cartao-camadas__painel { width: 260px; min-height: 120px; padding: 20px; border-radius: 18px; justify-content: flex-start; }
+.cartao-camadas--faixa .cartao-camadas__valor { font-size: 48px; }
+
+/* Celular: a Faixa empilha; as Camadas ficam só na faixa de baixo, atrás do painel de vidro. */
+@media (max-width: 900px) {
+  .cartao-camadas--faixa { flex-direction: column; align-items: stretch; padding: 24px; }
+  .cartao-camadas--faixa .cartao-camadas__titulo { font-size: 32px; }
+  .cartao-camadas--faixa .cartao-camadas__palco { inset: auto 0 0 0; width: auto; max-width: none; height: 168px; }
+  .cartao-camadas--faixa .cartao-camadas__palco::after { width: 40%; }
+  .cartao-camadas--faixa .camadas { --camadas-u: 0.5px; --camadas-x: 360; --camadas-y: -620; }
+  .cartao-camadas--faixa .cartao-camadas__painel { align-self: flex-end; width: min(260px, 100%); min-height: 0; }
+}
+
+/* ---------- Gráfico de área com brilho ----------
+   SVG com: área em degradê (#9300FF 45% → 0%), linha em Roxo/300 de 2,5 px, halo e ponto de brilho
+   no último valor e a etiqueta roxa com o valor atual. Ver modelos/resultados e interface.html. */
+.grafico svg .area-brilho { stroke: none; }
+.grafico svg .degrade-area-topo { stop-color: var(--grafico-serie); stop-opacity: 0.45; }
+.grafico svg .degrade-area-base { stop-color: var(--grafico-serie); stop-opacity: 0; }
+.grafico svg .linha-brilho { fill: none; stroke: var(--grafico-linha); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.grafico svg .halo { fill: rgb(var(--roxo-500-rgb) / 0.25); }
+.grafico svg .ponto-brilho { fill: var(--marca-branco); filter: drop-shadow(0 0 7px var(--grafico-serie)); }
+.grafico svg .etiqueta-valor rect { fill: var(--grafico-serie); }
+.grafico svg .etiqueta-valor text { fill: var(--marca-branco); font-family: var(--fonte-meta); font-size: 12px; }
+.grafico svg .eixo { fill: var(--contorno-neutro); font-size: 11px; }
+
+/* ---------- Anel de meta ----------
+   <div class="anel" style="--valor: 92" role="img" aria-label="92% da meta">
+     <svg viewBox="0 0 156 156">…trilho + progresso com pathLength="100"…</svg>
+     <p class="anel__numero">92%</p><p class="anel__legenda">da meta</p>
+   </div>
+   Trilho Roxo/900, progresso em degradê #9300FF → #B56BFF, 14 px, ponta arredondada. */
+.anel { position: relative; display: grid; place-items: center; width: 156px; aspect-ratio: 1; margin-inline: auto; }
+.anel svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); overflow: visible; }
+.anel .anel__trilho { fill: none; stroke: var(--grafico-trilho); stroke-width: 14; }
+.anel .anel__progresso { fill: none; stroke-width: 14; stroke-linecap: round; stroke-dasharray: var(--valor, 0) 100; }
+.anel .degrade-anel-inicio { stop-color: var(--grafico-serie); }
+.anel .degrade-anel-fim { stop-color: var(--grafico-linha); }
+.anel__centro { position: relative; display: grid; justify-items: center; gap: 2px; }
+.anel__numero { font: 300 44px/1 var(--fonte-titulo); letter-spacing: -0.03em; color: var(--texto); font-variant-numeric: lining-nums; }
+.anel__legenda { font: 400 12px/1.2 var(--fonte-meta); color: var(--texto-secundario); }
+
+/* ---------- Mapa de calor ----------
+   Dia da semana × horário; cada célula é roxo 500 com opacidade = --v (0–100).
+   <div class="mapa-calor" role="img" aria-label="…">
+     <span class="mapa-calor__dia">Seg</span><i style="--v: 6"></i>… (12 células por linha)
+     … <span></span><span class="mapa-calor__hora">0h</span>…
+   </div> */
+.mapa-calor {
+  display: grid; grid-template-columns: 32px repeat(12, minmax(0, 1fr)); gap: 4px; align-items: center;
+  font: 400 12px/1 var(--fonte-meta); color: var(--texto-secundario);
+}
+.mapa-calor > i { display: block; height: 24px; border-radius: 6px; background: rgb(var(--roxo-500-rgb) / calc(var(--v, 0) / 100)); }
+.mapa-calor__hora { text-align: left; padding-top: 6px; }
+.mapa-calor__legenda { display: inline-flex; align-items: center; gap: 4px; font: 400 12px/1 var(--fonte-meta); color: var(--texto-secundario); }
+.mapa-calor__legenda i { width: 14px; height: 14px; border-radius: 4px; background: rgb(var(--roxo-500-rgb) / calc(var(--v, 0) / 100)); }
+.mapa-calor__legenda i:first-of-type { margin-left: 4px; }
+.mapa-calor__legenda i:last-of-type { margin-right: 4px; }
+
+/* ---------- Objetos 3D em cromo ----------
+   PNG/WebP com fundo preto em ilustracoes/objetos-3d/, mesclados com lighten para sumir o fundo.
+   <img class="objeto-3d" src="…/funil.webp" alt="" width="291" height="400">
+   Só sobre preto e nunca atrás de texto; nos temas claro e papel o objeto não aparece. */
+.objeto-3d { display: block; height: auto; max-width: 100%; mix-blend-mode: lighten; pointer-events: none; user-select: none; }
+[data-tema="claro"] .objeto-3d, [data-tema="papel"] .objeto-3d { display: none; }

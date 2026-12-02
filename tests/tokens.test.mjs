@@ -125,7 +125,7 @@ test('interface: estilos de texto do Figma só usam fontes e pesos que o reposit
 
 test('docs: o mapa Figma ↔ código cita todas as seções da página 11', () => {
   const mapa = ler('docs/figma-componentes.md');
-  for (const id of ['46:84', '46:88', '46:92', '46:96', '46:100', '46:104', '66:1043', '66:1047', '66:1051']) assert.ok(mapa.includes(id), id);
+  for (const id of ['46:84', '46:88', '46:92', '46:96', '46:100', '46:104', '66:1043', '66:1047', '66:1051', '91:3558', '91:3978', '91:4309']) assert.ok(mapa.includes(id), id);
   const capturas = readdirSync(join(raiz, 'docs/referencias-figma'));
-  for (const i of [2, 3, 4, 5, 7, 8]) assert.ok(capturas.some((f) => f.startsWith(`11-${i}-`)), `captura da seção ${i}`);
+  for (const i of [2, 3, 4, 5, 7, 8, 10, 11, 12]) assert.ok(capturas.some((f) => f.startsWith(`11-${i}-`)), `captura da seção ${i}`);
 });
